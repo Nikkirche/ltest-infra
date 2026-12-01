@@ -1,0 +1,18 @@
+package(default_visibility = ["//visibility:public"])
+
+genrule(
+    name = "munit_header",
+    srcs = ["@munit//:munit.h"],
+    outs = ["generated/munit/munit.h"],
+    cmd = "cp $(<) $@",
+)
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.hh", "**/*.hxx", "**/*.ipp", "**/*.inl", "**/*.inc", "**/*.tcc", "**/*.c"]) + [":munit_header"],
+    includes = [".", "generated"],
+    defines = [],
+    linkopts = [],
+)
+
+exports_files(["tests/atomic.c"])

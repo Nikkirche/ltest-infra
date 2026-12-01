@@ -1,0 +1,626 @@
+[
+  {
+    "name": "concurrency_concurrencpp_async_lock",
+    "srcs": [
+      "//projects/concurrencpp:adapters/concurrency_concurrencpp_async_lock.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@concurrencpp//:headers",
+      ":concurrencpp_library",
+      ":concurrency_concurrencpp_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "native_deps": [
+      "@concurrencpp//:headers",
+      ":concurrency_concurrencpp_native_library",
+      ":concurrency_concurrencpp_native_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "upstream_source": "test/source/tests/async_lock_tests.cpp"
+  },
+  {
+    "name": "concurrency_concurrencpp_coroutine_promise",
+    "srcs": [
+      "//projects/concurrencpp:adapters/concurrency_concurrencpp_coroutine_promise.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@concurrencpp//:headers",
+      ":concurrencpp_library",
+      ":concurrency_concurrencpp_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "native_deps": [
+      "@concurrencpp//:headers",
+      ":concurrency_concurrencpp_native_library",
+      ":concurrency_concurrencpp_native_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "upstream_source": "test/source/tests/coroutine_tests/coroutine_promise_tests.cpp"
+  },
+  {
+    "name": "concurrency_concurrencpp_coroutine",
+    "srcs": [
+      "//projects/concurrencpp:adapters/concurrency_concurrencpp_coroutine.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@concurrencpp//:headers",
+      ":concurrencpp_library",
+      ":concurrency_concurrencpp_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "native_deps": [
+      "@concurrencpp//:headers",
+      ":concurrency_concurrencpp_native_library",
+      ":concurrency_concurrencpp_native_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "upstream_source": "test/source/tests/coroutine_tests/coroutine_tests.cpp"
+  },
+  {
+    "name": "concurrency_concurrencpp_manual_executor",
+    "srcs": [
+      "//projects/concurrencpp:adapters/concurrency_concurrencpp_manual_executor.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@concurrencpp//:headers",
+      ":concurrencpp_library",
+      ":concurrency_concurrencpp_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "native_deps": [
+      "@concurrencpp//:headers",
+      ":concurrency_concurrencpp_native_library",
+      ":concurrency_concurrencpp_native_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "upstream_source": "test/source/tests/executor_tests/manual_executor_tests.cpp"
+  },
+  {
+    "name": "concurrency_concurrencpp_thread_executor",
+    "srcs": [
+      "//projects/concurrencpp:adapters/concurrency_concurrencpp_thread_executor.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@concurrencpp//:headers",
+      ":concurrencpp_library",
+      ":concurrency_concurrencpp_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "native_deps": [
+      "@concurrencpp//:headers",
+      ":concurrency_concurrencpp_native_library",
+      ":concurrency_concurrencpp_native_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "upstream_source": "test/source/tests/executor_tests/thread_executor_tests.cpp"
+  },
+  {
+    "name": "concurrency_concurrencpp_thread_pool_executor",
+    "srcs": [
+      "//projects/concurrencpp:adapters/concurrency_concurrencpp_thread_pool_executor.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@concurrencpp//:headers",
+      ":concurrencpp_library",
+      ":concurrency_concurrencpp_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "native_deps": [
+      "@concurrencpp//:headers",
+      ":concurrency_concurrencpp_native_library",
+      ":concurrency_concurrencpp_native_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "upstream_source": "test/source/tests/executor_tests/thread_pool_executor_tests.cpp"
+  },
+  {
+    "name": "concurrency_concurrencpp_worker_thread_executor",
+    "srcs": [
+      "//projects/concurrencpp:adapters/concurrency_concurrencpp_worker_thread_executor.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@concurrencpp//:headers",
+      ":concurrencpp_library",
+      ":concurrency_concurrencpp_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "native_deps": [
+      "@concurrencpp//:headers",
+      ":concurrency_concurrencpp_native_library",
+      ":concurrency_concurrencpp_native_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "upstream_source": "test/source/tests/executor_tests/worker_thread_executor_tests.cpp"
+  },
+  {
+    "name": "concurrency_concurrencpp_lazy_result",
+    "srcs": [
+      "//projects/concurrencpp:adapters/concurrency_concurrencpp_lazy_result.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@concurrencpp//:headers",
+      ":concurrencpp_library",
+      ":concurrency_concurrencpp_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "native_deps": [
+      "@concurrencpp//:headers",
+      ":concurrency_concurrencpp_native_library",
+      ":concurrency_concurrencpp_native_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "upstream_source": "test/source/tests/result_tests/lazy_result_tests.cpp"
+  },
+  {
+    "name": "concurrency_concurrencpp_result_promise",
+    "srcs": [
+      "//projects/concurrencpp:adapters/concurrency_concurrencpp_result_promise.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@concurrencpp//:headers",
+      ":concurrencpp_library",
+      ":concurrency_concurrencpp_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "native_deps": [
+      "@concurrencpp//:headers",
+      ":concurrency_concurrencpp_native_library",
+      ":concurrency_concurrencpp_native_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "upstream_source": "test/source/tests/result_tests/result_promise_tests.cpp"
+  },
+  {
+    "name": "concurrency_concurrencpp_result_resolve_await",
+    "srcs": [
+      "//projects/concurrencpp:adapters/concurrency_concurrencpp_result_resolve_await.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@concurrencpp//:headers",
+      ":concurrencpp_library",
+      ":concurrency_concurrencpp_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "native_deps": [
+      "@concurrencpp//:headers",
+      ":concurrency_concurrencpp_native_library",
+      ":concurrency_concurrencpp_native_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "upstream_source": "test/source/tests/result_tests/result_resolve_await_tests.cpp"
+  },
+  {
+    "name": "concurrency_concurrencpp_result",
+    "srcs": [
+      "//projects/concurrencpp:adapters/concurrency_concurrencpp_result.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@concurrencpp//:headers",
+      ":concurrencpp_library",
+      ":concurrency_concurrencpp_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "native_deps": [
+      "@concurrencpp//:headers",
+      ":concurrency_concurrencpp_native_library",
+      ":concurrency_concurrencpp_native_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "upstream_source": "test/source/tests/result_tests/result_tests.cpp"
+  },
+  {
+    "name": "concurrency_concurrencpp_resume_on",
+    "srcs": [
+      "//projects/concurrencpp:adapters/concurrency_concurrencpp_resume_on.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@concurrencpp//:headers",
+      ":concurrencpp_library",
+      ":concurrency_concurrencpp_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "native_deps": [
+      "@concurrencpp//:headers",
+      ":concurrency_concurrencpp_native_library",
+      ":concurrency_concurrencpp_native_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "upstream_source": "test/source/tests/result_tests/resume_on_tests.cpp"
+  },
+  {
+    "name": "concurrency_concurrencpp_shared_result_await",
+    "srcs": [
+      "//projects/concurrencpp:adapters/concurrency_concurrencpp_shared_result_await.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@concurrencpp//:headers",
+      ":concurrencpp_library",
+      ":concurrency_concurrencpp_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "native_deps": [
+      "@concurrencpp//:headers",
+      ":concurrency_concurrencpp_native_library",
+      ":concurrency_concurrencpp_native_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "upstream_source": "test/source/tests/result_tests/shared_result_await_tests.cpp"
+  },
+  {
+    "name": "concurrency_concurrencpp_shared_result_resolve",
+    "srcs": [
+      "//projects/concurrencpp:adapters/concurrency_concurrencpp_shared_result_resolve.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@concurrencpp//:headers",
+      ":concurrencpp_library",
+      ":concurrency_concurrencpp_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "native_deps": [
+      "@concurrencpp//:headers",
+      ":concurrency_concurrencpp_native_library",
+      ":concurrency_concurrencpp_native_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "upstream_source": "test/source/tests/result_tests/shared_result_resolve_tests.cpp"
+  },
+  {
+    "name": "concurrency_concurrencpp_shared_result",
+    "srcs": [
+      "//projects/concurrencpp:adapters/concurrency_concurrencpp_shared_result.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@concurrencpp//:headers",
+      ":concurrencpp_library",
+      ":concurrency_concurrencpp_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "native_deps": [
+      "@concurrencpp//:headers",
+      ":concurrency_concurrencpp_native_library",
+      ":concurrency_concurrencpp_native_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "upstream_source": "test/source/tests/result_tests/shared_result_tests.cpp"
+  },
+  {
+    "name": "concurrency_concurrencpp_when_all",
+    "srcs": [
+      "//projects/concurrencpp:adapters/concurrency_concurrencpp_when_all.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@concurrencpp//:headers",
+      ":concurrencpp_library",
+      ":concurrency_concurrencpp_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "native_deps": [
+      "@concurrencpp//:headers",
+      ":concurrency_concurrencpp_native_library",
+      ":concurrency_concurrencpp_native_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "upstream_source": "test/source/tests/result_tests/when_all_tests.cpp"
+  },
+  {
+    "name": "concurrency_concurrencpp_when_any",
+    "srcs": [
+      "//projects/concurrencpp:adapters/concurrency_concurrencpp_when_any.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@concurrencpp//:headers",
+      ":concurrencpp_library",
+      ":concurrency_concurrencpp_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "native_deps": [
+      "@concurrencpp//:headers",
+      ":concurrency_concurrencpp_native_library",
+      ":concurrency_concurrencpp_native_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "upstream_source": "test/source/tests/result_tests/when_any_tests.cpp"
+  },
+  {
+    "name": "concurrency_concurrencpp_runtime",
+    "srcs": [
+      "//projects/concurrencpp:adapters/concurrency_concurrencpp_runtime.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@concurrencpp//:headers",
+      ":concurrencpp_library",
+      ":concurrency_concurrencpp_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "native_deps": [
+      "@concurrencpp//:headers",
+      ":concurrency_concurrencpp_native_library",
+      ":concurrency_concurrencpp_native_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "upstream_source": "test/source/tests/runtime_tests.cpp"
+  },
+  {
+    "name": "concurrency_concurrencpp_scoped_async_lock",
+    "srcs": [
+      "//projects/concurrencpp:adapters/concurrency_concurrencpp_scoped_async_lock.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@concurrencpp//:headers",
+      ":concurrencpp_library",
+      ":concurrency_concurrencpp_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "native_deps": [
+      "@concurrencpp//:headers",
+      ":concurrency_concurrencpp_native_library",
+      ":concurrency_concurrencpp_native_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "upstream_source": "test/source/tests/scoped_async_lock_tests.cpp"
+  },
+  {
+    "name": "concurrency_concurrencpp_timer",
+    "srcs": [
+      "//projects/concurrencpp:adapters/concurrency_concurrencpp_timer.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@concurrencpp//:headers",
+      ":concurrencpp_library",
+      ":concurrency_concurrencpp_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "native_deps": [
+      "@concurrencpp//:headers",
+      ":concurrency_concurrencpp_native_library",
+      ":concurrency_concurrencpp_native_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "upstream_source": "test/source/tests/timer_tests/timer_tests.cpp"
+  },
+  {
+    "name": "concurrency_concurrencpp_task",
+    "srcs": [
+      "//projects/concurrencpp:adapters/concurrency_concurrencpp_task.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@concurrencpp//:headers",
+      ":concurrencpp_library",
+      ":concurrency_concurrencpp_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "native_deps": [
+      "@concurrencpp//:headers",
+      ":concurrency_concurrencpp_native_library",
+      ":concurrency_concurrencpp_native_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "upstream_source": "test/source/tests/task_tests.cpp"
+  },
+  {
+    "name": "concurrency_concurrencpp_inline_executor",
+    "srcs": [
+      "//projects/concurrencpp:adapters/concurrency_concurrencpp_inline_executor.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@concurrencpp//:headers",
+      ":concurrencpp_library",
+      ":concurrency_concurrencpp_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "native_deps": [
+      "@concurrencpp//:headers",
+      ":concurrency_concurrencpp_native_library",
+      ":concurrency_concurrencpp_native_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "upstream_source": "test/source/tests/executor_tests/inline_executor_tests.cpp"
+  },
+  {
+    "name": "concurrency_concurrencpp_make_result",
+    "srcs": [
+      "//projects/concurrencpp:adapters/concurrency_concurrencpp_make_result.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@concurrencpp//:headers",
+      ":concurrencpp_library",
+      ":concurrency_concurrencpp_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "native_deps": [
+      "@concurrencpp//:headers",
+      ":concurrency_concurrencpp_native_library",
+      ":concurrency_concurrencpp_native_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "upstream_source": "test/source/tests/result_tests/make_result_tests.cpp"
+  },
+  {
+    "name": "concurrency_concurrencpp_generator",
+    "srcs": [
+      "//projects/concurrencpp:adapters/concurrency_concurrencpp_generator.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@concurrencpp//:headers",
+      ":concurrencpp_library",
+      ":concurrency_concurrencpp_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "native_deps": [
+      "@concurrencpp//:headers",
+      ":concurrency_concurrencpp_native_library",
+      ":concurrency_concurrencpp_native_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "upstream_source": "test/source/tests/result_tests/generator_tests.cpp"
+  },
+  {
+    "name": "concurrency_concurrencpp_async_condition_variable",
+    "srcs": [
+      "//projects/concurrencpp:adapters/concurrency_concurrencpp_async_condition_variable.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@concurrencpp//:headers",
+      ":concurrencpp_library",
+      ":concurrency_concurrencpp_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "native_deps": [
+      "@concurrencpp//:headers",
+      ":concurrency_concurrencpp_native_library",
+      ":concurrency_concurrencpp_native_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "upstream_source": "test/source/tests/async_condition_variable_tests.cpp"
+  },
+  {
+    "name": "concurrency_concurrencpp_timer_queue",
+    "srcs": [
+      "//projects/concurrencpp:adapters/concurrency_concurrencpp_timer_queue.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@concurrencpp//:headers",
+      ":concurrencpp_library",
+      ":concurrency_concurrencpp_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "native_deps": [
+      "@concurrencpp//:headers",
+      ":concurrency_concurrencpp_native_library",
+      ":concurrency_concurrencpp_native_utilities",
+      ":concurrency_concurrencpp_engine",
+      "@concurrencpp//:concurrency_test_headers",
+      "@googletest//:gtest"
+    ],
+    "upstream_source": "test/source/tests/timer_tests/timer_queue_tests.cpp"
+  }
+]

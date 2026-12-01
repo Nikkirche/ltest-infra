@@ -1,0 +1,11 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.hh", "**/*.hxx", "**/*.ipp", "**/*.inl", "**/*.inc", "**/*.tcc", "**/*.c"]),
+    includes = ["include", "src", "test"],
+    defines = ["BOOST_LOG_DYN_LINK"],
+    linkopts = ["-lboost_thread", "-lboost_system", "-lboost_chrono"],
+)
+
+exports_files(["test/run/util_once_block.cpp", "src/once_block.cpp"])

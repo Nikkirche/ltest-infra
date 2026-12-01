@@ -1,0 +1,28 @@
+[
+  {
+    "repository": "sigslot",
+    "name": "concurrency_sigslot_remaining",
+    "binary": ":sigslot_emission_instrumented",
+    "discovery": ":sigslot_emission_discovery",
+    "framework": "gtest",
+    "case_filter": "SigslotThreaded.*-*.test_threaded_emission",
+    "sources": [
+      "test/signal-threaded.cpp"
+    ],
+    "source_review": "All three omitted original concurrent connection/crossed/disconnection scenarios. The mix helper has no value assertion; it supplies liveness/crash coverage. Original loops and all workers remain unchanged.",
+    "shard_count": 1,
+    "native_cases": 3,
+    "rounds": 1,
+    "execution_timeout": 60,
+    "native_case_names": [
+      "SigslotThreaded.test_threaded_mix",
+      "SigslotThreaded.test_threaded_crossed",
+      "SigslotThreaded.test_threaded_misc"
+    ],
+    "native_worker_creations": {
+      "SigslotThreaded.test_threaded_mix": 10,
+      "SigslotThreaded.test_threaded_crossed": 2,
+      "SigslotThreaded.test_threaded_misc": 60
+    }
+  }
+]

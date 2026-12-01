@@ -1,0 +1,63 @@
+[
+  {
+    "repository": "yaclib",
+    "name": "concurrency_yaclib_executors_remaining",
+    "binary": ":yaclib_executors_instrumented",
+    "discovery": ":yaclib_executors_discovery",
+    "framework": "gtest",
+    "case_filter": "FairThreadPool.AfterStop:FairThreadPool.TwoThreadPool:FairThreadPool.Exception:FairThreadPool.ManyTask:FairThreadPool.UseAllThreads:FairThreadPool.NotSequentialAndParallel:FairThreadPool.Lifetime:FairThreadPool.RacyCounter:FairThreadPool.NotBurnCPU:FairtThreadPool.Current:Counter.Simple:FIFO.Simple:ConcurrentStrands.Simple:Batching.Simple:KeepStrongRef.Simple:DoNotOccupyThread.Simple:Exceptions.Simple:NonBlockingExecute.Simple:DoNotBlockThreadPool.Simple:MemoryLeak.Simple",
+    "sources": [
+      "test/unit/runtime/fair_thread_pool.cpp",
+      "test/unit/exe/strand.cpp"
+    ],
+    "source_review": "All omitted executor/strand cases in the already compiled original drivers, preserving upstream workers/iterations and debug assertion configuration. Native controls exclude serial cases.",
+    "native_cases": 20,
+    "native_case_names": [
+      "FairThreadPool.AfterStop",
+      "FairThreadPool.TwoThreadPool",
+      "FairThreadPool.Exception",
+      "FairThreadPool.ManyTask",
+      "FairThreadPool.UseAllThreads",
+      "FairThreadPool.NotSequentialAndParallel",
+      "FairThreadPool.Lifetime",
+      "FairThreadPool.RacyCounter",
+      "FairThreadPool.NotBurnCPU",
+      "FairtThreadPool.Current",
+      "Counter.Simple",
+      "FIFO.Simple",
+      "ConcurrentStrands.Simple",
+      "Batching.Simple",
+      "KeepStrongRef.Simple",
+      "DoNotOccupyThread.Simple",
+      "Exceptions.Simple",
+      "NonBlockingExecute.Simple",
+      "DoNotBlockThreadPool.Simple",
+      "MemoryLeak.Simple"
+    ],
+    "native_worker_counts": [
+      102,
+      68,
+      34,
+      34,
+      4,
+      4,
+      4,
+      32,
+      17,
+      17,
+      13,
+      13,
+      16,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 5
+  }
+]

@@ -1,0 +1,18 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/**/*.h", "src/**/*.h", "src/**/*.cpp", "tests/*.h"], exclude = ["src/simdjson.cpp"]),
+    includes = ["include", "src", "tests"],
+    defines = ["SIMDJSON_THREADS_ENABLED=1"],
+)
+
+# Expose existing bool-returning test functions as automatically listed cases.
+genrule(
+    name = "stream_adapter",
+    srcs = ["tests/dom/document_stream_tests.cpp"],
+    outs = ["stream_adapter.cpp"],
+    cmd = "{ echo '#include <gtest/gtest.h>'; sed -n -E '/^  bool run\\(\\)/d; s/^  bool ([a-zA-Z0-9_]+)\\(\\) [{].*$$/namespace document_stream_tests { bool \\1(); } TEST(SimdjsonStream, \\1) { EXPECT_TRUE(document_stream_tests::\\1()); }/p' $(<); } > $@",
+)
+
+exports_files(["src/simdjson.cpp", "tests/dom/document_stream_tests.cpp"])

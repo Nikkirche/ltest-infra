@@ -1,0 +1,46 @@
+[
+  {
+    "repository": "fmt",
+    "name": "concurrency_fmt_os",
+    "binary": ":concurrency_fmt_os_instrumented",
+    "discovery": ":concurrency_fmt_os_native",
+    "framework": "gtest",
+    "case_filter": "file_test.io_putting",
+    "sources": [
+      "test/os-test.cc"
+    ],
+    "source_review": "Original concurrent producer/consumer pipe test. io_putting retains 20001 writes and its reader; scan lock retains 1000 writes and two consumers sharing FILE state. Scan uses original CMake header-only mode. Nonoverlapping line_buffering worker test excluded as serial.",
+    "native_cases": 1,
+    "native_case_names": [
+      "file_test.io_putting"
+    ],
+    "native_worker_counts": [
+      1
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  },
+  {
+    "repository": "fmt",
+    "name": "concurrency_fmt_scan",
+    "binary": ":concurrency_fmt_scan_instrumented",
+    "discovery": ":concurrency_fmt_scan_native",
+    "framework": "gtest",
+    "case_filter": "scan_test.lock",
+    "sources": [
+      "test/scan-test.cc"
+    ],
+    "source_review": "Original concurrent producer/consumer pipe test. io_putting retains 20001 writes and its reader; scan lock retains 1000 writes and two consumers sharing FILE state. Scan uses original CMake header-only mode. Nonoverlapping line_buffering worker test excluded as serial.",
+    "native_cases": 1,
+    "native_case_names": [
+      "scan_test.lock"
+    ],
+    "native_worker_counts": [
+      3
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  }
+]

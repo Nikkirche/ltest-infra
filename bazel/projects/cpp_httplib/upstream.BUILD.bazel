@@ -1,0 +1,9 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = ["httplib.h"],
+    includes = ["."],
+)
+
+exports_files(["test/test_thread_pool.cc"])

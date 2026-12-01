@@ -1,0 +1,89 @@
+[
+  {
+    "repository": "eventpp",
+    "name": "concurrency_eventpp_producers",
+    "binary": ":eventpp_waiter_instrumented",
+    "discovery": ":eventpp_waiter_native",
+    "framework": "catch2-v2",
+    "case_filter": "*",
+    "upstream_case": "EventQueue, multi threading, int, void (int)",
+    "sources": [
+      "tests/unittest/test_queue_multithread.cpp"
+    ],
+    "source_review": "Original worker-creating Catch2 v2 case selected through its native filter, with unchanged producer/listener/waiter counts and loops. Native XML must report exactly the selected upstream case. Each whole framework invocation is one JUnit case.",
+    "app_args": [
+      "*void (int)",
+      "--reporter=xml",
+      "--use-colour=no",
+      "--order=lex"
+    ],
+    "native_cases": 1,
+    "native_case_names": [
+      "eventpp_waiter_instrumented"
+    ],
+    "native_worker_creations": {
+      "eventpp_waiter_native": 256
+    },
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  },
+  {
+    "repository": "eventpp",
+    "name": "concurrency_eventpp_one_waiter",
+    "binary": ":eventpp_waiter_instrumented",
+    "discovery": ":eventpp_waiter_native",
+    "framework": "catch2-v2",
+    "case_filter": "*",
+    "upstream_case": "EventQueue, multi threading, one thread waits",
+    "sources": [
+      "tests/unittest/test_queue_multithread.cpp"
+    ],
+    "source_review": "Original worker-creating Catch2 v2 case selected through its native filter, with unchanged producer/listener/waiter counts and loops. Native XML must report exactly the selected upstream case. Each whole framework invocation is one JUnit case.",
+    "app_args": [
+      "*one thread waits",
+      "--reporter=xml",
+      "--use-colour=no",
+      "--order=lex"
+    ],
+    "native_cases": 1,
+    "native_case_names": [
+      "eventpp_waiter_instrumented"
+    ],
+    "native_worker_creations": {
+      "eventpp_waiter_native": 3
+    },
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  },
+  {
+    "repository": "eventpp",
+    "name": "concurrency_eventpp_many_waiters",
+    "binary": ":eventpp_waiter_instrumented",
+    "discovery": ":eventpp_waiter_native",
+    "framework": "catch2-v2",
+    "case_filter": "*",
+    "upstream_case": "EventQueue, multi threading, many threads wait",
+    "sources": [
+      "tests/unittest/test_queue_multithread.cpp"
+    ],
+    "source_review": "Original worker-creating Catch2 v2 case selected through its native filter, with unchanged producer/listener/waiter counts and loops. Native XML must report exactly the selected upstream case. Each whole framework invocation is one JUnit case.",
+    "app_args": [
+      "*many threads wait",
+      "--reporter=xml",
+      "--use-colour=no",
+      "--order=lex"
+    ],
+    "native_cases": 1,
+    "native_case_names": [
+      "eventpp_waiter_instrumented"
+    ],
+    "native_worker_creations": {
+      "eventpp_waiter_native": 90
+    },
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  }
+]

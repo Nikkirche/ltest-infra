@@ -1,0 +1,31 @@
+[
+  {
+    "name": "concurrency_cppcommon_unnamed",
+    "srcs": [
+      "frameworks/catch2_main.cpp",
+      "@cppcommon//:tests/test_threads_barrier.cpp",
+      "@cppcommon//:tests/test_threads_mutex.cpp",
+      "@cppcommon//:tests/test_threads_spin_lock.cpp",
+      "@cppcommon//:tests/test_threads_spin_barrier.cpp",
+      "@cppcommon//:tests/test_threads_seq_lock.cpp",
+      "@cppcommon//:tests/test_threads_semaphore.cpp",
+      "@cppcommon//:tests/test_threads_rw_lock.cpp",
+      "@cppcommon//:tests/test_threads_latch.cpp",
+      "@cppcommon//:tests/test_threads_event_manual_reset.cpp",
+      "@cppcommon//:tests/test_threads_wait_ring.cpp",
+      "@cppcommon//:tests/test_threads_wait_queue.cpp",
+      "@cppcommon//:tests/test_threads_event_auto_reset.cpp",
+      "@cppcommon//:tests/test_threads_critical_section.cpp",
+      "@cppcommon//:tests/test_threads_condition_variable.cpp",
+      "@cppcommon//:tests/test_threads_wait_batcher.cpp"
+    ],
+    "deps": [
+      ":concurrency_cppcommon_library",
+      "@catch2//:catch2"
+    ],
+    "native_deps": [
+      ":concurrency_cppcommon_native_library",
+      "@catch2//:catch2"
+    ]
+  }
+]

@@ -1,0 +1,11 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.hh", "**/*.hxx", "**/*.ipp", "**/*.inl", "**/*.inc", "**/*.tcc", "**/*.c"]),
+    includes = ["src", "deps/fpconv", "deps/fast_float"],
+    defines = ["REDIS_TEST"],
+    linkopts = ["-Wl,--gc-sections", "-pthread", "-lm"],
+)
+
+exports_files(["src/crc64.c", "src/crcspeed.c", "src/crccombine.c", "src/zmalloc.c", "src/redisassert.c"])

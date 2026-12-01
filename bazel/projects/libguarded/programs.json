@@ -1,0 +1,92 @@
+[
+  {
+    "name": "concurrency_libguarded_cow",
+    "srcs": [
+      "frameworks/catch2_v2_main.cpp",
+      "@libguarded//:test/test_cow.cpp"
+    ],
+    "deps": [
+      "@libguarded//:headers",
+      ":libguarded_catch2_runtime"
+    ]
+  },
+  {
+    "name": "concurrency_libguarded_deferred",
+    "srcs": [
+      "frameworks/catch2_v2_main.cpp",
+      "@libguarded//:test/test_deferred.cpp"
+    ],
+    "deps": [
+      "@libguarded//:headers",
+      ":libguarded_catch2_runtime"
+    ]
+  },
+  {
+    "name": "concurrency_libguarded_lock",
+    "srcs": [
+      "frameworks/catch2_v2_main.cpp",
+      "//projects/libguarded:adapters/concurrency_libguarded_lock.cpp"
+    ],
+    "deps": [
+      "@libguarded//:headers",
+      ":libguarded_catch2_runtime",
+      "@libguarded//:concurrency_test_headers"
+    ],
+    "upstream_source": "test/test_lock.cpp"
+  },
+  {
+    "name": "concurrency_libguarded_lr",
+    "srcs": [
+      "frameworks/catch2_v2_main.cpp",
+      "@libguarded//:test/test_lr.cpp"
+    ],
+    "deps": [
+      "@libguarded//:headers",
+      ":libguarded_catch2_runtime"
+    ]
+  },
+  {
+    "name": "concurrency_libguarded_ordered",
+    "srcs": [
+      "frameworks/catch2_v2_main.cpp",
+      "@libguarded//:test/test_ordered.cpp"
+    ],
+    "deps": [
+      "@libguarded//:headers",
+      ":libguarded_catch2_runtime"
+    ]
+  },
+  {
+    "name": "concurrency_libguarded_rcu",
+    "srcs": [
+      "frameworks/catch2_v2_main.cpp",
+      "@libguarded//:test/test_rcu.cpp"
+    ],
+    "deps": [
+      "@libguarded//:headers",
+      ":libguarded_catch2_runtime"
+    ]
+  },
+  {
+    "name": "concurrency_libguarded_read_lock",
+    "srcs": [
+      "frameworks/catch2_v2_main.cpp",
+      "@libguarded//:test/test_read_lock.cpp"
+    ],
+    "deps": [
+      "@libguarded//:headers",
+      ":libguarded_catch2_runtime"
+    ]
+  },
+  {
+    "name": "concurrency_libguarded_shared",
+    "srcs": [
+      "frameworks/catch2_v2_main.cpp",
+      "@libguarded//:test/test_shared.cpp"
+    ],
+    "deps": [
+      "@libguarded//:headers",
+      ":libguarded_catch2_runtime"
+    ]
+  }
+]

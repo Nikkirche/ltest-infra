@@ -1,0 +1,46 @@
+[
+  {
+    "name": "concurrency_async_simple_mutex",
+    "srcs": [
+      "@async_simple//:async_simple/test/dotest.cpp",
+      "@async_simple//:async_simple/coro/test/MutexTest.cpp"
+    ],
+    "deps": [
+      "@async_simple//:coroutine_headers",
+      "@googletest//:gmock"
+    ]
+  },
+  {
+    "name": "concurrency_async_simple_sharedmutex",
+    "srcs": [
+      "@async_simple//:async_simple/test/dotest.cpp",
+      "@async_simple//:async_simple/coro/test/SharedMutexTest.cpp"
+    ],
+    "deps": [
+      "@async_simple//:coroutine_headers",
+      "@googletest//:gmock"
+    ]
+  },
+  {
+    "name": "concurrency_async_simple_semaphore",
+    "srcs": [
+      "@async_simple//:async_simple/test/dotest.cpp",
+      "@async_simple//:async_simple/coro/test/SemaphoreTest.cpp"
+    ],
+    "deps": [
+      "@async_simple//:coroutine_headers",
+      "@googletest//:gmock"
+    ]
+  },
+  {
+    "name": "concurrency_async_simple_conditionvariable",
+    "srcs": [
+      "@async_simple//:async_simple/test/dotest.cpp",
+      "@async_simple//:async_simple/coro/test/ConditionVariableTest.cpp"
+    ],
+    "deps": [
+      "@async_simple//:coroutine_headers",
+      "@googletest//:gmock"
+    ]
+  }
+]

@@ -1,0 +1,24 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["taskflow/**/*.hpp", "3rd-party/doctest/doctest.h"]),
+    includes = [".", "3rd-party/doctest"],
+    # Upstream's CMake ATOMIC_LIBRARY supplies 128-bit ObjectPool atomics.
+    linkopts = ["-latomic"],
+)
+
+exports_files(["unittests/test_workers.cpp"])
+exports_files([
+    "unittests/test_spsc.cpp",
+    "unittests/test_wsq.cpp",
+    "unittests/test_notifiers.cpp",
+    "unittests/test_object_pool.cpp",
+])
+
+cc_library(
+    name = "concurrency_test_headers",
+    hdrs = glob(["unittests/test_*.cpp", "unittests/**/*.hpp", "unittests/**/*.h"]),
+    includes = ["."],
+    deps = [":headers"],
+)

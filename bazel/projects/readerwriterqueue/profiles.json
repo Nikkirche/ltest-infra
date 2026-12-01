@@ -1,0 +1,35 @@
+[
+  {
+    "repository": "readerwriterqueue",
+    "name": "concurrency_readerwriterqueue",
+    "binary": ":moodycamel_readerwriterqueue_instrumented",
+    "discovery": ":moodycamel_readerwriterqueue_discovery",
+    "framework": "minitest",
+    "case_filter": "threaded,peek,pop,size_approx,blocking,blocking_circular_buffer",
+    "sources": [
+      "tests/unittests/unittests.cpp"
+    ],
+    "source_review": "All six upstream cases that construct SimpleThread workers, including helpers embedded in peek/pop/size and both blocking APIs; serial cases excluded.",
+    "app_args": [],
+    "shard_count": 2,
+    "native_cases": 6,
+    "rounds": 1,
+    "execution_timeout": 60,
+    "native_case_names": [
+      "blocking",
+      "blocking_circular_buffer",
+      "peek",
+      "pop",
+      "size_approx",
+      "threaded"
+    ],
+    "native_worker_creations": {
+      "blocking": 4,
+      "blocking_circular_buffer": 2,
+      "peek": 2,
+      "pop": 2,
+      "size_approx": 2,
+      "threaded": 2
+    }
+  }
+]

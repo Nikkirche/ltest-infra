@@ -1,0 +1,25 @@
+package(default_visibility = ["//visibility:public"])
+
+genrule(
+    name = "config",
+    outs = ["generated/benchmark/export.h"],
+    cmd = "printf '#pragma once\\n#define BENCHMARK_EXPORT\\n#define BENCHMARK_NO_EXPORT\\n' > $@",
+)
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.hh", "**/*.hxx", "**/*.ipp", "**/*.inl", "**/*.inc", "**/*.tcc", "**/*.c"]) + [":config"],
+    includes = ["include", "src", "generated"],
+    defines = ["BENCHMARK_STATIC_DEFINE=1"],
+    linkopts = ["-Wl,--gc-sections"],
+)
+
+exports_files(["test/statistics_gtest.cc", "src/statistics.cc", "src/check.cc", "src/string_util.cc"])
+
+cc_library(
+    name = "native_runtime",
+    srcs = glob(["src/*.cc"], exclude = ["src/benchmark_main.cc"]),
+    deps = [":headers"],
+    copts = ["-DHAVE_STD_REGEX", "-DHAVE_STEADY_CLOCK"],
+    testonly = True,
+)

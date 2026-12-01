@@ -1,0 +1,24 @@
+[
+  {
+    "repository": "trompeloeil",
+    "name": "concurrency_trompeloeil_thread_terror",
+    "binary": ":concurrency_trompeloeil_thread_terror_instrumented",
+    "discovery": ":concurrency_trompeloeil_thread_terror_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "test/thread_terror.cpp"
+    ],
+    "source_review": "Original maker, six allowers and six callers each retain 100000 iterations; expectation checks and final call/return-count equality unchanged.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_trompeloeil_thread_terror_instrumented"
+    ],
+    "native_worker_creations": {
+      "concurrency_trompeloeil_thread_terror_native": 13
+    },
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  }
+]

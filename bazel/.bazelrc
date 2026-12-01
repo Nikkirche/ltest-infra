@@ -1,0 +1,38 @@
+# Full campaigns retain a large action graph and execution log in memory.
+startup --host_jvm_args=-Xmx4096m
+startup --batch
+common --enable_bzlmod
+build --cxxopt=-std=c++20
+build --copt=-O1
+build --copt=-UNDEBUG
+build --action_env=PATH=/usr/local/bin:/usr/bin:/bin
+build --action_env=LTEST_TOOLCHAIN_ID
+build --action_env=GLIBC_TUNABLES=glibc.pthread.rseq=0
+build --jobs=8
+# Complete upstream Make builds run once in the Docker coordinator; their
+# independently scheduled test/seed actions still execute on farm workers.
+build --strategy=UpstreamBuild=local
+test --test_output=errors
+test --test_env=GLIBC_TUNABLES=glibc.pthread.rseq=0
+
+build:remote --remote_executor=grpc://127.0.0.1:8980
+build:remote --remote_instance_name=shard
+build:remote --spawn_strategy=remote
+build:remote --remote_local_fallback=false
+build:remote --remote_timeout=300
+build:remote --remote_default_exec_properties=ltest-environment=clang19
+
+build:ui --bes_backend=grpc://127.0.0.1:1985
+build:ui --bes_results_url=http://localhost:8080/invocation/
+build:ui --bes_timeout=30s
+
+# Runs get distinct TEST_RANDOM_SEED values. Change the base seed to explore
+# new schedules; an identical campaign may correctly come from cache.
+test:campaign --config=remote
+test:campaign --config=ui
+test:campaign --runs_per_test=2
+test:campaign --cache_test_results=yes
+test:campaign --test_arg=--seed=1729
+
+# Retain reports and undeclared outputs locally for the offline Allure importer.
+test:report --remote_download_outputs=all

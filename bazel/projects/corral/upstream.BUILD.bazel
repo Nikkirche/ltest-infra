@@ -1,0 +1,7 @@
+package(default_visibility = ["//visibility:public"])
+cc_library(
+    name = "headers",
+    hdrs = glob(["corral/**/*.h", "test/*.h"]),
+    includes = [".", "test"],
+)
+exports_files(["test/sync_primitive_test.cc", "test/channel_test.cc"])

@@ -1,0 +1,24 @@
+package(default_visibility = ["//visibility:public"])
+
+genrule(
+    name = "shim",
+    outs = ["generated/catch_amalgamated.hpp"],
+    cmd = "printf '#include <catch2/catch_all.hpp>\\n' > $@",
+)
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.hh", "**/*.hxx", "**/*.ipp", "**/*.inl", "**/*.inc", "**/*.tcc", "**/*.c"]) + [":shim"],
+    includes = ["generated", "include", "tests"],
+    defines = [],
+    linkopts = [],
+)
+
+exports_files(["tests/test_threads_spsc_ring_queue.cpp", "tests/test_threads_mpmc_ring_queue.cpp", "tests/test_threads_mpsc_linked_queue.cpp"])
+
+exports_files(["tests/test_threads_barrier.cpp", "tests/test_threads_mutex.cpp", "tests/test_threads_spin_lock.cpp", "tests/test_threads_spin_barrier.cpp", "tests/test_threads_seq_lock.cpp", "tests/test_threads_semaphore.cpp", "tests/test_threads_rw_lock.cpp", "tests/test_threads_latch.cpp", "tests/test_threads_event_manual_reset.cpp", "tests/test_threads_wait_ring.cpp", "tests/test_threads_wait_queue.cpp", "tests/test_threads_event_auto_reset.cpp", "tests/test_threads_critical_section.cpp", "tests/test_threads_condition_variable.cpp", "tests/test_threads_wait_batcher.cpp", "source/errors/exceptions.cpp", "source/errors/system_error.cpp", "source/errors/fatal.cpp", "source/system/cpu.cpp", "source/system/stack_trace.cpp", "source/time/timestamp.cpp", "source/threads/barrier.cpp", "source/threads/mutex.cpp", "source/threads/semaphore.cpp", "source/threads/rw_lock.cpp", "source/threads/latch.cpp", "source/threads/event_manual_reset.cpp", "source/threads/event_auto_reset.cpp", "source/threads/critical_section.cpp", "source/threads/condition_variable.cpp", "source/threads/thread.cpp"])
+
+filegroup(
+    name = "concurrency_sources",
+    srcs = ["source/errors/exceptions.cpp", "source/errors/system_error.cpp", "source/errors/fatal.cpp", "source/system/cpu.cpp", "source/system/stack_trace.cpp", "source/time/timestamp.cpp", "source/threads/barrier.cpp", "source/threads/mutex.cpp", "source/threads/semaphore.cpp", "source/threads/rw_lock.cpp", "source/threads/latch.cpp", "source/threads/event_manual_reset.cpp", "source/threads/event_auto_reset.cpp", "source/threads/critical_section.cpp", "source/threads/condition_variable.cpp", "source/threads/thread.cpp"],
+)

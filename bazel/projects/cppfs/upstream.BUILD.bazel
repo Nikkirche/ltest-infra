@@ -1,0 +1,17 @@
+package(default_visibility = ["//visibility:public"])
+
+genrule(
+    name = "config",
+    outs = ["generated/cppfs/cppfs_api.h"],
+    cmd = "printf '#pragma once\\n#define CPPFS_API\\n#define CPPFS_NO_EXPORT\\n' > $@",
+)
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.hh", "**/*.hxx", "**/*.ipp", "**/*.inl", "**/*.inc", "**/*.tcc", "**/*.c"]) + [":config"],
+    includes = ["source/cppfs/include", "generated"],
+    defines = [],
+    linkopts = [],
+)
+
+exports_files(["source/tests/cppfs-test/FilePath_test.cpp", "source/cppfs/source/FilePath.cpp"])

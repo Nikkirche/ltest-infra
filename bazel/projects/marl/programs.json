@@ -1,0 +1,22 @@
+[
+  {
+    "name": "concurrency_marl_more",
+    "srcs": [
+      "@marl//:src/marl_test.cpp",
+      "@marl//:src/scheduler_test.cpp",
+      "@marl//:src/pool_test.cpp",
+      "@marl//:src/dag_test.cpp",
+      "@marl//:src/parallelize_test.cpp",
+      "@marl//:src/blockingcall_test.cpp",
+      "@marl//:src/ticket_test.cpp"
+    ],
+    "deps": [
+      ":marl_library",
+      "@googletest//:gmock"
+    ],
+    "native_deps": [
+      ":marl_native_library",
+      "@googletest//:gmock"
+    ]
+  }
+]

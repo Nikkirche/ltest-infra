@@ -1,0 +1,9 @@
+package(default_visibility = ["//visibility:public"])
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/**/*.hpp", "test/*.hpp"]),
+    includes = ["include"],
+    deps = ["@boost_core//:headers", "@boost_compat//:headers"],
+    linkopts = ["-pthread", "-latomic", "-ldl"],
+)
+exports_files(["test/capture_result_async_test.cpp"])

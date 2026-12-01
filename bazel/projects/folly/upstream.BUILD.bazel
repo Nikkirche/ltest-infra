@@ -1,0 +1,11 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["folly/**/*.h", "folly/**/*.inc"]),
+    includes = ["."],
+    defines = ["FOLLY_NO_CONFIG"],
+    linkopts = ["-pthread", "-ldl"],
+)
+
+exports_files(["folly/test/AtomicLinkedListTest.cpp"])

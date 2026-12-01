@@ -1,0 +1,17 @@
+package(
+    default_visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["src/**/*.hpp", "src/**/*.h", "test/common/*.h", "test/common/*.hpp"]),
+    includes = ["src"],
+)
+
+exports_files(
+    [
+        "test/entt/core/monostate.cpp",
+        "test/entt/signal/dispatcher.cpp",
+        "test/entt/signal/emitter.cpp",
+    ],
+)

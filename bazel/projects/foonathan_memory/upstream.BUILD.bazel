@@ -1,0 +1,20 @@
+package(default_visibility = ["//visibility:public"])
+
+genrule(
+    name = "config",
+    outs = ["generated/foonathan/memory/config_impl.hpp"],
+    cmd = "printf '#pragma once\\n#include <cstddef>\\n#define FOONATHAN_MEMORY_CHECK_ALLOCATION_SIZE 1\\n#define FOONATHAN_MEMORY_IMPL_DEFAULT_ALLOCATOR heap_allocator\\n#define FOONATHAN_MEMORY_DEBUG_ASSERT 1\\n#define FOONATHAN_MEMORY_DEBUG_FILL 0\\n#define FOONATHAN_MEMORY_DEBUG_FENCE 0\\n#define FOONATHAN_MEMORY_DEBUG_LEAK_CHECK 0\\n#define FOONATHAN_MEMORY_DEBUG_POINTER_CHECK 0\\n#define FOONATHAN_MEMORY_DEBUG_DOUBLE_DEALLOC_CHECK 0\\n#define FOONATHAN_MEMORY_EXTERN_TEMPLATE 0\\n#define FOONATHAN_MEMORY_TEMPORARY_STACK_MODE 0\\n' > $@",
+)
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.ipp", "**/*.inc"]) + [":config"],
+    includes = ["include/foonathan/memory", "include", "generated/foonathan/memory", "test"],
+)
+
+exports_files([
+        "src/detail/align.cpp",
+        "src/detail/assert.cpp",
+        "test/detail/align.cpp",
+        "test/test.cpp",
+    ])

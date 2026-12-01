@@ -1,0 +1,10 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["xenium/**/*.hpp", "test/**/*.hpp"]),
+    includes = ["."],
+    linkopts = ["-latomic"],
+)
+
+exports_files(glob(["test/**/*.cpp"]))

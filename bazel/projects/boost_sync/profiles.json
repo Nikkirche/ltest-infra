@@ -1,0 +1,178 @@
+[
+  {
+    "repository": "boost_sync",
+    "name": "concurrency_boost_sync_mutex_test",
+    "binary": ":concurrency_boost_sync_mutex_test_instrumented",
+    "discovery": ":concurrency_boost_sync_mutex_test_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "test/run/mutex_test.cpp"
+    ],
+    "source_review": "Whole original Boost.Sync assertion harness with worker synchronization and original timing bounds. Includes original serial subchecks within the concurrent program.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_boost_sync_mutex_test_instrumented"
+    ],
+    "native_worker_creations": {
+      "concurrency_boost_sync_mutex_test_native": 10
+    },
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  },
+  {
+    "repository": "boost_sync",
+    "name": "concurrency_boost_sync_event_test",
+    "binary": ":concurrency_boost_sync_event_test_instrumented",
+    "discovery": ":concurrency_boost_sync_event_test_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "test/run/event_test.cpp"
+    ],
+    "source_review": "Whole original Boost.Sync assertion harness with worker synchronization and original timing bounds. Includes original serial subchecks within the concurrent program.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_boost_sync_event_test_instrumented"
+    ],
+    "native_worker_creations": {
+      "concurrency_boost_sync_event_test_native": 2
+    },
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  },
+  {
+    "repository": "boost_sync",
+    "name": "concurrency_boost_sync_semaphore_test",
+    "binary": ":concurrency_boost_sync_semaphore_test_instrumented",
+    "discovery": ":concurrency_boost_sync_semaphore_test_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "test/run/semaphore_test.cpp"
+    ],
+    "source_review": "Whole original Boost.Sync assertion harness with worker synchronization and original timing bounds. Includes original serial subchecks within the concurrent program.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_boost_sync_semaphore_test_instrumented"
+    ],
+    "native_worker_creations": {
+      "concurrency_boost_sync_semaphore_test_native": 1
+    },
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  },
+  {
+    "repository": "boost_sync",
+    "name": "concurrency_boost_sync_condition_variable",
+    "binary": ":concurrency_boost_sync_condition_variable_instrumented",
+    "discovery": ":concurrency_boost_sync_condition_variable_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "test/run/condition_variable.cpp"
+    ],
+    "source_review": "Whole original Boost.Sync assertion harness with worker synchronization and original timing bounds. Includes original serial subchecks within the concurrent program.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_boost_sync_condition_variable_instrumented"
+    ],
+    "native_worker_creations": {
+      "concurrency_boost_sync_condition_variable_native": 3
+    },
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  },
+  {
+    "repository": "boost_sync",
+    "name": "concurrency_boost_sync_condition_variable_notify_one",
+    "binary": ":concurrency_boost_sync_condition_variable_notify_one_instrumented",
+    "discovery": ":concurrency_boost_sync_condition_variable_notify_one_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "test/run/condition_variable_notify_one.cpp"
+    ],
+    "source_review": "Whole original Boost.Sync assertion harness with worker synchronization and original timing bounds. Includes original serial subchecks within the concurrent program.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_boost_sync_condition_variable_notify_one_instrumented"
+    ],
+    "native_worker_creations": {
+      "concurrency_boost_sync_condition_variable_notify_one_native": 20
+    },
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  },
+  {
+    "repository": "boost_sync",
+    "name": "concurrency_boost_sync_condition_variable_notify_all",
+    "binary": ":concurrency_boost_sync_condition_variable_notify_all_instrumented",
+    "discovery": ":concurrency_boost_sync_condition_variable_notify_all_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "test/run/condition_variable_notify_all.cpp"
+    ],
+    "source_review": "Whole original Boost.Sync assertion harness with worker synchronization and original timing bounds. Includes original serial subchecks within the concurrent program.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_boost_sync_condition_variable_notify_all_instrumented"
+    ],
+    "native_worker_creations": {
+      "concurrency_boost_sync_condition_variable_notify_all_native": 40
+    },
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  },
+  {
+    "repository": "boost_sync",
+    "name": "concurrency_boost_sync_timed_wait",
+    "binary": ":concurrency_boost_sync_timed_wait_instrumented",
+    "discovery": ":concurrency_boost_sync_timed_wait_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "test/run/condition_variable_timed_wait_times_out.cpp"
+    ],
+    "source_review": "Original timeout regressions execute under worker/monitor helpers; original two-second waits and assertion harness unchanged.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_boost_sync_timed_wait_instrumented"
+    ],
+    "native_worker_creations": {
+      "concurrency_boost_sync_timed_wait_native": 16
+    },
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  },
+  {
+    "repository": "boost_sync",
+    "name": "concurrency_boost_sync_thread_specific_ptr",
+    "binary": ":boost_sync_thread_specific_ptr_instrumented",
+    "discovery": ":boost_sync_thread_specific_ptr_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "test/run/thread_specific_ptr.cpp"
+    ],
+    "source_review": "Enable original worker/TLS cleanup executable presently available only as a manual profile. Original checks and worker counts unchanged.",
+    "native_cases": 1,
+    "native_case_names": [
+      "boost_sync_thread_specific_ptr_instrumented"
+    ],
+    "native_worker_creations": {
+      "boost_sync_thread_specific_ptr_native": 22
+    },
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  }
+]

@@ -1,0 +1,14 @@
+package(default_visibility = ["//visibility:public"])
+genrule(
+    name = "export_header",
+    outs = ["generated/asynqro/impl/asynqro_export.h"],
+    cmd = "printf '#pragma once\n#define ASYNQRO_EXPORT\n#define ASYNQRO_NO_EXPORT\n' > $@",
+)
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/asynqro/**", "tests/**/*.h"]) + [":export_header"],
+    includes = ["include", "generated", "tests"],
+    linkopts = ["-pthread"],
+)
+filegroup(name = "sources", srcs = ["src/future.cpp", "src/failure_handling.cpp", "src/tasksdispatcher.cpp"])
+exports_files(["tests/tasks/tasks_test.cpp"])

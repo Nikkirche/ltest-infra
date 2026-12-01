@@ -1,0 +1,163 @@
+[
+  {
+    "repository": "boost_atomic",
+    "name": "concurrency_boost_atomic_wait_api",
+    "binary": ":concurrency_boost_atomic_wait_api_instrumented",
+    "discovery": ":concurrency_boost_atomic_wait_api_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "test/wait_api.cpp",
+      "src/lock_pool.cpp"
+    ],
+    "source_review": "Complete original atomic/wait concurrency driver with generic pinned lock-pool implementation compiled alongside tests (instrumented product, native control copy). Original waits, two-thread baseline calibration and ten samples retained; ordering may report intrinsic ordering too strong. wait_fuzz uses original hardware_concurrency()+4 workers and 4096 notification count; liveness/crash contract. Inline x86 assembly atomics remain opaque to LLVM instrumentation.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_boost_atomic_wait_api_instrumented"
+    ],
+    "native_worker_counts": [
+      28
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  },
+  {
+    "repository": "boost_atomic",
+    "name": "concurrency_boost_atomic_wait_ref_api",
+    "binary": ":concurrency_boost_atomic_wait_ref_api_instrumented",
+    "discovery": ":concurrency_boost_atomic_wait_ref_api_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "test/wait_ref_api.cpp",
+      "src/lock_pool.cpp"
+    ],
+    "source_review": "Complete original atomic/wait concurrency driver with generic pinned lock-pool implementation compiled alongside tests (instrumented product, native control copy). Original waits, two-thread baseline calibration and ten samples retained; ordering may report intrinsic ordering too strong. wait_fuzz uses original hardware_concurrency()+4 workers and 4096 notification count; liveness/crash contract. Inline x86 assembly atomics remain opaque to LLVM instrumentation.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_boost_atomic_wait_ref_api_instrumented"
+    ],
+    "native_worker_counts": [
+      28
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  },
+  {
+    "repository": "boost_atomic",
+    "name": "concurrency_boost_atomic_atomicity",
+    "binary": ":concurrency_boost_atomic_atomicity_instrumented",
+    "discovery": ":concurrency_boost_atomic_atomicity_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "test/atomicity.cpp",
+      "src/lock_pool.cpp"
+    ],
+    "source_review": "Complete original atomic/wait concurrency driver with generic pinned lock-pool implementation compiled alongside tests (instrumented product, native control copy). Original waits, two-thread baseline calibration and ten samples retained; ordering may report intrinsic ordering too strong. wait_fuzz uses original hardware_concurrency()+4 workers and 4096 notification count; liveness/crash contract. Inline x86 assembly atomics remain opaque to LLVM instrumentation.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_boost_atomic_atomicity_instrumented"
+    ],
+    "native_worker_counts": [
+      24
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  },
+  {
+    "repository": "boost_atomic",
+    "name": "concurrency_boost_atomic_atomicity_ref",
+    "binary": ":concurrency_boost_atomic_atomicity_ref_instrumented",
+    "discovery": ":concurrency_boost_atomic_atomicity_ref_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "test/atomicity_ref.cpp",
+      "src/lock_pool.cpp"
+    ],
+    "source_review": "Complete original atomic/wait concurrency driver with generic pinned lock-pool implementation compiled alongside tests (instrumented product, native control copy). Original waits, two-thread baseline calibration and ten samples retained; ordering may report intrinsic ordering too strong. wait_fuzz uses original hardware_concurrency()+4 workers and 4096 notification count; liveness/crash contract. Inline x86 assembly atomics remain opaque to LLVM instrumentation.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_boost_atomic_atomicity_ref_instrumented"
+    ],
+    "native_worker_counts": [
+      24
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  },
+  {
+    "repository": "boost_atomic",
+    "name": "concurrency_boost_atomic_ordering",
+    "binary": ":concurrency_boost_atomic_ordering_instrumented",
+    "discovery": ":concurrency_boost_atomic_ordering_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "test/ordering.cpp",
+      "src/lock_pool.cpp"
+    ],
+    "source_review": "Complete original atomic/wait concurrency driver with generic pinned lock-pool implementation compiled alongside tests (instrumented product, native control copy). Original waits, two-thread baseline calibration and ten samples retained; ordering may report intrinsic ordering too strong. wait_fuzz uses original hardware_concurrency()+4 workers and 4096 notification count; liveness/crash contract. Inline x86 assembly atomics remain opaque to LLVM instrumentation.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_boost_atomic_ordering_instrumented"
+    ],
+    "native_worker_counts": [
+      22
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  },
+  {
+    "repository": "boost_atomic",
+    "name": "concurrency_boost_atomic_ordering_ref",
+    "binary": ":concurrency_boost_atomic_ordering_ref_instrumented",
+    "discovery": ":concurrency_boost_atomic_ordering_ref_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "test/ordering_ref.cpp",
+      "src/lock_pool.cpp"
+    ],
+    "source_review": "Complete original atomic/wait concurrency driver with generic pinned lock-pool implementation compiled alongside tests (instrumented product, native control copy). Original waits, two-thread baseline calibration and ten samples retained; ordering may report intrinsic ordering too strong. wait_fuzz uses original hardware_concurrency()+4 workers and 4096 notification count; liveness/crash contract. Inline x86 assembly atomics remain opaque to LLVM instrumentation.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_boost_atomic_ordering_ref_instrumented"
+    ],
+    "native_worker_counts": [
+      22
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  },
+  {
+    "repository": "boost_atomic",
+    "name": "concurrency_boost_atomic_wait_fuzz",
+    "binary": ":concurrency_boost_atomic_wait_fuzz_instrumented",
+    "discovery": ":concurrency_boost_atomic_wait_fuzz_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "test/wait_fuzz.cpp",
+      "src/lock_pool.cpp"
+    ],
+    "source_review": "Complete original atomic/wait concurrency driver with generic pinned lock-pool implementation compiled alongside tests (instrumented product, native control copy). Original waits, two-thread baseline calibration and ten samples retained; ordering may report intrinsic ordering too strong. wait_fuzz uses original hardware_concurrency()+4 workers and 4096 notification count; liveness/crash contract. Inline x86 assembly atomics remain opaque to LLVM instrumentation.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_boost_atomic_wait_fuzz_instrumented"
+    ],
+    "native_worker_counts": [
+      20
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  }
+]

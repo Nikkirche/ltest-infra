@@ -1,0 +1,12 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/**/*.hpp", "test/unit-test/*.hpp"]),
+    includes = ["include", "test/unit-test"],
+    defines = ["UNIT_TEST_STEP=0"],
+    deps = ["@function2//:headers"],
+    linkopts = ["-pthread"],
+)
+
+exports_files(["test/unit-test/test-continuable.cpp", "test/unit-test/single/test-continuable-promise.cpp", "test/unit-test/single/test-continuable-result.cpp", "test/unit-test/single/test-continuable-ready.cpp", "test/unit-test/multi/test-continuable-base-executors.cpp"])

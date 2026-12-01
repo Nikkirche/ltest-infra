@@ -1,0 +1,24 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["async_simple/**/*.h"]),
+    includes = ["."],
+    linkopts = ["-pthread"],
+)
+
+exports_files(["async_simple/coro/test/LatchTest.cpp", "async_simple/coro/test/SpinLockTest.cpp", "async_simple/test/dotest.cpp", "async_simple/util/test/ThreadPoolTest.cpp"])
+
+cc_library(
+    name = "coroutine_headers",
+    deps = [":headers"],
+    defines = ["ASYNC_SIMPLE_HAS_NOT_AIO"],
+)
+
+exports_files(["async_simple/coro/test/MutexTest.cpp"])
+
+exports_files(["async_simple/coro/test/SharedMutexTest.cpp"])
+
+exports_files(["async_simple/coro/test/SemaphoreTest.cpp"])
+
+exports_files(["async_simple/coro/test/ConditionVariableTest.cpp"])

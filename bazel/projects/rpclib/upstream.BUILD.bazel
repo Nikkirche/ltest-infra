@@ -1,0 +1,17 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    defines = ["RPCLIB_MSGPACK=clmdep_msgpack", "RPCLIB_CXX_STANDARD=14", "RPCLIB_FMT=clmdep_fmt"],
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.ipp", "**/*.inc", "**/*.inl"], exclude = ["dependencies/include/gtest/**", "dependencies/include/gmock/**"]),
+    includes = ["include", "tests", "dependencies/include"],
+)
+
+exports_files([
+        "dependencies/src/format.cc",
+        "lib/rpc/detail/client_error.cc",
+        "lib/rpc/detail/response.cc",
+        "lib/rpc/dispatcher.cc",
+        "lib/rpc/this_handler.cc",
+        "tests/rpc/dispatcher_test.cc",
+    ])

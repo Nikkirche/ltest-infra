@@ -1,0 +1,15 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.ipp", "**/*.inc", "**/*.inl", "**/*.c"]),
+    includes = ["include", "src"],
+    linkopts = ["-Wl,--gc-sections"],
+)
+
+exports_files([
+    "src/utils/error.cpp",
+    "src/utils/string_view.cpp",
+    "test/unit/internals/span.cpp",
+    "test/unit/internals/string_view.cpp",
+])

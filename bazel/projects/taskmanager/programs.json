@@ -1,0 +1,47 @@
+[
+  {
+    "name": "concurrency_taskmanager_scheduler",
+    "srcs": [
+      "@taskmanager//:test/main.cpp",
+      "@taskmanager//:test/SchedulerTest.cpp"
+    ],
+    "deps": [
+      ":concurrency_taskmanager_library",
+      "@googletest//:gmock"
+    ],
+    "native_deps": [
+      ":concurrency_taskmanager_native_library",
+      "@googletest//:gmock"
+    ]
+  },
+  {
+    "name": "concurrency_taskmanager_manager",
+    "srcs": [
+      "@taskmanager//:test/main.cpp",
+      "@taskmanager//:test/ManagerTest.cpp"
+    ],
+    "deps": [
+      ":concurrency_taskmanager_library",
+      "@googletest//:gmock"
+    ],
+    "native_deps": [
+      ":concurrency_taskmanager_native_library",
+      "@googletest//:gmock"
+    ]
+  },
+  {
+    "name": "concurrency_taskmanager_threadpool",
+    "srcs": [
+      "@taskmanager//:test/main.cpp",
+      "@taskmanager//:test/detail/ThreadpoolTest.cpp"
+    ],
+    "deps": [
+      ":concurrency_taskmanager_library",
+      "@googletest//:gmock"
+    ],
+    "native_deps": [
+      ":concurrency_taskmanager_native_library",
+      "@googletest//:gmock"
+    ]
+  }
+]

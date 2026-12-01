@@ -1,0 +1,11 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["dev/so_5/**/*.hpp", "dev/test/3rd_party/various_helpers/*.hpp"]),
+    includes = ["dev"],
+    defines = ["SO_5_STATIC_LIB"],
+    linkopts = ["-pthread"],
+)
+
+exports_files(["dev/so_5/disp/mpsc_queue_traits/pub.cpp", "dev/test/so_5/mpsc_queue_traits/locks/main.cpp"])

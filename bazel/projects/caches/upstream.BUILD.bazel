@@ -1,0 +1,18 @@
+package(
+    default_visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/**/*.hpp"]),
+    includes = ["include"],
+)
+
+exports_files(
+    [
+        "test/lru_cache_tests.cpp",
+        "test/lfu_cache_tests.cpp",
+        "test/fifo_cache_tests.cpp",
+        "test/nopolicy_cache_tests.cpp",
+    ],
+)

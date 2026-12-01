@@ -1,0 +1,3 @@
+package(default_visibility = ["//visibility:public"])
+cc_library(name = "headers", hdrs = glob(["include/**/*.h", "test/**/*.h"]), includes = ["include"], defines = ["DOCTEST_CONFIG_NO_POSIX_SIGNALS", "DOCTEST_CONFIG_NO_MULTITHREADING"], linkopts = ["-pthread"])
+exports_files(["test/Main.cpp", "test/Conditional.cpp", "test/SimpleTypes.cpp", "test/StringTypes.cpp", "test/StdContainers.cpp"])

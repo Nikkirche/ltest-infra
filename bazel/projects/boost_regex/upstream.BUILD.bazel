@@ -1,0 +1,17 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.ipp", "**/*.inc"]),
+    includes = ["include", "src"],
+    defines = ["BOOST_REGEX_NO_LIB"],
+)
+
+exports_files([
+        "src/posix_api.cpp",
+        "src/regex.cpp",
+        "src/regex_debug.cpp",
+        "src/static_mutex.cpp",
+        "src/wide_posix_api.cpp",
+        "test/quick.cpp",
+    ])

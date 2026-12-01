@@ -1,0 +1,14 @@
+package(default_visibility = ["//visibility:public"])
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/**/*.hpp", "test/*.h", "test/*.cpp"]),
+    includes = ["include", ".", "test"],
+)
+# Include upstream static test functions in the adapter's translation unit.
+genrule(
+    name = "thread_adapter",
+    srcs = ["test/signal-threaded.cpp"],
+    outs = ["thread_adapter.cpp"],
+    cmd = "{ printf '#define main ltest_sigslot_original_main\\n#include \"test/signal-threaded.cpp\"\\n#undef main\\n#include <gtest/gtest.h>\\n'; sed -n -E 's/^static void (test_threaded_[a-z_]+)\\(\\) [{].*$$/TEST(SigslotThreaded, \\1) { \\1(); }/p' $(<); } > $@",
+)
+exports_files(["test/recursive.cpp"])

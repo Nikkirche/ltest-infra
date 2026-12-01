@@ -1,0 +1,25 @@
+package(default_visibility = ["//visibility:public"])
+
+exports_files([
+    "test/atomic_api.cpp",
+    "test/atomic_ref_api.cpp",
+    "test/lockfree.cpp",
+    "test/wait_api.cpp",
+    "test/wait_ref_api.cpp",
+])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/**/*.hpp", "test/*.hpp"]),
+    includes = ["include", "test"],
+    linkopts = ["-lboost_atomic", "-lboost_thread", "-lboost_chrono", "-latomic", "-pthread"],
+)
+
+exports_files(["test/atomicity.cpp", "test/atomicity_ref.cpp", "test/ordering.cpp", "test/ordering_ref.cpp", "test/wait_fuzz.cpp", "src/lock_pool.cpp"])
+
+cc_library(
+    name = "concurrency_headers",
+    hdrs = glob(["include/**/*.hpp", "test/*.hpp", "src/*.hpp", "src/*.ipp"]),
+    includes = ["include", "test", "src"],
+    linkopts = ["-lboost_thread", "-lboost_chrono", "-lboost_date_time", "-latomic", "-pthread"],
+)

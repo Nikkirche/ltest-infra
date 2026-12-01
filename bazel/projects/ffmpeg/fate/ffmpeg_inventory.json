@@ -1,0 +1,3671 @@
+[
+  {
+    "name": "ffmpeg_fate_checkasm_aacencdsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=aacencdsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-aacencdsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_aacpsdsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=aacpsdsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-aacpsdsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_ac3dsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=ac3dsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-ac3dsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_aes",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=aes",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-aes",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_af_afir",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=af_afir",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-af_afir",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_alacdsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=alacdsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-alacdsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_apv_dsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=apv_dsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-apv_dsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_audiodsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=audiodsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-audiodsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_av_tx",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=av_tx",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-av_tx",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_base64",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=base64",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-base64",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_bitpackeddec",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=bitpackeddec",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-bitpackeddec",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_blockdsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=blockdsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-blockdsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_bswapdsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=bswapdsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-bswapdsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_cavsdsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=cavsdsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-cavsdsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_crc",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=crc",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-crc",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_dcadsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=dcadsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-dcadsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_diracdsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=diracdsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-diracdsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_exrdsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=exrdsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-exrdsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_fdctdsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=fdctdsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-fdctdsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_fixed_dsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=fixed_dsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-fixed_dsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_flacdsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=flacdsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-flacdsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_float_dsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=float_dsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-float_dsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_g722dsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=g722dsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-g722dsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_h263dsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=h263dsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-h263dsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_h264chroma",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=h264chroma",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-h264chroma",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_h264dsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=h264dsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-h264dsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_h264pred",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=h264pred",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-h264pred",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_h264qpel",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=h264qpel",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-h264qpel",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_hevc_add_res",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=hevc_add_res",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-hevc_add_res",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_hevc_deblock",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=hevc_deblock",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-hevc_deblock",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_hevc_dequant",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=hevc_dequant",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-hevc_dequant",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_hevc_idct",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=hevc_idct",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-hevc_idct",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_hevc_pel",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=hevc_pel",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-hevc_pel",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_hevc_pred",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=hevc_pred",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-hevc_pred",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_hevc_sao",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=hevc_sao",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-hevc_sao",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_hpeldsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=hpeldsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-hpeldsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_huffyuvdsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=huffyuvdsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-huffyuvdsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_huffyuvencdsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=huffyuvencdsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-huffyuvencdsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_idctdsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=idctdsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-idctdsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_jpeg2000dsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=jpeg2000dsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-jpeg2000dsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_llauddsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=llauddsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-llauddsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_lls",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=lls",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-lls",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_llviddsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=llviddsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-llviddsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_llvidencdsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=llvidencdsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-llvidencdsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_lpc",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=lpc",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-lpc",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_motion",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=motion",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-motion",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_mpeg4videodsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=mpeg4videodsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-mpeg4videodsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_mpegvideo_unquantize",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=mpegvideo_unquantize",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-mpegvideo_unquantize",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_mpegvideoencdsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=mpegvideoencdsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-mpegvideoencdsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_opusdsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=opusdsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-opusdsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_pixblockdsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=pixblockdsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-pixblockdsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_pixelutils",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=pixelutils",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-pixelutils",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_png",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=png",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-png",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_proresdsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=proresdsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-proresdsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_qpeldsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=qpeldsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-qpeldsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_sbrdsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=sbrdsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-sbrdsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_rv34dsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=rv34dsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-rv34dsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_rv40dsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=rv40dsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-rv40dsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_sbcdsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=sbcdsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-sbcdsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_scene_sad",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=scene_sad",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-scene_sad",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_snowdsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=snowdsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-snowdsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_svq1enc",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=svq1enc",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-svq1enc",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_synth_filter",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=synth_filter",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-synth_filter",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_sw_gbrp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=sw_gbrp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-sw_gbrp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_sw_ops",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=sw_ops",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-sw_ops",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_sw_range_convert",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=sw_range_convert",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-sw_range_convert",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_sw_rgb",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=sw_rgb",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-sw_rgb",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_sw_scale",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=sw_scale",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-sw_scale",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_sw_xyz2rgb",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=sw_xyz2rgb",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-sw_xyz2rgb",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_sw_yuv2rgb",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=sw_yuv2rgb",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-sw_yuv2rgb",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_sw_yuv2yuv",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=sw_yuv2yuv",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-sw_yuv2yuv",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_takdsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=takdsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-takdsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_ttadsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=ttadsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-ttadsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_ttaencdsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=ttaencdsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-ttaencdsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_utvideodsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=utvideodsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-utvideodsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_v210dec",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=v210dec",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-v210dec",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_v210enc",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=v210enc",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-v210enc",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_vc1dsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=vc1dsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-vc1dsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_vf_blackdetect",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=vf_blackdetect",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-vf_blackdetect",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_vf_blend",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=vf_blend",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-vf_blend",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_vf_bwdif",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=vf_bwdif",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-vf_bwdif",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_vf_colordetect",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=vf_colordetect",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-vf_colordetect",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_vf_colorspace",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=vf_colorspace",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-vf_colorspace",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_vf_eq",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=vf_eq",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-vf_eq",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_vf_fspp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=vf_fspp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-vf_fspp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_vf_gblur",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=vf_gblur",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-vf_gblur",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_vf_hflip",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=vf_hflip",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-vf_hflip",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_vf_idet",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=vf_idet",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-vf_idet",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_vf_nlmeans",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=vf_nlmeans",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-vf_nlmeans",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_vf_pp7",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=vf_pp7",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-vf_pp7",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_vf_threshold",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=vf_threshold",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-vf_threshold",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_vf_sobel",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=vf_sobel",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-vf_sobel",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_videodsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=videodsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-videodsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_vorbisdsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=vorbisdsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-vorbisdsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_vp3dsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=vp3dsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-vp3dsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_vp6dsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=vp6dsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-vp6dsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_vp8dsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=vp8dsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-vp8dsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_vp9dsp",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=vp9dsp",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-vp9dsp",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_vvc_alf",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=vvc_alf",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-vvc_alf",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_vvc_mc",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=vvc_mc",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-vvc_mc",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_vvc_pred",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=vvc_pred",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-vvc_pred",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_checkasm_vvc_sao",
+    "program": "tests/checkasm/checkasm",
+    "app_args": [
+      "--test=vvc_sao",
+      "1729"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-checkasm-vvc_sao",
+      "--comparison=null",
+      "--checkasm"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_api_threadmessage",
+    "program": "tests/api/api-threadmessage-test",
+    "app_args": [
+      "3",
+      "10",
+      "30",
+      "50",
+      "2",
+      "20",
+      "40"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-api-threadmessage",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": true
+  },
+  {
+    "name": "ffmpeg_fate_api_ac3_flush",
+    "program": "tests/api/api-ac3-flush-test",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-api-ac3-flush",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_api_flac",
+    "program": "tests/api/api-flac-test",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-api-flac",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_api_skip_samples",
+    "program": "tests/api/api-skip-samples-test",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-api-skip-samples",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/api-skip-samples",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_api_movtext",
+    "program": "tests/api/api-movtext-test",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-api-movtext",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/api-movtext",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_api_hevc_mp4toannexb",
+    "program": "tests/api/api-hevc-mp4toannexb-test",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-api-hevc-mp4toannexb",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/api-hevc-mp4toannexb",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_api_enc_parser",
+    "program": "tests/api/api-enc-parser-test",
+    "app_args": [
+      "h261",
+      "176",
+      "144"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-api-enc-parser",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/api-enc-parser",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_api_enc_parser_cif",
+    "program": "tests/api/api-enc-parser-test",
+    "app_args": [
+      "h261",
+      "352",
+      "288"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-api-enc-parser-cif",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/api-enc-parser-cif",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_api_movenc",
+    "program": "tests/api/api-movenc-test",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-api-movenc",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/api-movenc",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_filter_drawutils",
+    "program": "libavfilter/tests/drawutils",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-filter-drawutils",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/filter-drawutils",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_filter_nlmeans_integral",
+    "program": "libavfilter/tests/integral",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-filter-nlmeans-integral",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_ac3_bit_allocation",
+    "program": "libavcodec/tests/ac3",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-ac3-bit-allocation",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/ac3-bit-allocation",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_apv_entropy",
+    "program": "libavcodec/tests/apv",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-apv-entropy",
+      "--comparison=diff"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_avpacket",
+    "program": "libavcodec/tests/avpacket",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-avpacket",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_packet_side_data_handle",
+    "program": "libavcodec/tests/packet_side_data_handle",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-packet-side-data-handle",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/packet-side-data-handle",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_bitstream_be",
+    "program": "libavcodec/tests/bitstream_be",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-bitstream-be",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_bitstream_le",
+    "program": "libavcodec/tests/bitstream_le",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-bitstream-le",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_cabac",
+    "program": "libavcodec/tests/cabac",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-cabac",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_celp_math",
+    "program": "libavcodec/tests/celp_math",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-celp_math",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_codec_desc",
+    "program": "libavcodec/tests/codec_desc",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-codec_desc",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_golomb",
+    "program": "libavcodec/tests/golomb",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-golomb",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_hashtable",
+    "program": "libavcodec/tests/hashtable",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-hashtable",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_idct8x8_0",
+    "program": "libavcodec/tests/dct",
+    "app_args": [
+      "-i",
+      "0"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-idct8x8-0",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_idct8x8_1",
+    "program": "libavcodec/tests/dct",
+    "app_args": [
+      "-i",
+      "1"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-idct8x8-1",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_idct8x8_2",
+    "program": "libavcodec/tests/dct",
+    "app_args": [
+      "-i",
+      "2"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-idct8x8-2",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_idct248",
+    "program": "libavcodec/tests/dct",
+    "app_args": [
+      "-4"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-idct248",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_dct8x8",
+    "program": "libavcodec/tests/dct",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-dct8x8",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_h264_levels",
+    "program": "libavcodec/tests/h264_levels",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-h264-levels",
+      "--comparison=diff"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_h265_levels",
+    "program": "libavcodec/tests/h265_levels",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-h265-levels",
+      "--comparison=diff"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_mpeg12framerate",
+    "program": "libavcodec/tests/mpeg12framerate",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-mpeg12framerate",
+      "--comparison=diff"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_rangecoder",
+    "program": "libavcodec/tests/rangecoder",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-rangecoder",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_snow_dwt",
+    "program": "libavcodec/tests/snowenc",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-snow-dwt",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/snow-dwt",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_mathops",
+    "program": "libavcodec/tests/mathops",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-mathops",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_j2k_dwt",
+    "program": "libavcodec/tests/jpeg2000dwt",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-j2k-dwt",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/j2k-dwt",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_libavcodec_avcodec",
+    "program": "libavcodec/tests/avcodec",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-libavcodec-avcodec",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_libavcodec_huffman",
+    "program": "libavcodec/tests/mjpegenc_huffman",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-libavcodec-huffman",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_libavcodec_htmlsubtitles",
+    "program": "libavcodec/tests/htmlsubtitles",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-libavcodec-htmlsubtitles",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/libavcodec-htmlsubtitles",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_mkdir",
+    "program": "libavformat/tests/mkdir",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-mkdir",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_rename",
+    "program": "libavformat/tests/rename",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-rename",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_seek_utils",
+    "program": "libavformat/tests/seek_utils",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-seek_utils",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/seek_utils",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_id3v2enc",
+    "program": "libavformat/tests/id3v2enc",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-id3v2enc",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/id3v2enc",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_id3v2chap",
+    "program": "libavformat/tests/id3v2chap",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-id3v2chap",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/id3v2chap",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_auenc",
+    "program": "libavformat/tests/auenc",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-auenc",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/auenc",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_http_status_line",
+    "program": "libavformat/tests/http",
+    "app_args": [
+      "HTTP/1.1 200 OK",
+      "HTTP/1.0 200 OK",
+      "HTTP/1.1 404 Not Found",
+      "HTTP/1.1 500 Internal Server Error",
+      "HTTP/1.1 204 No Content",
+      "HTTP/1.1 200",
+      "HTTP/1.1",
+      "HTTP/1.1 OK",
+      "HTTP",
+      "200 OK",
+      "NOT A STATUS LINE",
+      "",
+      "ICY 200 OK",
+      "ICY 404 Not Found",
+      "HTTP/1.1 200OK",
+      "HTTP/1.1 +200 Plus",
+      "HTTP/1.1 20 Short",
+      "HTTP/1.1 2000 Four",
+      "HTTP/x 200 Bad version",
+      "http/1.1 200 lowercase",
+      "HTTP/1.1 099 Too low",
+      "HTTP/1.1 600 Too high"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-http-status-line",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/http-status-line",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_noproxy",
+    "program": "libavformat/tests/noproxy",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-noproxy",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/noproxy",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_rtpdec",
+    "program": "libavformat/tests/rtpdec",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-rtpdec",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/rtpdec",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_srtp",
+    "program": "libavformat/tests/srtp",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-srtp",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/srtp",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_url",
+    "program": "libavformat/tests/url",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-url",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/url",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_hls_parse_media_start",
+    "program": "libavformat/tests/hls",
+    "app_args": [
+      "$(location //projects/ffmpeg:fate/fixtures/hls-parse-media-start.m3u8)"
+    ],
+    "data": [
+      "//projects/ffmpeg:fate/fixtures/hls-parse-media-start.m3u8"
+    ],
+    "oracle_args": [
+      "--name=fate-hls-parse-media-start",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/hls-parse-media-start",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_hls_parse_media_start_endlist",
+    "program": "libavformat/tests/hls",
+    "app_args": [
+      "$(location //projects/ffmpeg:fate/fixtures/hls-parse-media-start-endlist.m3u8)"
+    ],
+    "data": [
+      "//projects/ffmpeg:fate/fixtures/hls-parse-media-start-endlist.m3u8"
+    ],
+    "oracle_args": [
+      "--name=fate-hls-parse-media-start-endlist",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/hls-parse-media-start-endlist",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_hls_parse_master_start",
+    "program": "libavformat/tests/hls",
+    "app_args": [
+      "$(location //projects/ffmpeg:fate/fixtures/hls-parse-master-start.m3u8)"
+    ],
+    "data": [
+      "//projects/ffmpeg:fate/fixtures/hls-parse-master-start.m3u8"
+    ],
+    "oracle_args": [
+      "--name=fate-hls-parse-master-start",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/hls-parse-master-start",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_hls_parse_master_start_media",
+    "program": "libavformat/tests/hls",
+    "app_args": [
+      "$(location //projects/ffmpeg:fate/fixtures/hls-parse-master-start.m3u8)",
+      "$(location //projects/ffmpeg:fate/fixtures/hls-parse-media.m3u8)"
+    ],
+    "data": [
+      "//projects/ffmpeg:fate/fixtures/hls-parse-master-start.m3u8",
+      "//projects/ffmpeg:fate/fixtures/hls-parse-media.m3u8"
+    ],
+    "oracle_args": [
+      "--name=fate-hls-parse-master-start-media",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/hls-parse-master-start-media",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_hls_parse_master_start_override",
+    "program": "libavformat/tests/hls",
+    "app_args": [
+      "$(location //projects/ffmpeg:fate/fixtures/hls-parse-master-start.m3u8)",
+      "$(location //projects/ffmpeg:fate/fixtures/hls-parse-media-start.m3u8)"
+    ],
+    "data": [
+      "//projects/ffmpeg:fate/fixtures/hls-parse-master-start.m3u8",
+      "//projects/ffmpeg:fate/fixtures/hls-parse-media-start.m3u8"
+    ],
+    "oracle_args": [
+      "--name=fate-hls-parse-master-start-override",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/hls-parse-master-start-override",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_hls_parse_master_media_start",
+    "program": "libavformat/tests/hls",
+    "app_args": [
+      "$(location //projects/ffmpeg:fate/fixtures/hls-parse-master.m3u8)",
+      "$(location //projects/ffmpeg:fate/fixtures/hls-parse-media-start.m3u8)"
+    ],
+    "data": [
+      "//projects/ffmpeg:fate/fixtures/hls-parse-master.m3u8",
+      "//projects/ffmpeg:fate/fixtures/hls-parse-media-start.m3u8"
+    ],
+    "oracle_args": [
+      "--name=fate-hls-parse-master-media-start",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/hls-parse-master-media-start",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_adler32",
+    "program": "libavutil/tests/adler32",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-adler32",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_aes",
+    "program": "libavutil/tests/aes",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-aes",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_aes_ctr",
+    "program": "libavutil/tests/aes_ctr",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-aes_ctr",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_atomic",
+    "program": "libavutil/tests/atomic",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-atomic",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/atomic",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_ambient_viewing_environment",
+    "program": "libavutil/tests/ambient_viewing_environment",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-ambient_viewing_environment",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/ambient_viewing_environment",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_camellia",
+    "program": "libavutil/tests/camellia",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-camellia",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_cast5",
+    "program": "libavutil/tests/cast5",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-cast5",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_channel_layout",
+    "program": "libavutil/tests/channel_layout",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-channel_layout",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/channel_layout",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_audio_fifo",
+    "program": "libavutil/tests/audio_fifo",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-audio_fifo",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/audio_fifo",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_avstring",
+    "program": "libavutil/tests/avstring",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-avstring",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/avstring",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_base64",
+    "program": "libavutil/tests/base64",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-base64",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/base64",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_blowfish",
+    "program": "libavutil/tests/blowfish",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-blowfish",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/blowfish",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_bprint",
+    "program": "libavutil/tests/bprint",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-bprint",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/bprint",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_buffer",
+    "program": "libavutil/tests/buffer",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-buffer",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/buffer",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_cpu",
+    "program": "libavutil/tests/cpu",
+    "app_args": [
+      "-t1"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-cpu",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_crc",
+    "program": "libavutil/tests/crc",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-crc",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/crc",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_color_utils",
+    "program": "libavutil/tests/color_utils",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-color_utils",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/color_utils",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_csp",
+    "program": "libavutil/tests/csp",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-csp",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/csp",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_des",
+    "program": "libavutil/tests/des",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-des",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_detection_bbox",
+    "program": "libavutil/tests/detection_bbox",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-detection_bbox",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/detection_bbox",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_dict",
+    "program": "libavutil/tests/dict",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-dict",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/dict",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_dovi_meta",
+    "program": "libavutil/tests/dovi_meta",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-dovi_meta",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/dovi_meta",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_downmix_info",
+    "program": "libavutil/tests/downmix_info",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-downmix_info",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/downmix_info",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_encryption_info",
+    "program": "libavutil/tests/encryption_info",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-encryption-info",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_error",
+    "program": "libavutil/tests/error",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-error",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/error",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_eval",
+    "program": "libavutil/tests/eval",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-eval",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/eval",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_fifo",
+    "program": "libavutil/tests/fifo",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-fifo",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/fifo",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_film_grain_params",
+    "program": "libavutil/tests/film_grain_params",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-film_grain_params",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/film_grain_params",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_hash",
+    "program": "libavutil/tests/hash",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-hash",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/hash",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_hdr_dynamic_metadata",
+    "program": "libavutil/tests/hdr_dynamic_metadata",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-hdr_dynamic_metadata",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/hdr_dynamic_metadata",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_hdr_dynamic_vivid_metadata",
+    "program": "libavutil/tests/hdr_dynamic_vivid_metadata",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-hdr_dynamic_vivid_metadata",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/hdr_dynamic_vivid_metadata",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_hmac",
+    "program": "libavutil/tests/hmac",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-hmac",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/hmac",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_iamf_class",
+    "program": "libavutil/tests/iamf",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-iamf-class",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/iamf-class",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_imgutils",
+    "program": "libavutil/tests/imgutils",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-imgutils",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/imgutils",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_integer",
+    "program": "libavutil/tests/integer",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-integer",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_lfg",
+    "program": "libavutil/tests/lfg",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-lfg",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/lfg",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_lls",
+    "program": "libavutil/tests/lls",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-lls",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/lls",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_log",
+    "program": "libavutil/tests/log",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-log",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_mastering_display_metadata",
+    "program": "libavutil/tests/mastering_display_metadata",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-mastering_display_metadata",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/mastering_display_metadata",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_mathematics",
+    "program": "libavutil/tests/mathematics",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-mathematics",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/mathematics",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_md5",
+    "program": "libavutil/tests/md5",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-md5",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/md5",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_murmur3",
+    "program": "libavutil/tests/murmur3",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-murmur3",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/murmur3",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_parseutils",
+    "program": "libavutil/tests/parseutils",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-parseutils",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/parseutils",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_pca",
+    "program": "libavutil/tests/pca",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-pca",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/pca",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_pixdesc",
+    "program": "libavutil/tests/pixdesc",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-pixdesc",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/pixdesc",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_pixfmt_best",
+    "program": "libavutil/tests/pixfmt_best",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-pixfmt_best",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/pixfmt_best",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_display",
+    "program": "libavutil/tests/display",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-display",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/display",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_random_seed",
+    "program": "libavutil/tests/random_seed",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-random_seed",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/random_seed",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_rational",
+    "program": "libavutil/tests/rational",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-rational",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_rc4",
+    "program": "libavutil/tests/rc4",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-rc4",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/rc4",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_ripemd",
+    "program": "libavutil/tests/ripemd",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-ripemd",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/ripemd",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_sha",
+    "program": "libavutil/tests/sha",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-sha",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/sha",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_sha512",
+    "program": "libavutil/tests/sha512",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-sha512",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/sha512",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_samplefmt",
+    "program": "libavutil/tests/samplefmt",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-samplefmt",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/samplefmt",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_side_data",
+    "program": "libavutil/tests/side_data",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-side_data",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/side_data",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_side_data_array",
+    "program": "libavutil/tests/side_data_array",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-side_data_array",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/side_data_array",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_softfloat",
+    "program": "libavutil/tests/softfloat",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-softfloat",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/softfloat",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_spherical",
+    "program": "libavutil/tests/spherical",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-spherical",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/spherical",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_stereo3d",
+    "program": "libavutil/tests/stereo3d",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-stereo3d",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/stereo3d",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_tdrdi",
+    "program": "libavutil/tests/tdrdi",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-tdrdi",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/tdrdi",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_tree",
+    "program": "libavutil/tests/tree",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-tree",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_twofish",
+    "program": "libavutil/tests/twofish",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-twofish",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_xtea",
+    "program": "libavutil/tests/xtea",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-xtea",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/xtea",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_tea",
+    "program": "libavutil/tests/tea",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-tea",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/tea",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_opt",
+    "program": "libavutil/tests/opt",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-opt",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/opt",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_utf8",
+    "program": "libavutil/tests/utf8",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-utf8",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/utf8",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_uuid",
+    "program": "libavutil/tests/uuid",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-uuid",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_video_enc_params",
+    "program": "libavutil/tests/video_enc_params",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-video_enc_params",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/video_enc_params",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_video_hint",
+    "program": "libavutil/tests/video_hint",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-video_hint",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/video_hint",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_file",
+    "program": "libavutil/tests/file",
+    "app_args": [
+      "$(location @ffmpeg//:libavutil/tests/file.c)"
+    ],
+    "data": [
+      "@ffmpeg//:libavutil/tests/file.c"
+    ],
+    "oracle_args": [
+      "--name=fate-file",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_timecode",
+    "program": "libavutil/tests/timecode",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-timecode",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/timecode",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_timestamp",
+    "program": "libavutil/tests/timestamp",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-timestamp",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/timestamp",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_cpu_init",
+    "program": "libavutil/tests/cpu_init",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-cpu_init",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": true
+  },
+  {
+    "name": "ffmpeg_fate_pixelutils",
+    "program": "libavutil/tests/pixelutils",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-pixelutils",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/pixelutils",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_swr_selftest",
+    "program": "libswresample/tests/swresample",
+    "app_args": [
+      "1000"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-swr-selftest",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_sws_unscaled_threaded",
+    "program": "libswscale/tests/unscaled_threaded",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-sws-unscaled-threaded",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/sws-unscaled-threaded",
+    "enabled": true
+  },
+  {
+    "name": "ffmpeg_fate_sws_pixdesc_query",
+    "program": "libswscale/tests/pixdesc_query",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-sws-pixdesc-query",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/sws-pixdesc-query",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_sws_floatimg_cmp",
+    "program": "libswscale/tests/floatimg_cmp",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-sws-floatimg-cmp",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/sws-floatimg-cmp",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_sws_rgb2rgb_bounds",
+    "program": "libswscale/tests/colorspace",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-sws-rgb2rgb-bounds",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_sws_unscaled_c",
+    "program": "libswscale/tests/swscale",
+    "app_args": [
+      "-v",
+      "16",
+      "-scaler",
+      "none",
+      "-backends",
+      "c"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-sws-unscaled-c",
+      "--comparison=diff"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_sws_unscaled_memcpy",
+    "program": "libswscale/tests/swscale",
+    "app_args": [
+      "-v",
+      "16",
+      "-scaler",
+      "none",
+      "-backends",
+      "memcpy"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-sws-unscaled-memcpy",
+      "--comparison=diff"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_sws_unscaled_x86",
+    "program": "libswscale/tests/swscale",
+    "app_args": [
+      "-v",
+      "16",
+      "-scaler",
+      "none",
+      "-backends",
+      "x86"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-sws-unscaled-x86",
+      "--comparison=diff"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_sws_unstable_c",
+    "program": "libswscale/tests/swscale",
+    "app_args": [
+      "-v",
+      "16",
+      "-backends",
+      "c",
+      "-p",
+      "0.02"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-sws-unstable-c",
+      "--comparison=diff"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_sws_unstable_memcpy",
+    "program": "libswscale/tests/swscale",
+    "app_args": [
+      "-v",
+      "16",
+      "-backends",
+      "memcpy",
+      "-p",
+      "0.02"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-sws-unstable-memcpy",
+      "--comparison=diff"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_sws_unstable_x86",
+    "program": "libswscale/tests/swscale",
+    "app_args": [
+      "-v",
+      "16",
+      "-backends",
+      "x86",
+      "-p",
+      "0.02"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-sws-unstable-x86",
+      "--comparison=diff"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_sws_unpadded_c",
+    "program": "libswscale/tests/swscale",
+    "app_args": [
+      "-v",
+      "16",
+      "-backends",
+      "c",
+      "-align_src",
+      "1",
+      "-align_dst",
+      "1",
+      "-p",
+      "0.01"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-sws-unpadded-c",
+      "--comparison=diff"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_sws_unpadded_memcpy",
+    "program": "libswscale/tests/swscale",
+    "app_args": [
+      "-v",
+      "16",
+      "-backends",
+      "memcpy",
+      "-align_src",
+      "1",
+      "-align_dst",
+      "1",
+      "-p",
+      "0.01"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-sws-unpadded-memcpy",
+      "--comparison=diff"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_sws_unpadded_x86",
+    "program": "libswscale/tests/swscale",
+    "app_args": [
+      "-v",
+      "16",
+      "-backends",
+      "x86",
+      "-align_src",
+      "1",
+      "-align_dst",
+      "1",
+      "-p",
+      "0.01"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-sws-unpadded-x86",
+      "--comparison=diff"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_sws_flipped_c",
+    "program": "libswscale/tests/swscale",
+    "app_args": [
+      "-v",
+      "16",
+      "-backends",
+      "c",
+      "-align_src",
+      "-1",
+      "-align_dst",
+      "-1",
+      "-p",
+      "0.01"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-sws-flipped-c",
+      "--comparison=diff"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_sws_flipped_memcpy",
+    "program": "libswscale/tests/swscale",
+    "app_args": [
+      "-v",
+      "16",
+      "-backends",
+      "memcpy",
+      "-align_src",
+      "-1",
+      "-align_dst",
+      "-1",
+      "-p",
+      "0.01"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-sws-flipped-memcpy",
+      "--comparison=diff"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_sws_flipped_x86",
+    "program": "libswscale/tests/swscale",
+    "app_args": [
+      "-v",
+      "16",
+      "-backends",
+      "x86",
+      "-align_src",
+      "-1",
+      "-align_dst",
+      "-1",
+      "-p",
+      "0.01"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-sws-flipped-x86",
+      "--comparison=diff"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_sws_ops_list",
+    "program": "libswscale/tests/sws_ops",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-sws-ops-list",
+      "--comparison=diff",
+      "--command-tail= | do_md5sum | cut -d ' ' -f1"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/sws-ops-list",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_sws_rational64",
+    "program": "libswscale/tests/rational64",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-sws-rational64",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_sws_ops_entries_aarch64",
+    "program": "libswscale/tests/sws_ops_aarch64",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-sws-ops-entries-aarch64",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:libswscale/aarch64/ops_entries.c",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_wav_enc_adpcm_ms_encinfo",
+    "program": "tests/api/api-enc-info-test",
+    "app_args": [
+      "adpcm_ms"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-wav-enc-adpcm_ms-encinfo",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/wav-enc-adpcm_ms-encinfo",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_wav_enc_adpcm_ima_wav_encinfo",
+    "program": "tests/api/api-enc-info-test",
+    "app_args": [
+      "adpcm_ima_wav"
+    ],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-wav-enc-adpcm_ima_wav-encinfo",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/wav-enc-adpcm_ima_wav-encinfo",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_fifo_muxer_tst",
+    "program": "libavformat/tests/fifo_muxer",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-fifo-muxer-tst",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/fifo-muxer-tst",
+    "enabled": true
+  },
+  {
+    "name": "ffmpeg_fate_filter_formats",
+    "program": "libavfilter/tests/formats",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-filter-formats",
+      "--comparison=diff"
+    ],
+    "output_reference": "@ffmpeg//:tests/ref/fate/filter-formats",
+    "enabled": false
+  },
+  {
+    "name": "ffmpeg_fate_swr_resample_realloc",
+    "program": "libswresample/tests/swresample_resample_realloc",
+    "app_args": [],
+    "data": [],
+    "oracle_args": [
+      "--name=fate-swr-resample-realloc",
+      "--comparison=null"
+    ],
+    "output_reference": null,
+    "enabled": false
+  }
+]

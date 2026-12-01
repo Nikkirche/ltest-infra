@@ -1,0 +1,18 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.hh", "**/*.hxx", "**/*.ipp", "**/*.inl", "**/*.inc", "**/*.tcc", "**/*.c"]),
+    includes = ["include", "."],
+    defines = [],
+    linkopts = [],
+)
+
+exports_files(["test/detail/PriorityQueueTest.cpp"])
+
+exports_files(["test/main.cpp", "test/SchedulerTest.cpp", "test/ManagerTest.cpp", "test/detail/ThreadpoolTest.cpp", "src/Manager.cpp", "src/Module.cpp", "src/Scheduler.cpp", "src/detail/Threadpool.cpp"])
+
+filegroup(
+    name = "concurrency_sources",
+    srcs = ["src/Manager.cpp", "src/Module.cpp", "src/Scheduler.cpp", "src/detail/Threadpool.cpp"],
+)

@@ -1,0 +1,32 @@
+[
+  {
+    "repository": "cpp_httplib",
+    "name": "concurrency_cpp_httplib_pool_remaining",
+    "binary": ":cpp_httplib_thread_pool_instrumented",
+    "discovery": ":cpp_httplib_thread_pool_discovery",
+    "framework": "gtest",
+    "case_filter": "ThreadPoolTest.DynamicScaleUp:ThreadPoolTest.DynamicShrinkAfterIdle:ThreadPoolTest.ShutdownWithActiveDynamicThreads:ThreadPoolTest.MaxQueuedRequests:ThreadPoolTest.ConstructorRecoversWhenThreadCreationFails",
+    "sources": [
+      "test/test_thread_pool.cc"
+    ],
+    "source_review": "Original omitted dynamic scale/shrink/shutdown/queue and thread-creation recovery cases. Fault injection also affects LTest TLS donor creation; that infrastructure failure remains visible rather than suppressing the original test.",
+    "native_cases": 5,
+    "native_case_names": [
+      "ThreadPoolTest.DynamicScaleUp",
+      "ThreadPoolTest.DynamicShrinkAfterIdle",
+      "ThreadPoolTest.ShutdownWithActiveDynamicThreads",
+      "ThreadPoolTest.MaxQueuedRequests",
+      "ThreadPoolTest.ConstructorRecoversWhenThreadCreationFails"
+    ],
+    "native_worker_counts": [
+      6,
+      8,
+      6,
+      2,
+      1
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 2
+  }
+]

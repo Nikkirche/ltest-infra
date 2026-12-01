@@ -1,0 +1,16 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/**", "unittests/*.hpp"]) + ["unittests/doctest.h"],
+    includes = ["include", "unittests"],
+    defines = ["CEREAL_THREAD_SAFE=1", "DOCTEST_CONFIG_NO_POSIX_SIGNALS"],
+)
+
+# Separate the native framework engine; keep every upstream test body intact.
+genrule(
+    name = "versioning_cases",
+    srcs = ["unittests/versioning.cpp"],
+    outs = ["versioning_cases.cpp"],
+    cmd = "sed '/^#define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN$$/d' $(<) > $@",
+)

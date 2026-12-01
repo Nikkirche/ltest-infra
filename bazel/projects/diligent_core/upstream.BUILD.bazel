@@ -1,0 +1,11 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.hh", "**/*.hxx", "**/*.ipp", "**/*.inl", "**/*.inc", "**/*.tcc", "**/*.c"]),
+    includes = ["Common/interface", "Primitives/interface", "Platforms/interface", "Platforms/Basic/interface", "Platforms/Linux/interface"],
+    defines = ["PLATFORM_LINUX=1", "DILIGENT_DEBUG=1"],
+    linkopts = [],
+)
+
+exports_files(["Tests/DiligentCoreTest/src/Common/ThreadSignalTest.cpp", "Primitives/src/DebugOutput.cpp", "Platforms/Basic/src/BasicPlatformDebug.cpp", "Platforms/Linux/src/LinuxDebug.cpp", "Platforms/Basic/src/BasicFileSystem.cpp"])

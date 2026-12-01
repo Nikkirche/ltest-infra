@@ -1,0 +1,11 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.hh", "**/*.hxx", "**/*.ipp", "**/*.inl", "**/*.inc", "**/*.tcc", "**/*.c"]),
+    includes = [".", "include", "unittest", "src"],
+    defines = ["NO_SSL", "NO_CGI", "NO_CACHING", "NO_FILES", "NO_NONCE_CHECK"],
+    linkopts = ["-Wl,--gc-sections", "-pthread", "-ldl", "-lm"],
+)
+
+exports_files(["src/civetweb.c"])

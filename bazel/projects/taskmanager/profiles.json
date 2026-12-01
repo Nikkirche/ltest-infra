@@ -1,0 +1,179 @@
+[
+  {
+    "repository": "taskmanager",
+    "name": "concurrency_taskmanager_scheduler",
+    "binary": ":concurrency_taskmanager_scheduler_instrumented",
+    "discovery": ":concurrency_taskmanager_scheduler_native",
+    "framework": "gtest",
+    "case_filter": "SchedulerTest.scheduleOne:SchedulerTest.scheduleMultipleOrderedSequentially:SchedulerTest.scheduleMultipleInParallel:SchedulerTest.scheduleDependentInParallel:SchedulerTest.scheduleDependentSequentially:SchedulerTest.scheduleNested:SchedulerTest.schedulePeriodic:SchedulerTest.multiplePeriodicTasksOneWorker:SchedulerTest.erase:SchedulerTest.checkTaskIsScheduled:SchedulerTest.checkTaskIsScheduledWhileRunning:SchedulerTest.checkPeriodicTaskIsScheduledWhileRunning:SchedulerTest.stopAndDiscard:SchedulerTest.scheduleOnStopped",
+    "sources": [
+      "test/SchedulerTest.cpp",
+      "test/main.cpp"
+    ],
+    "source_review": "Complete original worker-backed task-pool/manager/scheduler driver, including ordering, nested/dependent work, stopping, cancellation and periodic scheduling. Original 30000ms future deadline, worker counts, waits and task/value assertions preserved. All four compiled product sources have distinct native and instrumented copies; framework stays native. Native controls reject any worker-free paths.",
+    "native_cases": 14,
+    "native_case_names": [
+      "SchedulerTest.scheduleOne",
+      "SchedulerTest.scheduleMultipleOrderedSequentially",
+      "SchedulerTest.scheduleMultipleInParallel",
+      "SchedulerTest.scheduleDependentInParallel",
+      "SchedulerTest.scheduleDependentSequentially",
+      "SchedulerTest.scheduleNested",
+      "SchedulerTest.schedulePeriodic",
+      "SchedulerTest.multiplePeriodicTasksOneWorker",
+      "SchedulerTest.erase",
+      "SchedulerTest.checkTaskIsScheduled",
+      "SchedulerTest.checkTaskIsScheduledWhileRunning",
+      "SchedulerTest.checkPeriodicTaskIsScheduledWhileRunning",
+      "SchedulerTest.stopAndDiscard",
+      "SchedulerTest.scheduleOnStopped"
+    ],
+    "native_worker_counts": [
+      1,
+      1,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 4
+  },
+  {
+    "repository": "taskmanager",
+    "name": "concurrency_taskmanager_scheduler_unordered",
+    "binary": ":concurrency_taskmanager_scheduler_instrumented",
+    "discovery": ":concurrency_taskmanager_scheduler_native",
+    "framework": "gtest",
+    "case_filter": "SchedulerTest.scheduleMultipleUnOrderedSequentially",
+    "sources": [
+      "test/SchedulerTest.cpp",
+      "test/main.cpp"
+    ],
+    "source_review": "Complete original worker-backed task-pool/manager/scheduler driver, including ordering, nested/dependent work, stopping, cancellation and periodic scheduling. Original 30000ms future deadline, worker counts, waits and task/value assertions preserved. All four compiled product sources have distinct native and instrumented copies; framework stays native. Native controls reject any worker-free paths.",
+    "native_cases": 1,
+    "native_case_names": [
+      "SchedulerTest.scheduleMultipleUnOrderedSequentially"
+    ],
+    "native_worker_counts": [
+      1
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1,
+    "native_control_group": "concurrency_taskmanager_scheduler",
+    "native_known_failure": {
+      "exit_code": 1,
+      "stdout_marker": "[  FAILED  ] SchedulerTest.scheduleMultipleUnOrderedSequentially",
+      "diagnosis": "Original native testcase expects n == 1 but observes n == 9. Its helper obtains a fresh clock origin for each 1-10 microsecond task delay. Timing/order or harness attribution remains unresolved; this is a failing native baseline, not an LTest discovery. Original assertion and schedule preserved. Five probe-free Docker reruns also fail.",
+      "reproductions": [
+        {
+          "directory": "native-taskmanager-reproduction/0",
+          "exit_code": 1,
+          "stdout_marker": "[  FAILED  ] SchedulerTest.scheduleMultipleUnOrderedSequentially"
+        },
+        {
+          "directory": "native-taskmanager-reproduction/1",
+          "exit_code": 1,
+          "stdout_marker": "[  FAILED  ] SchedulerTest.scheduleMultipleUnOrderedSequentially"
+        },
+        {
+          "directory": "native-taskmanager-reproduction/2",
+          "exit_code": 1,
+          "stdout_marker": "[  FAILED  ] SchedulerTest.scheduleMultipleUnOrderedSequentially"
+        },
+        {
+          "directory": "native-taskmanager-reproduction/3",
+          "exit_code": 1,
+          "stdout_marker": "[  FAILED  ] SchedulerTest.scheduleMultipleUnOrderedSequentially"
+        },
+        {
+          "directory": "native-taskmanager-reproduction/4",
+          "exit_code": 1,
+          "stdout_marker": "[  FAILED  ] SchedulerTest.scheduleMultipleUnOrderedSequentially"
+        }
+      ]
+    }
+  },
+  {
+    "repository": "taskmanager",
+    "name": "concurrency_taskmanager_manager",
+    "binary": ":concurrency_taskmanager_manager_instrumented",
+    "discovery": ":concurrency_taskmanager_manager_native",
+    "framework": "gtest",
+    "case_filter": "ManagerTest.pushOne:ManagerTest.pushMultipleSequentially:ManagerTest.pushMultipleInParallel:ManagerTest.pushDependentInParallel:ManagerTest.pushDependentSequentially:ManagerTest.pushNested:ManagerTest.stop:ManagerTest.pushOnStopped:ManagerTest.multipleManagers",
+    "sources": [
+      "test/ManagerTest.cpp",
+      "test/main.cpp"
+    ],
+    "source_review": "Complete original worker-backed task-pool/manager/scheduler driver, including ordering, nested/dependent work, stopping, cancellation and periodic scheduling. Original 30000ms future deadline, worker counts, waits and task/value assertions preserved. All four compiled product sources have distinct native and instrumented copies; framework stays native. Native controls reject any worker-free paths.",
+    "native_cases": 9,
+    "native_case_names": [
+      "ManagerTest.pushOne",
+      "ManagerTest.pushMultipleSequentially",
+      "ManagerTest.pushMultipleInParallel",
+      "ManagerTest.pushDependentInParallel",
+      "ManagerTest.pushDependentSequentially",
+      "ManagerTest.pushNested",
+      "ManagerTest.stop",
+      "ManagerTest.pushOnStopped",
+      "ManagerTest.multipleManagers"
+    ],
+    "native_worker_counts": [
+      1,
+      1,
+      3,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 3
+  },
+  {
+    "repository": "taskmanager",
+    "name": "concurrency_taskmanager_threadpool",
+    "binary": ":concurrency_taskmanager_threadpool_instrumented",
+    "discovery": ":concurrency_taskmanager_threadpool_native",
+    "framework": "gtest",
+    "case_filter": "DetailThreadpool.ScheduleOne:DetailThreadpool.ScheduleMultiOrdered:DetailThreadpool.ScheduleMultiSameTime:DetailThreadpool.ScheduleReverseOrder:DetailThreadpool.ScheduleArbitraryOrder:DetailThreadpool.UseThreadpoolFromTask",
+    "sources": [
+      "test/detail/ThreadpoolTest.cpp",
+      "test/main.cpp"
+    ],
+    "source_review": "Complete original worker-backed task-pool/manager/scheduler driver, including ordering, nested/dependent work, stopping, cancellation and periodic scheduling. Original 30000ms future deadline, worker counts, waits and task/value assertions preserved. All four compiled product sources have distinct native and instrumented copies; framework stays native. Native controls reject any worker-free paths.",
+    "native_cases": 6,
+    "native_case_names": [
+      "DetailThreadpool.ScheduleOne",
+      "DetailThreadpool.ScheduleMultiOrdered",
+      "DetailThreadpool.ScheduleMultiSameTime",
+      "DetailThreadpool.ScheduleReverseOrder",
+      "DetailThreadpool.ScheduleArbitraryOrder",
+      "DetailThreadpool.UseThreadpoolFromTask"
+    ],
+    "native_worker_counts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 2
+  }
+]

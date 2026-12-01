@@ -1,0 +1,113 @@
+[
+  {
+    "repository": "transwarp",
+    "name": "concurrency_transwarp_remaining",
+    "binary": ":concurrency_transwarp_remaining_instrumented",
+    "discovery": ":concurrency_transwarp_remaining_native",
+    "framework": "catch2",
+    "case_filter": "\"accept_any_with_two_parents\",\"accept_any_with_two_vector_parents\",\"cancel_task_while_running\",\"cancel_with_schedule_all_called_before_in_parallel_and_uncancel\",\"consume_any\",\"consume_any_with_vector_parents\",\"for_each_with_executor\",\"future_throws_task_destroyed\",\"task_with_exception_thrown\",\"transform_with_executor\",\"wait\",\"wait_any\",\"wait_any_with_vector_parents\",\"wait_with_vector_parents\"",
+    "sources": [
+      "frameworks/catch2_main.cpp",
+      "@transwarp//:test/test_accept_type.cpp",
+      "@transwarp//:test/test_consume_type.cpp",
+      "@transwarp//:test/test_exceptions.cpp",
+      "@transwarp//:test/test_cancel.cpp",
+      "@transwarp//:test/test_for_each.cpp",
+      "@transwarp//:test/test_transform.cpp",
+      "@transwarp//:test/test_wait_type.cpp"
+    ],
+    "source_review": "Original parallel accept/consume/wait, exception, cancellation and collection transformation cases. Native controls select only cases dispatching work on parallel executors; sequential and exception-type-only cases excluded. Original worker counts, task graphs and assertions retained.",
+    "native_cases": 14,
+    "native_case_names": [
+      "accept_any_with_two_parents",
+      "accept_any_with_two_vector_parents",
+      "cancel_task_while_running",
+      "cancel_with_schedule_all_called_before_in_parallel_and_uncancel",
+      "consume_any",
+      "consume_any_with_vector_parents",
+      "for_each_with_executor",
+      "future_throws_task_destroyed",
+      "task_with_exception_thrown",
+      "transform_with_executor",
+      "wait",
+      "wait_any",
+      "wait_any_with_vector_parents",
+      "wait_with_vector_parents"
+    ],
+    "native_worker_counts": [
+      2,
+      2,
+      1,
+      8,
+      2,
+      2,
+      4,
+      1,
+      10,
+      4,
+      2,
+      2,
+      2,
+      2
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 4
+  },
+  {
+    "repository": "transwarp",
+    "name": "concurrency_transwarp_consume_any",
+    "binary": ":transwarp_tasks_instrumented",
+    "discovery": ":transwarp_tasks_discovery",
+    "framework": "catch2",
+    "case_filter": "\"schedule_with_three_tasks_consume_any\"",
+    "sources": [
+      "test/test_schedule.cpp"
+    ],
+    "source_review": "Original parallel graph case previously manual: four-worker executor, atomic handshake and final accepted result check. Retains all task bodies, waits and assertions.",
+    "native_cases": 1,
+    "native_case_names": [
+      "schedule_with_three_tasks_consume_any"
+    ],
+    "native_worker_counts": [
+      4
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  },
+  {
+    "repository": "transwarp",
+    "name": "concurrency_transwarp_examples",
+    "binary": ":concurrency_transwarp_examples_instrumented",
+    "discovery": ":concurrency_transwarp_examples_native",
+    "framework": "catch2",
+    "case_filter": "\"example__basic_with_three_tasks\",\"example__single_thread_lock_free\",\"example__statistical_key_facts\",\"example__wide_graph_with_pool\"",
+    "sources": [
+      "test/test_examples.cpp",
+      "examples/basic_with_three_tasks.cpp",
+      "examples/statistical_key_facts.cpp",
+      "examples/benchmark_simple.cpp",
+      "examples/benchmark_statistical.cpp",
+      "examples/single_thread_lock_free.cpp",
+      "examples/wide_graph_with_pool.cpp"
+    ],
+    "source_review": "Original unit tests of examples, with original compiled example bodies instrumented. Select only actual worker paths from native/source review. Basic three-task graph checks exact numerical output; statistical/wide graph tests primarily check liveness/crash plus nonempty output and internal checks. Original 10000-item statistics and 3x1000-wide graph retained.",
+    "native_cases": 4,
+    "native_case_names": [
+      "example__basic_with_three_tasks",
+      "example__single_thread_lock_free",
+      "example__statistical_key_facts",
+      "example__wide_graph_with_pool"
+    ],
+    "native_worker_counts": [
+      4,
+      1,
+      4,
+      8
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  }
+]

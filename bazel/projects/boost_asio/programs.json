@@ -1,0 +1,29 @@
+[
+  {
+    "name": "concurrency_boost_asio_strand",
+    "srcs": [
+      "@boost_asio//:test/strand.cpp"
+    ],
+    "deps": [
+      "@boost_asio//:concurrency_headers"
+    ]
+  },
+  {
+    "name": "concurrency_boost_asio_io_context",
+    "srcs": [
+      "@boost_asio//:test/io_context.cpp"
+    ],
+    "deps": [
+      "@boost_asio//:concurrency_headers"
+    ]
+  },
+  {
+    "name": "concurrency_boost_asio_io_context_strand",
+    "srcs": [
+      "@boost_asio//:test/io_context_strand.cpp"
+    ],
+    "deps": [
+      "@boost_asio//:concurrency_headers"
+    ]
+  }
+]

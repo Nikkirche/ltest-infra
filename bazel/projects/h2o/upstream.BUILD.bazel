@@ -1,0 +1,11 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.hh", "**/*.hxx", "**/*.ipp", "**/*.inl", "**/*.inc", "**/*.tcc", "**/*.c"]),
+    includes = ["include", "deps/picotest", "deps/klib", "deps/picohttpparser", "deps/picotls/include", "deps/quicly/include"],
+    defines = ["H2O_USE_LIBUV=0", "H2O_USE_QUIC=0"],
+    linkopts = [],
+)
+
+exports_files(["t/00unit/lib/common/time.c", "deps/picotest/picotest.c"])

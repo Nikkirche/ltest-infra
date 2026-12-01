@@ -1,0 +1,10 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/**/*.hpp", "test/*.hpp"]),
+    includes = ["include"],
+    deps = ["@boost_core//:headers"],
+    linkopts = ["-pthread"],
+)
+exports_files(["test/test_basic_main.cpp", "test/test_basic.cpp"])

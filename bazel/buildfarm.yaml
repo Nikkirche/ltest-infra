@@ -1,0 +1,39 @@
+digestFunction: SHA256
+defaultActionTimeout: 300
+maximumActionTimeout: 900
+backplane:
+  redisUri: redis://127.0.0.1:16379
+  queues:
+    - name: cpu
+      properties:
+        - name: min-cores
+          value: '*'
+        - name: max-cores
+          value: '*'
+server:
+  name: shard
+  port: 8980
+  bindAddress: 127.0.0.1
+  publicName: 127.0.0.1:8980
+worker:
+  root: /var/lib/buildfarm
+  executeStageWidth: 2
+  inputFetchStageWidth: 1
+  reportResultStageWidth: 1
+  sandboxSettings:
+    alwaysUseCgroups: false
+  dequeueMatchSettings:
+    allowUnmatched: false
+    properties:
+      - name: ltest-environment
+        value: clang19
+  storages:
+    - type: FILESYSTEM
+      path: cache
+      # Retain inputs while larger cross-repository campaigns are queued.
+      maxSizeBytes: 8589934592
+executionWrappers:
+  processWrapper: /app/build_buildfarm/process-wrapper
+  linuxSandbox: /app/build_buildfarm/linux-sandbox
+  asNobody: /app/build_buildfarm/as-nobody
+  cgroups2: /app/build_buildfarm/cgexec-wrapper

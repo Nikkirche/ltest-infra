@@ -1,0 +1,2 @@
+# The overlay describes the external archive; targets are registered at //:.
+exports_files(["upstream.BUILD.bazel"])

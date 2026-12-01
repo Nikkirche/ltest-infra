@@ -1,0 +1,86 @@
+[
+  {
+    "name": "concurrency_boost_sync_mutex_test",
+    "srcs": [
+      "@boost_sync//:test/run/mutex_test.cpp"
+    ],
+    "deps": [
+      ":boost_sync_library"
+    ],
+    "native_deps": [
+      ":boost_sync_native_library"
+    ]
+  },
+  {
+    "name": "concurrency_boost_sync_event_test",
+    "srcs": [
+      "@boost_sync//:test/run/event_test.cpp"
+    ],
+    "deps": [
+      ":boost_sync_library"
+    ],
+    "native_deps": [
+      ":boost_sync_native_library"
+    ]
+  },
+  {
+    "name": "concurrency_boost_sync_semaphore_test",
+    "srcs": [
+      "@boost_sync//:test/run/semaphore_test.cpp"
+    ],
+    "deps": [
+      ":boost_sync_library"
+    ],
+    "native_deps": [
+      ":boost_sync_native_library"
+    ]
+  },
+  {
+    "name": "concurrency_boost_sync_condition_variable",
+    "srcs": [
+      "@boost_sync//:test/run/condition_variable.cpp"
+    ],
+    "deps": [
+      ":boost_sync_library"
+    ],
+    "native_deps": [
+      ":boost_sync_native_library"
+    ]
+  },
+  {
+    "name": "concurrency_boost_sync_condition_variable_notify_one",
+    "srcs": [
+      "@boost_sync//:test/run/condition_variable_notify_one.cpp"
+    ],
+    "deps": [
+      ":boost_sync_library"
+    ],
+    "native_deps": [
+      ":boost_sync_native_library"
+    ]
+  },
+  {
+    "name": "concurrency_boost_sync_condition_variable_notify_all",
+    "srcs": [
+      "@boost_sync//:test/run/condition_variable_notify_all.cpp"
+    ],
+    "deps": [
+      ":boost_sync_library"
+    ],
+    "native_deps": [
+      ":boost_sync_native_library"
+    ]
+  },
+  {
+    "name": "concurrency_boost_sync_timed_wait",
+    "srcs": [
+      "@boost_sync//:test/run/condition_variable_timed_wait_times_out.cpp"
+    ],
+    "deps": [
+      ":boost_sync_library"
+    ],
+    "native_deps": [
+      ":boost_sync_native_library"
+    ]
+  }
+]

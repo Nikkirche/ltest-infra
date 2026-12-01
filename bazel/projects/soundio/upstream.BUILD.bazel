@@ -1,0 +1,24 @@
+package(default_visibility = ["//visibility:public"])
+
+genrule(
+    name = "config",
+    outs = ["generated/config.h"],
+    cmd = "printf '#define SOUNDIO_VERSION_MAJOR 2\\n#define SOUNDIO_VERSION_MINOR 0\\n#define SOUNDIO_VERSION_PATCH 0\\n#define SOUNDIO_VERSION_STRING \"2.0.0\"\\n' > $@",
+)
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.ipp", "**/*.inc", "**/*.inl", "**/*.c"]) + [":config"],
+    includes = [".", "src", "soundio", "generated"],
+    linkopts = ["-pthread", "-lm"],
+)
+
+exports_files([
+        "src/channel_layout.c",
+        "src/dummy.c",
+        "src/os.c",
+        "src/ring_buffer.c",
+        "src/soundio.c",
+        "src/util.c",
+        "test/unit_tests.c",
+    ])

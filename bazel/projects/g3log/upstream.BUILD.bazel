@@ -1,0 +1,22 @@
+package(default_visibility = ["//visibility:public"])
+
+# Supported configuration: keep default levels, disable fatal signal handlers.
+genrule(
+    name = "config",
+    outs = ["generated/g3log/generated_definitions.hpp"],
+    cmd = "printf '#pragma once\n#define G3LOG_DEBUG DEBUG\n#define DISABLE_FATAL_SIGNALHANDLING\n' > $@",
+)
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["src/g3log/*.hpp", "src/*.ipp", "test_unit/*.h"]) + [":config"],
+    includes = ["src", "generated", "test_unit"],
+    linkopts = ["-pthread", "-ldl"],
+)
+
+filegroup(
+    name = "sources",
+    srcs = glob(["src/*.cpp"], exclude = ["src/*windows.cpp"]),
+)
+
+exports_files(["test_unit/test_sink.cpp", "test_unit/testing_helpers.cpp"])

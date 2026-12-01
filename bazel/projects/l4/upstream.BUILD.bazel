@@ -1,0 +1,15 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["inc/**/*.h", "Unittests/*.h"]),
+    includes = [".", "inc", "inc/L4"],
+    linkopts = ["-pthread", "-lboost_thread", "-lboost_chrono", "-lboost_atomic"],
+)
+
+filegroup(
+    name = "sources",
+    srcs = ["src/EpochActionManager.cpp", "src/MurmurHash3.cpp", "src/PerfLogger.cpp"],
+)
+
+exports_files(["src/EpochActionManager.cpp", "Unittests/EpochManagerTest.cpp", "Unittests/ReadWriteHashTableTest.cpp", "Unittests/Utils.cpp", "Unittests/Main.cpp"])

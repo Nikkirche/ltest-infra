@@ -1,0 +1,2041 @@
+module(name = "ltest_farm")
+
+http_archive = use_repo_rule(
+    "@bazel_tools//tools/build_defs/repo:http.bzl",
+    "http_archive",
+)
+
+new_local_repository = use_repo_rule(
+    "@bazel_tools//tools/build_defs/repo:local.bzl",
+    "new_local_repository",
+)
+
+# SDK files are declared inputs, so changing LTest invalidates cached actions.
+new_local_repository(
+    name = "ltest_sdk",
+    build_file = "//rules:sdk.BUILD.bazel",
+    path = "/opt/ltest",
+)
+
+http_archive(
+    name = "libcds",
+    build_file = "//projects/libcds:upstream.BUILD.bazel",
+    sha256 = "17de6789e873e2660b07d10c2fe0fd333d33c543593d2da140e83e1f3bae6c3a",
+    strip_prefix = "libcds-9985d2a87feaa3e92532e28f4ab762a82855a49c",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/khizmax/libcds/tar.gz/9985d2a87feaa3e92532e28f4ab762a82855a49c"],
+)
+
+http_archive(
+    name = "boost_atomic",
+    build_file = "//projects/boost_atomic:upstream.BUILD.bazel",
+    sha256 = "c34af2b6f28292b53e2ec858a101404a4b3aa3074a5ee93c928174d961dadf02",
+    strip_prefix = "atomic-561fc75391b709a985aa4221c822ca0584b47d92",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/boostorg/atomic/tar.gz/561fc75391b709a985aa4221c822ca0584b47d92"],
+)
+
+http_archive(
+    name = "libcuckoo",
+    build_file = "//projects/libcuckoo:upstream.BUILD.bazel",
+    sha256 = "bbf613f55e3006ed80f0e9f934be3e0869033f8d1169a2a5826770fca991264b",
+    strip_prefix = "libcuckoo-0dd0b4d68fef76791a17950fde1a24f2328a58fe",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/efficient/libcuckoo/tar.gz/0dd0b4d68fef76791a17950fde1a24f2328a58fe"],
+)
+
+http_archive(
+    name = "libguarded",
+    build_file = "//projects/libguarded:upstream.BUILD.bazel",
+    sha256 = "c6f501c3ba5d8818b73405365d68837dcfe4d0809cc496a74976afb947d9fc66",
+    strip_prefix = "cs_libguarded-c438f3feb75f0a802113edff5619bdc6afa81ba0",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/copperspice/cs_libguarded/tar.gz/c438f3feb75f0a802113edff5619bdc6afa81ba0"],
+)
+
+http_archive(
+    name = "boost_smart_ptr",
+    build_file = "//projects/boost_smart_ptr:upstream.BUILD.bazel",
+    sha256 = "c5268cbae06e63706226f802d0af923dad3ed2589773828f1a7814c2047ecd44",
+    strip_prefix = "smart_ptr-331c50132ba92f0b05b1672cced9dbaee6614c32",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/boostorg/smart_ptr/tar.gz/331c50132ba92f0b05b1672cced9dbaee6614c32"],
+)
+
+http_archive(
+    name = "yamc",
+    build_file = "//projects/yamc:upstream.BUILD.bazel",
+    sha256 = "f322d79bfd7dda607c69c867a1cc57192173f02d973e6c9bae02c3ad984c114e",
+    strip_prefix = "yamc-4e015a7e8eb0d61c34e6928676c8c78881a72d73",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/yohhoy/yamc/tar.gz/4e015a7e8eb0d61c34e6928676c8c78881a72d73"],
+)
+
+http_archive(
+    name = "boost_lockfree",
+    build_file = "//projects/boost_lockfree:upstream.BUILD.bazel",
+    sha256 = "eca9b3e85feb79c42b9a7e5744d8dfaf57215b639f296c9a9552f39e9b48f303",
+    strip_prefix = "lockfree-fdd4d0632dd0904f6e9c656c45397fe8ef985bc9",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/boostorg/lockfree/tar.gz/fdd4d0632dd0904f6e9c656c45397fe8ef985bc9"],
+)
+
+http_archive(
+    name = "pthreadpool",
+    build_file = "//projects/pthreadpool:upstream.BUILD.bazel",
+    sha256 = "8d8ebab96df6aa12922643060e72c43bfdca9fd80cf5aacaf7391bc6850560a3",
+    strip_prefix = "pthreadpool-560c60d342a76076f0557a3946924c6478470044",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/Maratyszcza/pthreadpool/tar.gz/560c60d342a76076f0557a3946924c6478470044"],
+)
+
+http_archive(
+    name = "fxdiv",
+    build_file = "//projects/fxdiv:upstream.BUILD.bazel",
+    sha256 = "ec74d882a0a47cfd9c0f95bc4fae9901a4ade802a96a3b76e02671bb7340a4c5",
+    strip_prefix = "FXdiv-63058eff77e11aa15bf531df5dd34395ec3017c8",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/Maratyszcza/FXdiv/tar.gz/63058eff77e11aa15bf531df5dd34395ec3017c8"],
+)
+
+http_archive(
+    name = "concurrencpp",
+    build_file = "//projects/concurrencpp:upstream.BUILD.bazel",
+    sha256 = "e6095409af4aa80a1be6ccc0b9897d1d1fb97495e309213eab25b617044a0367",
+    strip_prefix = "concurrencpp-7a88f5401e15e1b64acae70077e40df1a5a9f6bf",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/David-Haim/concurrencpp/tar.gz/7a88f5401e15e1b64acae70077e40df1a5a9f6bf"],
+)
+
+http_archive(
+    name = "doctest",
+    build_file = "//projects/doctest:upstream.BUILD.bazel",
+    sha256 = "e64542c4ea68e9f381ccf6eae924cfdd652567c87c142d76fe92644fb4608149",
+    strip_prefix = "doctest-2d0a9359a60c51affe2a9bebb1be1dca47868151",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/doctest/doctest/tar.gz/2d0a9359a60c51affe2a9bebb1be1dca47868151"],
+)
+
+http_archive(
+    name = "dp_thread_pool",
+    build_file = "//projects/dp_thread_pool:upstream.BUILD.bazel",
+    sha256 = "dcfb80348435edbf8cced611243d11e68a811de2873f85230ccdc610e2a2c4ac",
+    strip_prefix = "thread-pool-593347df59bc5d76b5541e47913711ce1d740b06",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/DeveloperPaul123/thread-pool/tar.gz/593347df59bc5d76b5541e47913711ce1d740b06"],
+)
+
+http_archive(
+    name = "catch2",
+    build_file = "//projects/catch2:upstream.BUILD.bazel",
+    sha256 = "a751e21174f64d60aba9b5c8a67a16909bde25fee64f44315c26f6bf91350edb",
+    strip_prefix = "Catch2-3f0283de7a9c43200033da996ff9093be3ac84dc",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/catchorg/Catch2/tar.gz/3f0283de7a9c43200033da996ff9093be3ac84dc"],
+)
+
+http_archive(
+    name = "dnedic_lockfree",
+    build_file = "//projects/dnedic_lockfree:upstream.BUILD.bazel",
+    sha256 = "93986f22f575b9cf38c9284b99a5c159bba4583b8e7e7d529ab651c127765f85",
+    strip_prefix = "lockfree-9f8d828485507d09931e3593aaa3efa794e58a46",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/DNedic/lockfree/tar.gz/9f8d828485507d09931e3593aaa3efa794e58a46"],
+)
+
+http_archive(
+    name = "es_mpmc_queue",
+    build_file = "//projects/es_mpmc_queue:upstream.BUILD.bazel",
+    sha256 = "9410339b3b4f46c861dda41e53d2d7b2b12a20cd30b17d792bab0f318fc6956b",
+    strip_prefix = "lockfree_mpmc_queue-aef66f268f2b32143eb93ef857529025349c1f48",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/erez-strauss/lockfree_mpmc_queue/tar.gz/aef66f268f2b32143eb93ef857529025349c1f48"],
+)
+
+http_archive(
+    name = "googletest",
+    build_file = "//projects/googletest:upstream.BUILD.bazel",
+    # Expose upstream self-tests through the farm overlay.
+    patch_cmds = ["rm googletest/test/BUILD.bazel"],
+    sha256 = "bde221be7f3841fcbc3971665d77d717116394a42155d988ee6407dfc39f1f09",
+    strip_prefix = "googletest-6910c9d9165801d8827d628cb72eb7ea9dd538c5",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/google/googletest/tar.gz/6910c9d9165801d8827d628cb72eb7ea9dd538c5"],
+)
+
+http_archive(
+    name = "xenium",
+    build_file = "//projects/xenium:upstream.BUILD.bazel",
+    sha256 = "3057321e33c30be3a2ff5d0691cc70cdda8da046d73e5b822ccee4c9d12c83d4",
+    strip_prefix = "xenium-1c449ae953ce2a440b0d16c5ed1181d2754860ab",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/mpoeter/xenium/tar.gz/1c449ae953ce2a440b0d16c5ed1181d2754860ab"],
+)
+
+http_archive(
+    name = "atomic_queue",
+    build_file = "//projects/atomic_queue:upstream.BUILD.bazel",
+    sha256 = "e8aad8b233fbb8f7a4f5eae8f28dca8f1f11b7100e2e2be10a49b26259c32a31",
+    strip_prefix = "atomic_queue-b7f1befe89446752767243c5e5550779a9a5eed2",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/max0x7ba/atomic_queue/tar.gz/b7f1befe89446752767243c5e5550779a9a5eed2"],
+)
+
+http_archive(
+    name = "readerwriterqueue",
+    build_file = "//projects/readerwriterqueue:upstream.BUILD.bazel",
+    sha256 = "6821a33a6ffcb8bec9c94c471b16ea7d7eb995c70615fe1f35e28a094b4c545f",
+    strip_prefix = "readerwriterqueue-6867b56452352acf077fccd5f6cc7e3a8cfde0fb",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/cameron314/readerwriterqueue/tar.gz/6867b56452352acf077fccd5f6cc7e3a8cfde0fb"],
+)
+
+http_archive(
+    name = "concurrentqueue",
+    build_file = "//projects/concurrentqueue:upstream.BUILD.bazel",
+    sha256 = "6314cd90eee2f945a00aee76546203d92ad69f1c68a2df231493aa712584a610",
+    strip_prefix = "concurrentqueue-683b9e31ea15eb69f1b81cc1defc7850d5f20b71",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/cameron314/concurrentqueue/tar.gz/683b9e31ea15eb69f1b81cc1defc7850d5f20b71"],
+)
+
+http_archive(
+    name = "taskflow",
+    build_file = "//projects/taskflow:upstream.BUILD.bazel",
+    sha256 = "4e61cf5e522f23f28d89224abf5beab457799227b7853edf97a8718bc9f63eb0",
+    strip_prefix = "taskflow-9d9cea031a7f4c8ec97179668c34ee47378e5a99",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/taskflow/taskflow/tar.gz/9d9cea031a7f4c8ec97179668c34ee47378e5a99"],
+)
+
+http_archive(
+    name = "mpmcqueue",
+    build_file = "//projects/mpmcqueue:upstream.BUILD.bazel",
+    sha256 = "bdfcf2429aebe892eb7b4a2edbc2d889365fa52264bf9501d937e8484166ec6a",
+    strip_prefix = "MPMCQueue-b9808ede08f26fa9df4df4e081d19cace8f6c6ea",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/rigtorp/MPMCQueue/tar.gz/b9808ede08f26fa9df4df4e081d19cace8f6c6ea"],
+)
+
+http_archive(
+    name = "spscqueue",
+    build_file = "//projects/spscqueue:upstream.BUILD.bazel",
+    sha256 = "8def6c890a10edf7dfe350f1b6cda19a4c9d4ad73634088ea1077f5e03ed3022",
+    strip_prefix = "SPSCQueue-59a6a938513ea5004817383711ed35d32385d3ee",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/rigtorp/SPSCQueue/tar.gz/59a6a938513ea5004817383711ed35d32385d3ee"],
+)
+
+http_archive(
+    name = "boost_sync",
+    build_file = "//projects/boost_sync:upstream.BUILD.bazel",
+    sha256 = "cf44fbd028c79c3bdc2226ad9f4957bc19638cf34d67dcdc0d1db9776027d2cf",
+    strip_prefix = "sync-afe18948b4fd6ca1a0cc26c906eb9a4801c19033",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/boostorg/sync/tar.gz/afe18948b4fd6ca1a0cc26c906eb9a4801c19033"],
+)
+
+http_archive(
+    name = "cppcoro",
+    build_file = "//projects/cppcoro:upstream.BUILD.bazel",
+    sha256 = "aa14f12bbe1b5a2f8d5ab63c0a9a3b270f585df87cab8ed2f93a440a7fec98be",
+    strip_prefix = "cppcoro-391215262bd40d68ac6534810164131f5f9eb148",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/lewissbaker/cppcoro/tar.gz/391215262bd40d68ac6534810164131f5f9eb148"],
+)
+
+http_archive(
+    name = "parallel_hashmap",
+    build_file = "//projects/parallel_hashmap:upstream.BUILD.bazel",
+    sha256 = "1ea15ada7d26a9450c20c0d388a94789c0ed46b12b83e67583b681553b219106",
+    strip_prefix = "parallel-hashmap-47941057f21a1605749a59ecf8effac3698a7224",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/greg7mdp/parallel-hashmap/tar.gz/47941057f21a1605749a59ecf8effac3698a7224"],
+)
+
+http_archive(
+    name = "l4",
+    build_file = "//projects/l4:upstream.BUILD.bazel",
+    sha256 = "2067660b195c93a0ad5a95845a94421c9f4f9f3a1a5d123063f5885623f9e10d",
+    strip_prefix = "L4-5971802ed808d32cfda31d8dca9dd809a0a2d68a",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/microsoft/L4/tar.gz/5971802ed808d32cfda31d8dca9dd809a0a2d68a"],
+)
+
+http_archive(
+    name = "async_simple",
+    build_file = "//projects/async_simple:upstream.BUILD.bazel",
+    # Replace these upstream package boundaries with the shared test overlay.
+    patch_cmds = ["rm async_simple/test/BUILD.bazel async_simple/util/test/BUILD.bazel async_simple/coro/test/BUILD.bazel"],
+    sha256 = "1bc5cf575c9a1db62cf99bd57b68042c31dbf697abbb7e9a29b84874c01da78d",
+    strip_prefix = "async_simple-0c7a12b5882b2c23628117966d85fa91f26abd8c",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/alibaba/async_simple/tar.gz/0c7a12b5882b2c23628117966d85fa91f26abd8c"],
+)
+
+http_archive(
+    name = "eventpp",
+    build_file = "//projects/eventpp:upstream.BUILD.bazel",
+    sha256 = "7598a94bcb37801a2276690eee1b7753eb58eb70ccf2a30a22539163fd35f3c1",
+    strip_prefix = "eventpp-1224dd6c9bd4577d686ac42334fc545997f5ece1",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/wqking/eventpp/tar.gz/1224dd6c9bd4577d686ac42334fc545997f5ece1"],
+)
+
+http_archive(
+    name = "spdlog",
+    build_file = "//projects/spdlog:upstream.BUILD.bazel",
+    sha256 = "0fd29f9fa085dfb22cfd948df7390368cb7e6ae0bfc2d650d4e12adab931c2d4",
+    strip_prefix = "spdlog-6d9805df3f588402b17073dcd13eb569ceda864d",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/gabime/spdlog/tar.gz/6d9805df3f588402b17073dcd13eb569ceda864d"],
+)
+
+http_archive(
+    name = "dispenso",
+    build_file = "//projects/dispenso:upstream.BUILD.bazel",
+    sha256 = "9f686b4f31aac7dfed26d4665d772d3702c2e870398c36d5a45ac7d21339e8f0",
+    strip_prefix = "dispenso-6fec816d57c5751b260f900d5c15a1b958a7604f",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/facebookincubator/dispenso/tar.gz/6fec816d57c5751b260f900d5c15a1b958a7604f"],
+)
+
+http_archive(
+    name = "transwarp",
+    build_file = "//projects/transwarp:upstream.BUILD.bazel",
+    sha256 = "88529f98747f063fb744f9c23939e9af48771bad4742fc9d23cb7ff44c7cc98f",
+    strip_prefix = "transwarp-4c7b2e492b6c389f76d3e4001aeecf4ff516b22c",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/bloomen/transwarp/tar.gz/4c7b2e492b6c389f76d3e4001aeecf4ff516b22c"],
+)
+
+http_archive(
+    name = "yaclib",
+    build_file = "//projects/yaclib:upstream.BUILD.bazel",
+    sha256 = "a879d24969283724f08c695a0a2907282d85a240c535d42a5df3b07ef0ec3fbe",
+    strip_prefix = "YACLib-fcc3c914d1fd9cf0ee91f858b67f58d69c125ae0",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/YACLib/YACLib/tar.gz/fcc3c914d1fd9cf0ee91f858b67f58d69c125ae0"],
+)
+
+http_archive(
+    name = "asio",
+    build_file = "//projects/asio:upstream.BUILD.bazel",
+    sha256 = "a85d8be477161c89c5ec84f1d41545d0ec122101535434092b2f5ce0257e91c2",
+    strip_prefix = "asio-026dce530a6c39a8aa6d98e5177482310c4a01e5",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/chriskohlhoff/asio/tar.gz/026dce530a6c39a8aa6d98e5177482310c4a01e5"],
+)
+
+http_archive(
+    name = "muduo",
+    build_file = "//projects/muduo:upstream.BUILD.bazel",
+    patch_cmds = ["rm muduo/base/BUILD.bazel"],
+    sha256 = "a23244425775664fcfdb64ca036bd34867b231217f9fe4769ed11e2f4a2900d1",
+    strip_prefix = "muduo-f1fc77e0c13b80e5086ff457362c8a86d1b609d4",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/chenshuo/muduo/tar.gz/f1fc77e0c13b80e5086ff457362c8a86d1b609d4"],
+)
+
+http_archive(
+    name = "boost_thread",
+    build_file = "//projects/boost_thread:upstream.BUILD.bazel",
+    sha256 = "e3330d92c8449c86db9b34000ccf9bdd964ed8f64aaa76823a5754d78a13fce7",
+    strip_prefix = "thread-743d19d7d337af9705a882f55907e3b7622514b3",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/boostorg/thread/tar.gz/743d19d7d337af9705a882f55907e3b7622514b3"],
+)
+
+http_archive(
+    name = "tlx",
+    build_file = "//projects/tlx:upstream.BUILD.bazel",
+    sha256 = "8bb17f2ffeba55d270ca37913dc0c0110b322f471fc05ee23c3f748c4030ff23",
+    strip_prefix = "tlx-2dd63ab839909f0b43cd02108a1869c4670b2c8e",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/tlx/tlx/tar.gz/2dd63ab839909f0b43cd02108a1869c4670b2c8e"],
+)
+
+http_archive(
+    name = "tinycthread",
+    build_file = "//projects/tinycthread:upstream.BUILD.bazel",
+    sha256 = "7068d21ddffaab68eea6d41a39ea8b6597984ef2436eee3d4bcf664ec67528f9",
+    strip_prefix = "tinycthread-6957fc8383d6c7db25b60b8c849b29caab1caaee",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/tinycthread/tinycthread/tar.gz/6957fc8383d6c7db25b60b8c849b29caab1caaee"],
+)
+
+http_archive(
+    name = "jthread",
+    build_file = "//projects/jthread:upstream.BUILD.bazel",
+    sha256 = "d3a20e0c1b2758c4545b0a97490afa2986e39c8b4387c3dba2007def742cbeb0",
+    strip_prefix = "jthread-0fa8d394254886c555d6faccd0a3de819b7d47f8",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/josuttis/jthread/tar.gz/0fa8d394254886c555d6faccd0a3de819b7d47f8"],
+)
+
+http_archive(
+    name = "boost_signals2",
+    build_file = "//projects/boost_signals2:upstream.BUILD.bazel",
+    sha256 = "baf831b5444089b0e09424561974928c754f37346415e77a4bd9d9518005f11a",
+    strip_prefix = "signals2-ed50b7720e91215975dd74bca2bf9741f9a56798",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/boostorg/signals2/tar.gz/ed50b7720e91215975dd74bca2bf9741f9a56798"],
+)
+
+http_archive(
+    name = "libunifex",
+    build_file = "//projects/libunifex:upstream.BUILD.bazel",
+    sha256 = "bfaf022700eec898ed08be5017edff7ad9078ee35db5b75770494abd4b0637c4",
+    strip_prefix = "libunifex-894a2c52ccc40b0849cc36055c2172d661855187",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/facebookexperimental/libunifex/tar.gz/894a2c52ccc40b0849cc36055c2172d661855187"],
+)
+
+http_archive(
+    name = "stdexec",
+    build_file = "//projects/stdexec:upstream.BUILD.bazel",
+    sha256 = "629afcb88bdf6ce98763d944aab14b45bbe6797706d01154ae19eac3f9524c94",
+    strip_prefix = "stdexec-7cb47fab99080c5874d2afc257a8404339403e9b",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/NVIDIA/stdexec/tar.gz/7cb47fab99080c5874d2afc257a8404339403e9b"],
+)
+
+http_archive(
+    name = "stdexec_catch2",
+    build_file = "//projects/stdexec_catch2:upstream.BUILD.bazel",
+    sha256 = "82d620f6cd1a348774082c6fcae32d236a6d9256b9dda5cd77ba5c6a03c34ae1",
+    strip_prefix = "Catch2-b670de4fe12ac7c5e858b7de3a14fb4bd18c760e",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/catchorg/Catch2/tar.gz/b670de4fe12ac7c5e858b7de3a14fb4bd18c760e"],
+)
+
+http_archive(
+    name = "libfork",
+    build_file = "//projects/libfork:upstream.BUILD.bazel",
+    sha256 = "960045bd0f72e5357024cc9847c08d222a40522e77f01bb076495c7384fd15c6",
+    strip_prefix = "libfork-2f359cdab8150c2624bbe1f904a663180ed52109",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/ConorWilliams/libfork/tar.gz/2f359cdab8150c2624bbe1f904a663180ed52109"],
+)
+
+http_archive(
+    name = "continuable",
+    build_file = "//projects/continuable:upstream.BUILD.bazel",
+    sha256 = "76ce75ddc71ebb66b448960fdc7640c76bae6e6bd70c1f31555ec7e31b595452",
+    strip_prefix = "continuable-23a724cf5c3026155550dc802d283d713fdfd97e",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/Naios/continuable/tar.gz/23a724cf5c3026155550dc802d283d713fdfd97e"],
+)
+
+http_archive(
+    name = "function2",
+    build_file = "//projects/function2:upstream.BUILD.bazel",
+    sha256 = "b75ece81c4087aa46c9570704c883bd5d3f1b10cd0c54910e4299dac39006a5f",
+    strip_prefix = "function2-3a0746bf5f601dfed05330aefcb6854354fce07d",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/Naios/function2/tar.gz/3a0746bf5f601dfed05330aefcb6854354fce07d"],
+)
+
+http_archive(
+    name = "taskflow_wsq",
+    build_file = "//projects/taskflow_wsq:upstream.BUILD.bazel",
+    sha256 = "32de2ef9fe5d90ae84f66203ebd2e38fcde426fb584ccfd8f18f53bebe976045",
+    strip_prefix = "work-stealing-queue-5f1eb7eefcf8f7d5b4c018b5423fbab7c0fb5a04",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/taskflow/work-stealing-queue/tar.gz/5f1eb7eefcf8f7d5b4c018b5423fbab7c0fb5a04"],
+)
+
+http_archive(
+    name = "quill",
+    build_file = "//projects/quill:upstream.BUILD.bazel",
+    sha256 = "956875f6efdf28f3cd86c0fcc1017c633b8f10342458f232e0c9af7f134d020f",
+    strip_prefix = "quill-4a026e1bd668b22d99bad2b3499c96ddecec1f14",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/odygrd/quill/tar.gz/4a026e1bd668b22d99bad2b3499c96ddecec1f14"],
+)
+
+http_archive(
+    name = "mbrossard_threadpool",
+    build_file = "//projects/mbrossard_threadpool:upstream.BUILD.bazel",
+    sha256 = "a26cce28ce5a2990e6094cbcc6556390d16de65cab406ffd03379584e71a220d",
+    strip_prefix = "threadpool-9f7df71c1274fbb6af5a25a1d190044d9c1eda08",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/mbrossard/threadpool/tar.gz/9f7df71c1274fbb6af5a25a1d190044d9c1eda08"],
+)
+
+http_archive(
+    name = "concurrency_kit",
+    build_file = "//projects/concurrency_kit:upstream.BUILD.bazel",
+    sha256 = "b2f416402017747d504a7f0591b102848937b2da35d01b96aaa144b0e7a4b467",
+    strip_prefix = "ck-8f0847cfe57b1479d8e63b89028831d94d0e4d26",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/concurrencykit/ck/tar.gz/8f0847cfe57b1479d8e63b89028831d94d0e4d26"],
+)
+
+http_archive(
+    name = "fmt",
+    build_file = "//projects/fmt:upstream.BUILD.bazel",
+    sha256 = "b9ff148bd877925d5b82db5126758c9633d511e9de8f3501872a908634c756c7",
+    strip_prefix = "fmt-f87a75e15262614ce8aa0e6a0664df9d0823fb92",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/fmtlib/fmt/tar.gz/f87a75e15262614ce8aa0e6a0664df9d0823fb92"],
+)
+
+http_archive(
+    name = "re2",
+    build_file = "//projects/re2:upstream.BUILD.bazel",
+    sha256 = "da5c23ecdb9a55c82d6802ee55812dfb99a035a4838287c0b7c0051bd0fdb9fc",
+    strip_prefix = "re2-4be240789d5b322df9f02b7e19c8651f3ccbf205",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/google/re2/tar.gz/4be240789d5b322df9f02b7e19c8651f3ccbf205"],
+)
+
+http_archive(
+    name = "boost_pool",
+    build_file = "//projects/boost_pool:upstream.BUILD.bazel",
+    sha256 = "0b66ac589f36c266198c3ea8979ebe9913ba075df70c71081a33786ca2c0a42f",
+    strip_prefix = "pool-600bcb027379b0670ccecf14f380f77e1264037f",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/boostorg/pool/tar.gz/600bcb027379b0670ccecf14f380f77e1264037f"],
+)
+
+http_archive(
+    name = "marl",
+    build_file = "//projects/marl:upstream.BUILD.bazel",
+    sha256 = "b926f5d2f378da9b2ef2813afae506c2e640a372e6843603705e574a9d460a74",
+    strip_prefix = "marl-b8406ab0a82524170ead6dd6c371b579bbc28b3e",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/google/marl/tar.gz/b8406ab0a82524170ead6dd6c371b579bbc28b3e"],
+)
+
+http_archive(
+    name = "inkooboo_thread_pool",
+    build_file = "//projects/inkooboo_thread_pool:upstream.BUILD.bazel",
+    sha256 = "1089000872b4711578ebc9559ff58dd94e2740bcf12f57fefc8867696dc0b0fc",
+    strip_prefix = "thread-pool-cpp-af95dd88daa094f67bbd178b639c7282373a3b09",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/inkooboo/thread-pool-cpp/tar.gz/af95dd88daa094f67bbd178b639c7282373a3b09"],
+)
+
+http_archive(
+    name = "asyncpp",
+    build_file = "//projects/asyncpp:upstream.BUILD.bazel",
+    sha256 = "697dfd5a8d834f8418499d1a95e1f35550b35ae2762bde753fd51eb00addb6ee",
+    strip_prefix = "asyncpp-c1d3831bbccfe870880c725bee597cf92e508ea7",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/asyncpp/asyncpp/tar.gz/c1d3831bbccfe870880c725bee597cf92e508ea7"],
+)
+
+http_archive(
+    name = "libcoro",
+    build_file = "//projects/libcoro:upstream.BUILD.bazel",
+    sha256 = "478182037dfdaa12e33746185abe7a827005c30441577e7202591c17e145ba45",
+    strip_prefix = "libcoro-277467ffdee1d7f04e93c6b4c72689c6c743f567",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/jbaldwin/libcoro/tar.gz/277467ffdee1d7f04e93c6b4c72689c6c743f567"],
+)
+
+http_archive(
+    name = "boost_fiber",
+    build_file = "//projects/boost_fiber:upstream.BUILD.bazel",
+    sha256 = "88964b4e2e73493f3a9af1d496722894ab505b8352f64abc2dd8486398e40814",
+    strip_prefix = "fiber-3e1770607c88a7a67869bd50fdd70f6da7be19c0",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/boostorg/fiber/tar.gz/3e1770607c88a7a67869bd50fdd70f6da7be19c0"],
+)
+
+http_archive(
+    name = "onetbb",
+    build_file = "//projects/onetbb:upstream.BUILD.bazel",
+    sha256 = "469d4c62f334f5e66a1996346c0dd74cbc9bc2fc1026182452261360ca86658b",
+    strip_prefix = "oneTBB-c9497714821c3d443ee44c732609eb6850195ffb",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/oneapi-src/oneTBB/tar.gz/c9497714821c3d443ee44c732609eb6850195ffb"],
+)
+
+http_archive(
+    name = "sobjectizer",
+    build_file = "//projects/sobjectizer:upstream.BUILD.bazel",
+    sha256 = "65dc5b1926f388d11dd84e8429999b49caf5e2e13f25cad5c69d1db93a429324",
+    strip_prefix = "sobjectizer-e14e8557824779985c7c010473812407c3d689e5",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/Stiffstream/sobjectizer/tar.gz/e14e8557824779985c7c010473812407c3d689e5"],
+)
+
+http_archive(
+    name = "cpp_httplib",
+    build_file = "//projects/cpp_httplib:upstream.BUILD.bazel",
+    sha256 = "16a49bfddb359abda018c77fa8467150b42cde776e1e7e7a3ef53c3f3d255074",
+    strip_prefix = "cpp-httplib-252dbaa505dd19d2e42c7b3bd2a07a8e702c8d09",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/yhirose/cpp-httplib/tar.gz/252dbaa505dd19d2e42c7b3bd2a07a8e702c8d09"],
+)
+
+http_archive(
+    name = "cereal",
+    build_file = "//projects/cereal:upstream.BUILD.bazel",
+    sha256 = "ca3d544456f93ea3176eab85e2e7892063af45b20467bb4ad9c1c51068e521c6",
+    strip_prefix = "cereal-22a1b369f39be918ca79206a83c4facd759f9105",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/USCiLab/cereal/tar.gz/22a1b369f39be918ca79206a83c4facd759f9105"],
+)
+
+http_archive(
+    name = "binlog",
+    build_file = "//projects/binlog:upstream.BUILD.bazel",
+    sha256 = "b62e84c9c382330dbcbe3c5e22b2ff122a466fab3268ecb131bdf4b9c8d2cbbe",
+    strip_prefix = "binlog-fd20f5a7592f040141ccbdcc737386235bc8b0cf",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/morganstanley/binlog/tar.gz/fd20f5a7592f040141ccbdcc737386235bc8b0cf"],
+)
+
+http_archive(
+    name = "libuv",
+    build_file = "//projects/libuv:upstream.BUILD.bazel",
+    sha256 = "91762536c130b5c27551a8634a28ab70102c68758148cf13b3413f6fed4fdd24",
+    strip_prefix = "libuv-338ac6ac0714e6d8043a2826c9b3bc78e85bb961",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/libuv/libuv/tar.gz/338ac6ac0714e6d8043a2826c9b3bc78e85bb961"],
+)
+
+http_archive(
+    name = "stlab",
+    build_file = "//projects/stlab:upstream.BUILD.bazel",
+    sha256 = "d63254cbe488041197e376763dc1b598d6675908699abbefa3a56827c8c25d8c",
+    strip_prefix = "stlab-ef9e4eb95654cbf1539c347cae67bf86c9cba2d4",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/stlab/libraries/tar.gz/ef9e4eb95654cbf1539c347cae67bf86c9cba2d4"],
+)
+
+http_archive(
+    name = "stlab_execution",
+    build_file = "//projects/stlab_execution:upstream.BUILD.bazel",
+    sha256 = "5c7a4a59dc038bc379f809c72dda6874da90ec5dbcd7c9939ac0fd90ae726c9c",
+    strip_prefix = "stlab-execution-fc2a6baeae2c587fc936af860cc63418a1209b92",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/stlab/stlab-execution/tar.gz/fc2a6baeae2c587fc936af860cc63418a1209b92"],
+)
+
+http_archive(
+    name = "abseil",
+    build_file = "//projects/abseil:upstream.BUILD.bazel",
+    patch_cmds = ["find absl -name BUILD.bazel -delete"],
+    sha256 = "e524fed6f47b46ed0024c01390ce65e6bca3eb7752d1fa2e7f90823eef093d9a",
+    strip_prefix = "abseil-cpp-76a21a99b8c4a316cb3dc80619df73d24994e76a",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/abseil/abseil-cpp/tar.gz/76a21a99b8c4a316cb3dc80619df73d24994e76a"],
+)
+
+http_archive(
+    name = "highway",
+    build_file = "//projects/highway:upstream.BUILD.bazel",
+    sha256 = "151299f6285df2e8a9e804363e2021ec011929694e9be8bc652b08edc416e609",
+    strip_prefix = "highway-72cc1c9075f9467e53b488e464ae204116ee432c",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/google/highway/tar.gz/72cc1c9075f9467e53b488e464ae204116ee432c"],
+)
+
+http_archive(
+    name = "g3log",
+    build_file = "//projects/g3log:upstream.BUILD.bazel",
+    sha256 = "e1979549aa186c46d2ab6545f95c42f57361f08abc146ea65a08f4a21ba5c2d0",
+    strip_prefix = "g3log-f7014e42e48d52db0c4c973658a8027dbf7a576e",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/KjellKod/g3log/tar.gz/f7014e42e48d52db0c4c973658a8027dbf7a576e"],
+)
+
+http_archive(
+    name = "simdjson",
+    build_file = "//projects/simdjson:upstream.BUILD.bazel",
+    sha256 = "7cd5caed841bf641da45240a6919aba94e9a19134640055477887f3810d24c25",
+    strip_prefix = "simdjson-9846497219e5acf4dccaa20bb99b027a477340a3",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/simdjson/simdjson/tar.gz/9846497219e5acf4dccaa20bb99b027a477340a3"],
+)
+
+http_archive(
+    name = "mimalloc",
+    build_file = "//projects/mimalloc:upstream.BUILD.bazel",
+    sha256 = "ab7e168eeeb5b82276fd1aa6eb9757516bd69e7e83aeb0cd4bcca644ef2fda24",
+    strip_prefix = "mimalloc-8b08dbb8f9c8db7f01e9abe5b1a981d985e1fa46",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/microsoft/mimalloc/tar.gz/8b08dbb8f9c8db7f01e9abe5b1a981d985e1fa46"],
+)
+
+http_archive(
+    name = "nlohmann_json",
+    build_file = "//projects/nlohmann_json:upstream.BUILD.bazel",
+    sha256 = "98c9205651e91a977646250f568b8dde349796617f7f14d59cc756b370f7fc80",
+    strip_prefix = "json-a47170346a791bfac8dbf53be3984853b953e62e",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/nlohmann/json/tar.gz/a47170346a791bfac8dbf53be3984853b953e62e"],
+)
+
+http_archive(
+    name = "corral",
+    build_file = "//projects/corral:upstream.BUILD.bazel",
+    sha256 = "e996d223d48cc2110ee113a1f4d5642d2ba52d2fd07b487dbdbc1b21d6d01057",
+    strip_prefix = "corral-e9ece78359266efa79fb83a4947cf648f4779fb8",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/hudson-trading/corral/tar.gz/e9ece78359266efa79fb83a4947cf648f4779fb8"],
+)
+
+http_archive(
+    name = "asynqro",
+    build_file = "//projects/asynqro:upstream.BUILD.bazel",
+    sha256 = "77e80119648f8be66ccbb7cadc7f5d31f896c0eb4fc9eadfe85ed68a80d5e70c",
+    strip_prefix = "asynqro-4260820ffd790d27bdf5ed336c63ac49c742d770",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/dkormalev/asynqro/tar.gz/4260820ffd790d27bdf5ed336c63ac49c742d770"],
+)
+
+http_archive(
+    name = "sigslot",
+    build_file = "//projects/sigslot:upstream.BUILD.bazel",
+    sha256 = "140f0a2a731ed7d9ebff1bad4cb506ea2aa28fd57f42b3ec79031b1505dc6680",
+    strip_prefix = "sigslot-b588b791b9cf7eb17ff0a74d8aebd4a61166c2e1",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/palacaze/sigslot/tar.gz/b588b791b9cf7eb17ff0a74d8aebd4a61166c2e1"],
+)
+
+http_archive(
+    name = "trompeloeil",
+    build_file = "//projects/trompeloeil:upstream.BUILD.bazel",
+    sha256 = "6ff92b76a6aff5bbc50a5228b1ca942831ad3adb3a96babed44447922c1f3f88",
+    strip_prefix = "trompeloeil-29a14a3f9cc85937be6a85e684f0722d0af327af",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/rollbear/trompeloeil/tar.gz/29a14a3f9cc85937be6a85e684f0722d0af327af"],
+)
+
+http_archive(
+    name = "catch2_v2",
+    build_file = "//projects/catch2_v2:upstream.BUILD.bazel",
+    sha256 = "ec5dd61955aaaa0340a119a059e4bacb763554f677fca3a24a24cce37a48f5ed",
+    strip_prefix = "Catch2-62fd660583d3ae7a7886930b413c3c570e89786c",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/catchorg/Catch2/tar.gz/62fd660583d3ae7a7886930b413c3c570e89786c"],
+)
+
+http_archive(
+    name = "boost_core",
+    build_file = "//projects/boost_core:upstream.BUILD.bazel",
+    sha256 = "44f6fc2304d330719bd79f98e39c34a2d3b44871cdcf9c5fcc786327cdf2b41a",
+    strip_prefix = "core-177a1c61748a61a03aaa1d4ec696f81625e66cff",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/boostorg/core/tar.gz/177a1c61748a61a03aaa1d4ec696f81625e66cff"],
+)
+
+http_archive(
+    name = "boost_compat",
+    build_file = "//projects/boost_compat:upstream.BUILD.bazel",
+    sha256 = "f6f4201bf1235aefbe9f565edb24589826d139ebb74488a5613ffb2914626c44",
+    strip_prefix = "compat-349fb928b5ef800d1b8544cb4c382c39ecde0b3c",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/boostorg/compat/tar.gz/349fb928b5ef800d1b8544cb4c382c39ecde0b3c"],
+)
+
+http_archive(
+    name = "boost_leaf",
+    build_file = "//projects/boost_leaf:upstream.BUILD.bazel",
+    sha256 = "606186fa9974ed2cf32625b584f0d705aa1ad8cdb268b5886c8b9944485726ba",
+    strip_prefix = "leaf-f502e1a9f5378f24fd0a3c38a1bb2df84251906f",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/boostorg/leaf/tar.gz/f502e1a9f5378f24fd0a3c38a1bb2df84251906f"],
+)
+
+http_archive(
+    name = "boost_uuid",
+    build_file = "//projects/boost_uuid:upstream.BUILD.bazel",
+    sha256 = "0ca3aca5620693ed4b354f239afa9fea506ab970c45f9c433b08b5622840c823",
+    strip_prefix = "uuid-1133e97289eb522c6053f1ef18626d2749947faf",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/boostorg/uuid/tar.gz/1133e97289eb522c6053f1ef18626d2749947faf"],
+)
+
+http_archive(
+    name = "boost_container",
+    build_file = "//projects/boost_container:upstream.BUILD.bazel",
+    sha256 = "e27b9b7fab5978a6435464d5748cd6ec77c3d0d2261b97f1c0ebf98d76e66c56",
+    strip_prefix = "container-e6e9b064b8e183c74b8fabcf1380e0b61e6c6312",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/boostorg/container/tar.gz/e6e9b064b8e183c74b8fabcf1380e0b61e6c6312"],
+)
+
+http_archive(
+    name = "boost_unordered",
+    build_file = "//projects/boost_unordered:upstream.BUILD.bazel",
+    sha256 = "7a9cf54adf0ed6f6e9b5db6270dea3a18b4e8315689066cbed1bcd1213f9713b",
+    strip_prefix = "unordered-636164f1357cf217374313820a457c31b50fcfc7",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/boostorg/unordered/tar.gz/636164f1357cf217374313820a457c31b50fcfc7"],
+)
+
+http_archive(
+    name = "cpp_peglib",
+    build_file = "//projects/cpp_peglib:upstream.BUILD.bazel",
+    sha256 = "6000676f59a66bc917660a0098d59c56ae1eca85fbcc4b00c891815f8c0cd7ab",
+    strip_prefix = "cpp-peglib-a496af527e9fdb4ec5768145aa6b67e094ed4540",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/yhirose/cpp-peglib/tar.gz/a496af527e9fdb4ec5768145aa6b67e094ed4540"],
+)
+
+http_archive(
+    name = "gtl",
+    build_file = "//projects/gtl:upstream.BUILD.bazel",
+    sha256 = "d3208ae4592015546b6868df6f11c4c9bcce9b6f3cc7319a19ae8ae1cab75cea",
+    strip_prefix = "gtl-086db6687a8d5bfe40219a54343f35316d4f588b",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/greg7mdp/gtl/tar.gz/086db6687a8d5bfe40219a54343f35316d4f588b"],
+)
+
+http_archive(
+    name = "cpr",
+    build_file = "//projects/cpr:upstream.BUILD.bazel",
+    sha256 = "781368d0e9b5297c35ac9b1e511e5fb52fe01be4632a7c2bbbea369e056992c1",
+    strip_prefix = "cpr-cdbbd90fb01c29dd52ed3e19f606bb4980e71541",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/libcpr/cpr/tar.gz/cdbbd90fb01c29dd52ed3e19f606bb4980e71541"],
+)
+
+http_archive(
+    name = "trantor",
+    build_file = "//projects/trantor:upstream.BUILD.bazel",
+    sha256 = "7c074fb88fa3076e713557766deb9652334f2ab9d8605c38743106284ccaa92d",
+    strip_prefix = "trantor-920a1378f1e1b89b9985268fe8841e97e14c170c",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/an-tao/trantor/tar.gz/920a1378f1e1b89b9985268fe8841e97e14c170c"],
+)
+
+http_archive(
+    name = "rapidjson",
+    build_file = "//projects/rapidjson:upstream.BUILD.bazel",
+    sha256 = "2d2601a82d2d3b7e143a3c8d43ef616671391034bc46891a9816b79cf2d3e7a8",
+    strip_prefix = "rapidjson-24b5e7a8b27f42fa16b96fc70aade9106cf7102f",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/Tencent/rapidjson/tar.gz/24b5e7a8b27f42fa16b96fc70aade9106cf7102f"],
+)
+
+http_archive(
+    name = "plog",
+    build_file = "//projects/plog:upstream.BUILD.bazel",
+    sha256 = "1efb7b13187c52d923679a15721d2c2f86fcc0032a9573a9f0fb5b73e6a57ca6",
+    strip_prefix = "plog-ba0ae3d218c8297181266136b35a92833a605682",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/SergiusTheBest/plog/tar.gz/ba0ae3d218c8297181266136b35a92833a605682"],
+)
+
+http_archive(
+    name = "boost_move",
+    build_file = "//projects/boost_move:upstream.BUILD.bazel",
+    sha256 = "e44be56a965ce5a2834a2d9769a7f531cf663b681f76e8752d185f7372e99010",
+    strip_prefix = "move-0027c0c063b1c54dbb3335dcb76fa6b944d5c267",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/boostorg/move/tar.gz/0027c0c063b1c54dbb3335dcb76fa6b944d5c267"],
+)
+
+http_archive(
+    name = "boost_flyweight",
+    build_file = "//projects/boost_flyweight:upstream.BUILD.bazel",
+    sha256 = "df68a3319fc1b63a66435a6ddfb5837b9320ff38684f861cc56fbda9991918ba",
+    strip_prefix = "flyweight-fcd6671d978652a7debe9e2530021b047d50ae41",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/boostorg/flyweight/tar.gz/fcd6671d978652a7debe9e2530021b047d50ae41"],
+)
+
+http_archive(
+    name = "boost_interprocess",
+    build_file = "//projects/boost_interprocess:upstream.BUILD.bazel",
+    sha256 = "19a67a8cbf259b5c4f98d7d14a0c0beb7a940a6aabd8fa7b0647bd1af21cddb6",
+    strip_prefix = "interprocess-06f5e168367408731ea2ba5b1d9428eccdd4a809",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/boostorg/interprocess/tar.gz/06f5e168367408731ea2ba5b1d9428eccdd4a809"],
+)
+
+http_archive(
+    name = "turf",
+    build_file = "//projects/turf:upstream.BUILD.bazel",
+    sha256 = "7d20312800d68b9d351b9b5403008c9a5b0593b209e4fd2ca1df72dc85c64811",
+    strip_prefix = "turf-29ba08510207cb1ecf4c533a4ca60a60712600ce",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/preshing/turf/tar.gz/29ba08510207cb1ecf4c533a4ca60a60712600ce"],
+)
+
+http_archive(
+    name = "easyloggingpp",
+    build_file = "//projects/easyloggingpp:upstream.BUILD.bazel",
+    sha256 = "3464aa5b4c8e4d30347ae745e849dac7e7c73b7c2b7a169575f478c6e4566abd",
+    strip_prefix = "easyloggingpp-1272515122ce559e77144a8404f419fee0423b81",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/abumq/easyloggingpp/tar.gz/1272515122ce559e77144a8404f419fee0423b81"],
+)
+
+http_archive(
+    name = "folly",
+    build_file = "//projects/folly:upstream.BUILD.bazel",
+    sha256 = "5641d339d866b05a47b0eab6381d25d61463c5c25252661c553d8915d9842c2d",
+    strip_prefix = "folly-5ca504b26626e25fc502ff69fdf4e8de20921103",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/facebook/folly/tar.gz/5ca504b26626e25fc502ff69fdf4e8de20921103"],
+)
+
+http_archive(
+    name = "range_v3",
+    build_file = "//projects/range_v3:upstream.BUILD.bazel",
+    sha256 = "d7bd65f13c7a2fe3d1fc7423835083f0bd2849525100a349a3faaab94461cf07",
+    strip_prefix = "range-v3-5ba39112d2eafbb3c851a16a537f29b445022998",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/ericniebler/range-v3/tar.gz/5ba39112d2eafbb3c851a16a537f29b445022998"],
+)
+
+http_archive(
+    name = "caches",
+    build_file = "//projects/caches:upstream.BUILD.bazel",
+    sha256 = "7f4f70f73a16d00f000054969a52945e0b24649c3fff78d9da9fe28f464843c4",
+    strip_prefix = "caches-394c2740ebe7f9b67464766478855d0988c2f32e",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/vpetrigo/caches/tar.gz/394c2740ebe7f9b67464766478855d0988c2f32e"],
+)
+
+http_archive(
+    name = "boost_asio",
+    build_file = "//projects/boost_asio:upstream.BUILD.bazel",
+    sha256 = "33bbf0a352a30d8e3cd14efda2763217bc77d76d2c4f1adeaaa2dfcbe08497a1",
+    strip_prefix = "asio-7bd62d54858be8f5f9631933e99a36d888624acd",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/boostorg/asio/tar.gz/7bd62d54858be8f5f9631933e99a36d888624acd"],
+)
+
+http_archive(
+    name = "boost_beast",
+    build_file = "//projects/boost_beast:upstream.BUILD.bazel",
+    sha256 = "5ddc02465b2dbce7766c2f94111db895b94b93f157df89e49ed10b5c802c0d64",
+    strip_prefix = "beast-5e55b558e0f2f0ddc0be00fa37012b204a2bb6ff",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/boostorg/beast/tar.gz/5e55b558e0f2f0ddc0be00fa37012b204a2bb6ff"],
+)
+
+http_archive(
+    name = "yaml_cpp",
+    build_file = "//projects/yaml_cpp:upstream.BUILD.bazel",
+    patch_cmds = ["rm test/BUILD.bazel test/integration/BUILD.bazel"],
+    sha256 = "aa33e48f7ea186fa8ccbc3eb9c5a85b831f3f56cf0920764ba390eb090ae7160",
+    strip_prefix = "yaml-cpp-c5e65360373d1d99d6b6848c991cd4fcee435009",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/jbeder/yaml-cpp/tar.gz/c5e65360373d1d99d6b6848c991cd4fcee435009"],
+)
+
+http_archive(
+    name = "entt",
+    build_file = "//projects/entt:upstream.BUILD.bazel",
+    patch_cmds = ["rm test/BUILD.bazel test/common/BUILD.bazel src/BUILD.bazel .bazelignore"],
+    sha256 = "e10d7a7687b6d6d0d1747d1ae8391f60a9e0cbde608b09571449b49e3d512083",
+    strip_prefix = "entt-1dcd7aab6548786f7672ff578639188bd2f0d837",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/skypjack/entt/tar.gz/1dcd7aab6548786f7672ff578639188bd2f0d837"],
+)
+
+# Thirty-one-repository expansion.
+
+http_archive(
+    name = "boost_filesystem",
+    build_file = "//projects/boost_filesystem:upstream.BUILD.bazel",
+    sha256 = "85f54f275fb5da78e724d7d139283520e2429dbd16a2a3d5c01a1841f886c77e",
+    strip_prefix = "filesystem-141727b568fad2fecb77b2233a407cf4c00638b8",
+    type = "tar.gz",
+    urls = [
+        "https://codeload.github.com/boostorg/filesystem/tar.gz/141727b568fad2fecb77b2233a407cf4c00638b8",
+    ],
+)
+
+http_archive(
+    name = "boost_regex",
+    build_file = "//projects/boost_regex:upstream.BUILD.bazel",
+    sha256 = "b4129375da9a16ee6c457acb539f6b051604bbe0560b91d3bd89846d0542dd98",
+    strip_prefix = "regex-a851f2141f644eb7cd9cdbe086c36491e52cbfb2",
+    type = "tar.gz",
+    urls = [
+        "https://codeload.github.com/boostorg/regex/tar.gz/a851f2141f644eb7cd9cdbe086c36491e52cbfb2",
+    ],
+)
+
+http_archive(
+    name = "boost_json",
+    build_file = "//projects/boost_json:upstream.BUILD.bazel",
+    sha256 = "2c70684e44e32b3663a6b40cd981b8249d5795659b169a4807b40d24a2f7c7ea",
+    strip_prefix = "json-31b10c1b70556dfee414ef12f83d85e7d6443508",
+    type = "tar.gz",
+    urls = [
+        "https://codeload.github.com/boostorg/json/tar.gz/31b10c1b70556dfee414ef12f83d85e7d6443508",
+    ],
+)
+
+http_archive(
+    name = "boost_url",
+    build_file = "//projects/boost_url:upstream.BUILD.bazel",
+    sha256 = "cdc1cc1be19accc6424cbdcc039860bea10d6c1c7cbf60017beb66e8966b2784",
+    strip_prefix = "url-19b208d53d67e01c5fe44ad85851c239bcd66b7c",
+    type = "tar.gz",
+    urls = [
+        "https://codeload.github.com/boostorg/url/tar.gz/19b208d53d67e01c5fe44ad85851c239bcd66b7c",
+    ],
+)
+
+http_archive(
+    name = "boost_serialization",
+    build_file = "//projects/boost_serialization:upstream.BUILD.bazel",
+    sha256 = "584a61cf3a1e065e66975e7fb7c40615519d0ed6cea09ab6f67c02d2aee46144",
+    strip_prefix = "serialization-0ca603daf99888bf059c01ae1bab1b27dbc35ebe",
+    type = "tar.gz",
+    urls = [
+        "https://codeload.github.com/boostorg/serialization/tar.gz/0ca603daf99888bf059c01ae1bab1b27dbc35ebe",
+    ],
+)
+
+http_archive(
+    name = "foonathan_memory",
+    build_file = "//projects/foonathan_memory:upstream.BUILD.bazel",
+    sha256 = "8601f99ec73a2f84a16447f3e320b76c62227530217c6bf2fff44aece67d110e",
+    strip_prefix = "memory-92a5bfc53b97955b3d685af679636e87d0f5d15a",
+    type = "tar.gz",
+    urls = [
+        "https://codeload.github.com/foonathan/memory/tar.gz/92a5bfc53b97955b3d685af679636e87d0f5d15a",
+    ],
+)
+
+http_archive(
+    name = "rpclib",
+    build_file = "//projects/rpclib:upstream.BUILD.bazel",
+    sha256 = "629993014187a2fe9d2196ad2b2a65dc1d0ba75e8f74209f921727c2dbbef2ac",
+    strip_prefix = "rpclib-463887f16ffcc4cf9ee0421bf25d49165b5e36f9",
+    type = "tar.gz",
+    urls = [
+        "https://codeload.github.com/rpclib/rpclib/tar.gz/463887f16ffcc4cf9ee0421bf25d49165b5e36f9",
+    ],
+)
+
+http_archive(
+    name = "dmlc_core",
+    build_file = "//projects/dmlc_core:upstream.BUILD.bazel",
+    sha256 = "9356eb839b7160fa4cedae4498766b3342a1a199aeb0a20cb21dbca82d401401",
+    strip_prefix = "dmlc-core-905766e83063ceb47a8854347ed1477a22994551",
+    type = "tar.gz",
+    urls = [
+        "https://codeload.github.com/dmlc/dmlc-core/tar.gz/905766e83063ceb47a8854347ed1477a22994551",
+    ],
+)
+
+http_archive(
+    name = "soundio",
+    build_file = "//projects/soundio:upstream.BUILD.bazel",
+    sha256 = "943ccde6be325f0eff398f4d231731c6575446e1a3be4c9d1fa29efe2b14c331",
+    strip_prefix = "libsoundio-49a1f78b50eb0f5a49d096786a95a93874a2592a",
+    type = "tar.gz",
+    urls = [
+        "https://codeload.github.com/andrewrk/libsoundio/tar.gz/49a1f78b50eb0f5a49d096786a95a93874a2592a",
+    ],
+)
+
+http_archive(
+    name = "zlib",
+    build_file = "//projects/zlib:upstream.BUILD.bazel",
+    sha256 = "c9db0fa65f2ab5432d7d97097c058c81e0cfff250f9e900ac3dc1d70989d4dd5",
+    strip_prefix = "zlib-71747d1d39168833e0cae8ed84b8ce77cb049699",
+    type = "tar.gz",
+    urls = [
+        "https://codeload.github.com/madler/zlib/tar.gz/71747d1d39168833e0cae8ed84b8ce77cb049699",
+    ],
+)
+
+http_archive(
+    name = "lz4",
+    build_file = "//projects/lz4:upstream.BUILD.bazel",
+    sha256 = "0150b4da04d5a259984af23ae7ef1ffbaa57bbe6e13b0324eaad8c92a6664590",
+    strip_prefix = "lz4-4109aa3409caa11583d8538125c4c4fca695238e",
+    type = "tar.gz",
+    urls = [
+        "https://codeload.github.com/lz4/lz4/tar.gz/4109aa3409caa11583d8538125c4c4fca695238e",
+    ],
+)
+
+http_archive(
+    name = "stb",
+    build_file = "//projects/stb:upstream.BUILD.bazel",
+    sha256 = "a6c31950b3bdf05eb92258768ba2a11bd44449490574b1aac67028452288c40d",
+    strip_prefix = "stb-003501f6d7a8668ce8b6d875e34dd97ad0d5d5b5",
+    type = "tar.gz",
+    urls = [
+        "https://codeload.github.com/nothings/stb/tar.gz/003501f6d7a8668ce8b6d875e34dd97ad0d5d5b5",
+    ],
+)
+
+http_archive(
+    name = "tidwall_btree",
+    build_file = "//projects/tidwall_btree:upstream.BUILD.bazel",
+    sha256 = "dca6686486d43b8d6afd1dbac1e504cd4de1aaf7539586967310f140150d24b6",
+    strip_prefix = "btree.c-48634e841e32c7c1e91d5319002bab4f5f8842f0",
+    type = "tar.gz",
+    urls = [
+        "https://codeload.github.com/tidwall/btree.c/tar.gz/48634e841e32c7c1e91d5319002bab4f5f8842f0",
+    ],
+)
+
+http_archive(
+    name = "boost_math",
+    build_file = "//projects/boost_math:upstream.BUILD.bazel",
+    sha256 = "cac0016e36c2f18f87be2cad60932afa0207d83aa006da59694f4a36c556ff87",
+    strip_prefix = "math-f395de082eca6ee993a15f2bdb90277eda518295",
+    type = "tar.gz",
+    urls = [
+        "https://codeload.github.com/boostorg/math/tar.gz/f395de082eca6ee993a15f2bdb90277eda518295",
+    ],
+)
+
+http_archive(
+    name = "boost_multiprecision",
+    build_file = "//projects/boost_multiprecision:upstream.BUILD.bazel",
+    sha256 = "4354ef3f0e2e27deb3e4bfde0cced8263d8102b2e60d9eb356ab8fcb0df1ad13",
+    strip_prefix = "multiprecision-f63a4e5d41cf8ef776b537001407f8fff88ae77f",
+    type = "tar.gz",
+    urls = [
+        "https://codeload.github.com/boostorg/multiprecision/tar.gz/f63a4e5d41cf8ef776b537001407f8fff88ae77f",
+    ],
+)
+
+http_archive(
+    name = "boost_sml",
+    build_file = "//projects/boost_sml:upstream.BUILD.bazel",
+    sha256 = "38500cdb22dcbeea23dcca07bfba2189c1bf9e2ba0840404cc986739943675a7",
+    strip_prefix = "sml-498d7b6332e3d4e714f5bd16986b4e8add9fe1ec",
+    type = "tar.gz",
+    urls = [
+        "https://codeload.github.com/boost-ext/sml/tar.gz/498d7b6332e3d4e714f5bd16986b4e8add9fe1ec",
+    ],
+)
+
+http_archive(
+    name = "boost_stacktrace",
+    build_file = "//projects/boost_stacktrace:upstream.BUILD.bazel",
+    sha256 = "6885f26ed77af2680ecdaa04f630a7313420e36622775937ef2901ca5283cad5",
+    strip_prefix = "stacktrace-12e3743e58a7f9235610624f37bbeae83994453a",
+    type = "tar.gz",
+    urls = [
+        "https://codeload.github.com/boostorg/stacktrace/tar.gz/12e3743e58a7f9235610624f37bbeae83994453a",
+    ],
+)
+
+http_archive(
+    name = "boost_spirit",
+    build_file = "//projects/boost_spirit:upstream.BUILD.bazel",
+    sha256 = "9cbdf91bed3a26b80c49b0cd590122e2af167219874b085b90963aed86fb722f",
+    strip_prefix = "spirit-859fd9cf85e2be2ea284690ce914cb5af47159b3",
+    type = "tar.gz",
+    urls = [
+        "https://codeload.github.com/boostorg/spirit/tar.gz/859fd9cf85e2be2ea284690ce914cb5af47159b3",
+    ],
+)
+
+http_archive(
+    name = "boost_geometry",
+    build_file = "//projects/boost_geometry:upstream.BUILD.bazel",
+    sha256 = "2c79fb14b9ee357d081f7875f9c2e94d29f92d6ec202966f5e3dff72abb76415",
+    strip_prefix = "geometry-13fdbb4a7de0e945f54c20988a8441aa2749f26b",
+    type = "tar.gz",
+    urls = [
+        "https://codeload.github.com/boostorg/geometry/tar.gz/13fdbb4a7de0e945f54c20988a8441aa2749f26b",
+    ],
+)
+
+http_archive(
+    name = "csv_parser",
+    build_file = "//projects/csv_parser:upstream.BUILD.bazel",
+    sha256 = "bf0ce40087aabed2e962ff5d26b86fd3a11956d0d8ac04fec457132dee36ccc9",
+    strip_prefix = "csv-parser-705ea5cf5c38b51cf03a3e4425c3f820b9b532da",
+    type = "tar.gz",
+    urls = [
+        "https://codeload.github.com/vincentlaucsb/csv-parser/tar.gz/705ea5cf5c38b51cf03a3e4425c3f820b9b532da",
+    ],
+)
+
+http_archive(
+    name = "rapidcheck",
+    build_file = "//projects/rapidcheck:upstream.BUILD.bazel",
+    sha256 = "d7c87d2a728b9cd7adec09aed44f34938cd1b0928b373f9b490c5b2f6d5ab9dc",
+    strip_prefix = "rapidcheck-2c3c4365aca21ef4e612768fdc95b1ce8b39a651",
+    type = "tar.gz",
+    urls = [
+        "https://codeload.github.com/emil-e/rapidcheck/tar.gz/2c3c4365aca21ef4e612768fdc95b1ce8b39a651",
+    ],
+)
+
+http_archive(
+    name = "cpptrace",
+    build_file = "//projects/cpptrace:upstream.BUILD.bazel",
+    patch_cmds = ["rm -f test/BUILD.bazel"],
+    sha256 = "5cb597799c7ebedd422f9e2bd83c84046b9ddc65d04e0724b6332a6cf6fb4e02",
+    strip_prefix = "cpptrace-91b6b78e408a8b1c0b7146c9034a03156c082da2",
+    type = "tar.gz",
+    urls = [
+        "https://codeload.github.com/jeremy-rifkin/cpptrace/tar.gz/91b6b78e408a8b1c0b7146c9034a03156c082da2",
+    ],
+)
+
+http_archive(
+    name = "munit",
+    build_file = "//projects/munit:upstream.BUILD.bazel",
+    sha256 = "d0c8bf80b9804d4df5301bd428702352fe7e14f84f22027c3a2c084a0d9f69a7",
+    strip_prefix = "munit-fbbdf1467eb0d04a6ee465def2e529e4c87f2118",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/nemequ/munit/tar.gz/fbbdf1467eb0d04a6ee465def2e529e4c87f2118"],
+)
+
+http_archive(
+    name = "zstd",
+    build_file = "//projects/zstd:upstream.BUILD.bazel",
+    sha256 = "20b3aa4295de44d8ea74c0bedbd036364c9d82609325b660a4900becbd56383a",
+    strip_prefix = "zstd-49cf51799ea051457f57243527aa2058f999f005",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/facebook/zstd/tar.gz/49cf51799ea051457f57243527aa2058f999f005"],
+)
+
+http_archive(
+    name = "leveldb",
+    build_file = "//projects/leveldb:upstream.BUILD.bazel",
+    sha256 = "fa5cad533bef27fb0d693c10fe14b40c4b920813340d7c8aeccfa17c4fd2a73d",
+    strip_prefix = "leveldb-bb74ef739973a70ca9f0d90788a1da89b788c0ad",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/google/leveldb/tar.gz/bb74ef739973a70ca9f0d90788a1da89b788c0ad"],
+)
+
+http_archive(
+    name = "uwebsockets",
+    build_file = "//projects/uwebsockets:upstream.BUILD.bazel",
+    sha256 = "24e54e4a3a6b339bd1f507049fe61a74e5a2e09d705ee6d863c3d159b03f57dd",
+    strip_prefix = "uWebSockets-838754e2b2e1cc5b580d737843c15e8eeae426a4",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/uNetworking/uWebSockets/tar.gz/838754e2b2e1cc5b580d737843c15e8eeae426a4"],
+)
+
+http_archive(
+    name = "simple_web_server",
+    build_file = "//projects/simple_web_server:upstream.BUILD.bazel",
+    sha256 = "9419dc7b409237567c2b628b8348bb429e5b77d5fd4aeaa61d369e013d9f8f47",
+    strip_prefix = "Simple-Web-Server-35ebb10782507f887802df64a2b6bfc8b427d81f",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/eidheim/Simple-Web-Server/tar.gz/35ebb10782507f887802df64a2b6bfc8b427d81f"],
+)
+
+http_archive(
+    name = "simple_websocket_server",
+    build_file = "//projects/simple_websocket_server:upstream.BUILD.bazel",
+    sha256 = "28e68e785add533fe7edb746aea2d51c1758a0e39afd722f32e633cb9a52fcbd",
+    strip_prefix = "Simple-WebSocket-Server-1c4b98e7f22875c7e0280bc8c852c1a1be250a14",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/eidheim/Simple-WebSocket-Server/tar.gz/1c4b98e7f22875c7e0280bc8c852c1a1be250a14"],
+)
+
+http_archive(
+    name = "boost_context_upstream",
+    build_file = "//projects/boost_context_upstream:upstream.BUILD.bazel",
+    sha256 = "007d15399f25aec18f96ccb40f59eea721765946bc05bddcdff2c946c54f7629",
+    strip_prefix = "context-dbe0b27303c2a834b87ef67ac07e6a8e22f7ad8e",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/boostorg/context/tar.gz/dbe0b27303c2a834b87ef67ac07e6a8e22f7ad8e"],
+)
+
+http_archive(
+    name = "cppcommon",
+    build_file = "//projects/cppcommon:upstream.BUILD.bazel",
+    sha256 = "3b942fe8b99da8ed9f3e4ac2faff2be0ae2ffed31733dd9ac4302e2444ddf846",
+    strip_prefix = "CppCommon-9eba9ba6034a2b408a50fb84593adb8730e5e954",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/chronoxor/CppCommon/tar.gz/9eba9ba6034a2b408a50fb84593adb8730e5e954"],
+)
+
+http_archive(
+    name = "rxcpp",
+    build_file = "//projects/rxcpp:upstream.BUILD.bazel",
+    sha256 = "eebac021b1a5e100c8449015fd72b73475c030f58fd4bed815f3f8a6f5a7007b",
+    strip_prefix = "RxCpp-90758767f7299ff94ba7f359944fde479a7aeb92",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/ReactiveX/RxCpp/tar.gz/90758767f7299ff94ba7f359944fde479a7aeb92"],
+)
+
+http_archive(
+    name = "websocketpp",
+    build_file = "//projects/websocketpp:upstream.BUILD.bazel",
+    sha256 = "e13856269ac86d6b127b378c0a76fa388bc600379a737c578932fcceee00e0ad",
+    strip_prefix = "websocketpp-4dfe1be74e684acca19ac1cf96cce0df9eac2a2d",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/zaphoyd/websocketpp/tar.gz/4dfe1be74e684acca19ac1cf96cce0df9eac2a2d"],
+)
+
+http_archive(
+    name = "boost_coroutine2",
+    build_file = "//projects/boost_coroutine2:upstream.BUILD.bazel",
+    sha256 = "a51b993b1565cc216ce61d00296c2ef8f9af46fcdfcef5dd559b9a8c3830b173",
+    strip_prefix = "coroutine2-d7e1c1c4abcf8c1e90097279e485edea0b253a80",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/boostorg/coroutine2/tar.gz/d7e1c1c4abcf8c1e90097279e485edea0b253a80"],
+)
+
+http_archive(
+    name = "boost_log",
+    build_file = "//projects/boost_log:upstream.BUILD.bazel",
+    sha256 = "ab1f2e64dadcca1a53519be879b50f5d70a7c711e3bec0b6b8773310ec855564",
+    strip_prefix = "log-3f22dbe131908e6d72c47c9d17b221ddae873bfc",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/boostorg/log/tar.gz/3f22dbe131908e6d72c47c9d17b221ddae873bfc"],
+)
+
+http_archive(
+    name = "diligent_core",
+    build_file = "//projects/diligent_core:upstream.BUILD.bazel",
+    sha256 = "041c2d9e8874b58a8b1116de205579c8b9dcde87fb9a4d6ffa1a6569fb1e2927",
+    strip_prefix = "DiligentCore-c555e4d26de3f414eaf792fa16c0c24827619b17",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/DiligentGraphics/DiligentCore/tar.gz/c555e4d26de3f414eaf792fa16c0c24827619b17"],
+)
+
+http_archive(
+    name = "portable_snippets",
+    build_file = "//projects/portable_snippets:upstream.BUILD.bazel",
+    sha256 = "3a8575765cdffd79f5f8100e7674b255f8211a244107eb31c2daadbf16daee46",
+    strip_prefix = "portable-snippets-84abba93ff3d52c87e08ba81de1cc6615a42b72e",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/nemequ/portable-snippets/tar.gz/84abba93ff3d52c87e08ba81de1cc6615a42b72e"],
+)
+
+http_archive(
+    name = "libdill",
+    build_file = "//projects/libdill:upstream.BUILD.bazel",
+    sha256 = "a883a38d4073f43612b3221f908428ce9f663f940e5dd89c8dfad14058890380",
+    strip_prefix = "libdill-32d0e8b733416208e0412a56490332772bc5c6e1",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/sustrik/libdill/tar.gz/32d0e8b733416208e0412a56490332772bc5c6e1"],
+)
+
+http_archive(
+    name = "libaco",
+    build_file = "//projects/libaco:upstream.BUILD.bazel",
+    sha256 = "91bc7dbbeae5d5e26e3c4181bbd0e08baf6f12e544f104993d29a48b8aa7a367",
+    strip_prefix = "libaco-d00631a9e143a8711c0a6e7b603a72b1e379b661",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/hnes/libaco/tar.gz/d00631a9e143a8711c0a6e7b603a72b1e379b661"],
+)
+
+http_archive(
+    name = "neco",
+    build_file = "//projects/neco:upstream.BUILD.bazel",
+    sha256 = "2d5a282dd64b1570a7abb123157748f9af91c803bd23ce8a40abaeab23385574",
+    strip_prefix = "neco-84ed4c4f8bc7d5ea471327e63a0e37272cc9b7cb",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/tidwall/neco/tar.gz/84ed4c4f8bc7d5ea471327e63a0e37272cc9b7cb"],
+)
+
+http_archive(
+    name = "cppfs",
+    build_file = "//projects/cppfs:upstream.BUILD.bazel",
+    sha256 = "e9438ff2e6540a2da0b5b11089faaf81791e58a83193351470aaf1b2f7f58087",
+    strip_prefix = "cppfs-948774623fc39f9380d44728a7e0e92bf5e17863",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/cginternals/cppfs/tar.gz/948774623fc39f9380d44728a7e0e92bf5e17863"],
+)
+
+http_archive(
+    name = "idle",
+    build_file = "//projects/idle:upstream.BUILD.bazel",
+    sha256 = "23ea21c9ecce40bfe8c0214d061f39c90139e4d338793b5cf857f5be89d82344",
+    strip_prefix = "idle-0948673577001ad729e3111fe476e038e4c342c8",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/Naios/idle/tar.gz/0948673577001ad729e3111fe476e038e4c342c8"],
+)
+
+http_archive(
+    name = "google_benchmark",
+    build_file = "//projects/google_benchmark:upstream.BUILD.bazel",
+    patch_cmds = ["rm -f test/BUILD.bazel test/BUILD"],
+    sha256 = "e0e271ee97587526ef0b07d17335d55f6febd4532eb9cd01fce29fdff3ecedd7",
+    strip_prefix = "benchmark-fbd453799701cdf0fcbdff56dbbb8ab7e6d78534",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/google/benchmark/tar.gz/fbd453799701cdf0fcbdff56dbbb8ab7e6d78534"],
+)
+
+http_archive(
+    name = "chaiscript",
+    build_file = "//projects/chaiscript:upstream.BUILD.bazel",
+    sha256 = "574b083e6644b8fc8680525fb9b1690206d9fe1c6d4c3e9f1e67a68c4a3b44eb",
+    strip_prefix = "ChaiScript-f635b51e3f8e95868210edfc66fdbd8e475710f5",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/chaiscript/ChaiScript/tar.gz/f635b51e3f8e95868210edfc66fdbd8e475710f5"],
+)
+
+http_archive(
+    name = "ninja_upstream",
+    build_file = "//projects/ninja_upstream:upstream.BUILD.bazel",
+    sha256 = "2bd849a46b311cda844011fdbefb13f01445bcd4035ffe5fabc91b14dea399eb",
+    strip_prefix = "ninja-3ccb2270e8ef5a84bb31c4651c0df84440f30362",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/ninja-build/ninja/tar.gz/3ccb2270e8ef5a84bb31c4651c0df84440f30362"],
+)
+
+http_archive(
+    name = "workflow",
+    build_file = "//projects/workflow:upstream.BUILD.bazel",
+    sha256 = "3529f6586e858033d4479cbd3cb71a1df9ac248bcad4b19562dd8c06879cf01b",
+    strip_prefix = "workflow-0a19fb5a8905d02cf99b1d6c766c0bbf35fda373",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/sogou/workflow/tar.gz/0a19fb5a8905d02cf99b1d6c766c0bbf35fda373"],
+)
+
+http_archive(
+    name = "loguru",
+    build_file = "//projects/loguru:upstream.BUILD.bazel",
+    sha256 = "1039add2ee9de66d3d17d68518e9584cc07d0a1db45d0f78962a3238e7573132",
+    strip_prefix = "loguru-ba2240d19baedc5a6727383040ff309810f0f825",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/emilk/loguru/tar.gz/ba2240d19baedc5a6727383040ff309810f0f825"],
+)
+
+http_archive(
+    name = "lfbb",
+    build_file = "//projects/lfbb:upstream.BUILD.bazel",
+    sha256 = "e6a5354810bf0b5420cef606206a6d09fc4bd085c3067e4df6c8d6b2dfae9bd6",
+    strip_prefix = "lfbb-4a703deec55d40da026ce3517742fe69788537b5",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/DNedic/lfbb/tar.gz/4a703deec55d40da026ce3517742fe69788537b5"],
+)
+
+http_archive(
+    name = "taskmanager",
+    build_file = "//projects/taskmanager:upstream.BUILD.bazel",
+    sha256 = "257e1870a35617894878c65349c56b477a3e5d7c882739c353fc704b96d6c85a",
+    strip_prefix = "TaskManager-df7e9b089b87f102f19b7530d71f59b987c68431",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/Tastyep/TaskManager/tar.gz/df7e9b089b87f102f19b7530d71f59b987c68431"],
+)
+
+http_archive(
+    name = "riften_deque",
+    build_file = "//projects/riften_deque:upstream.BUILD.bazel",
+    sha256 = "42a8868f1534de223a853a4c48c66aa2f8c79b273311dfa6b6bd96f273cf2293",
+    strip_prefix = "ConcurrentDeque-1552c895c60b2ca8986abd3f3e4fd38847687d25",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/ConorWilliams/ConcurrentDeque/tar.gz/1552c895c60b2ca8986abd3f3e4fd38847687d25"],
+)
+
+http_archive(
+    name = "leopard",
+    build_file = "//projects/leopard:upstream.BUILD.bazel",
+    sha256 = "3f1666803c442b51e0adfa837dcbc6d05c9b0aecb708852d7f89f45318790df9",
+    strip_prefix = "Leopard-c7b42a4431e9cae7314e0512b1f64cd537e338d0",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/hosseinmoein/Leopard/tar.gz/c7b42a4431e9cae7314e0512b1f64cd537e338d0"],
+)
+
+http_archive(
+    name = "klib",
+    build_file = "//projects/klib:upstream.BUILD.bazel",
+    sha256 = "f5a11bacc4251227f4e1c24a706f1ff6d89daa3bb28ad67c60ccbf1bf1043bb0",
+    strip_prefix = "klib-97a0fcb790b43b9e5da8994f4671021fec036f19",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/attractivechaos/klib/tar.gz/97a0fcb790b43b9e5da8994f4671021fec036f19"],
+)
+
+http_archive(
+    name = "uvw",
+    build_file = "//projects/uvw:upstream.BUILD.bazel",
+    sha256 = "56db9c7d0744bf2d004579dec63e00edf4a6689e0204f8fefad50c08f991902b",
+    strip_prefix = "uvw-bf9c298ea6598e78913c6cd186211412ddac04d6",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/skypjack/uvw/tar.gz/bf9c298ea6598e78913c6cd186211412ddac04d6"],
+)
+
+http_archive(
+    name = "quantum",
+    build_file = "//projects/quantum:upstream.BUILD.bazel",
+    sha256 = "2c222a66241db77315dbe4392f5d6aedfa117967a8b40e0e4c6280288de66184",
+    strip_prefix = "quantum-378705317553aeeeb7839d48f81fc83e9c6f3bf4",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/bloomberg/quantum/tar.gz/378705317553aeeeb7839d48f81fc83e9c6f3bf4"],
+)
+
+http_archive(
+    name = "brpc",
+    build_file = "//projects/brpc:upstream.BUILD.bazel",
+    patch_cmds = ["find . -mindepth 2 -type f \\( -name BUILD -o -name BUILD.bazel \\) -delete"],
+    sha256 = "de838d448ba6da4bc95fa871e5a6c72359ccb60ca33797427b33d3468e799c31",
+    strip_prefix = "brpc-07bcdad23a358a1370d9e6d3b28033e110c30bbe",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/apache/brpc/tar.gz/07bcdad23a358a1370d9e6d3b28033e110c30bbe"],
+)
+
+http_archive(
+    name = "sfml",
+    build_file = "//projects/sfml:upstream.BUILD.bazel",
+    sha256 = "ac60b08316423098cea0a7046a73fce3173995c713e0ba7612c457f186293f43",
+    strip_prefix = "SFML-20692a5c5de9a320ff12f81068ee35ee26af6e49",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/SFML/SFML/tar.gz/20692a5c5de9a320ff12f81068ee35ee26af6e49"],
+)
+
+http_archive(
+    name = "crow",
+    build_file = "//projects/crow:upstream.BUILD.bazel",
+    sha256 = "d8df913e7e0a657fa0f9e1cc2606f4a94ebfe79ead765052eb84c81e8d865eb2",
+    strip_prefix = "Crow-618a37246de8348d6a27c9645d13ae416f5cef2a",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/CrowCpp/Crow/tar.gz/618a37246de8348d6a27c9645d13ae416f5cef2a"],
+)
+
+http_archive(
+    name = "nanoflann",
+    build_file = "//projects/nanoflann:upstream.BUILD.bazel",
+    sha256 = "204f363a99e196ddb5cd0bfa26fd8d829515dc02928c73f611983eba3bfe1b4b",
+    strip_prefix = "nanoflann-745848938673254ac6494582c63ee43de4d1d22b",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/jlblancoc/nanoflann/tar.gz/745848938673254ac6494582c63ee43de4d1d22b"],
+)
+
+http_archive(
+    name = "agency",
+    build_file = "//projects/agency:upstream.BUILD.bazel",
+    sha256 = "c0b0abff3e2e22df7bca3849a42bddc5746bb9469da5cea818216ccee8ae6a4a",
+    strip_prefix = "agency-d4814704501f377d0cda2f4cf92982c85311d461",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/agency-library/agency/tar.gz/d4814704501f377d0cda2f4cf92982c85311d461"],
+)
+
+http_archive(
+    name = "libmill",
+    build_file = "//projects/libmill:upstream.BUILD.bazel",
+    sha256 = "904e58eeefcb0e126d78817f1ca9747670b02dbeb65c3b2a8e41ea4803a660fb",
+    strip_prefix = "libmill-e8937e624757663f5379018cae3f2b3e916afb6c",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/sustrik/libmill/tar.gz/e8937e624757663f5379018cae3f2b3e916afb6c"],
+)
+
+http_archive(
+    name = "apache_thrift",
+    build_file = "//projects/apache_thrift:upstream.BUILD.bazel",
+    sha256 = "c75f9faa1261c661d08b85b5dccf135b3d1886777834ee1443ab4ff85b2b7653",
+    strip_prefix = "thrift-e69f8c08fa1581c41f7543a87938a98c2aca2206",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/apache/thrift/tar.gz/e69f8c08fa1581c41f7543a87938a98c2aca2206"],
+)
+
+http_archive(
+    name = "libatomic_ops",
+    build_file = "//projects/libatomic_ops:upstream.BUILD.bazel",
+    sha256 = "66e1579e92eff234894837056f79d6a03914abbde89ea164a91d4307add8663a",
+    strip_prefix = "libatomic_ops-c7901207f871e80c973bfeae71f04f7b59c69636",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/bdwgc/libatomic_ops/tar.gz/c7901207f871e80c973bfeae71f04f7b59c69636"],
+)
+
+http_archive(
+    name = "greensky_skiplist",
+    build_file = "//projects/greensky_skiplist:upstream.BUILD.bazel",
+    sha256 = "6d1f85e21eea192490f9ebf58426a184b3ac5cb597b353e544bfc904b5d0855d",
+    strip_prefix = "skiplist-7f44208038857002b83223aeda0321f0f464da6e",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/greensky00/skiplist/tar.gz/7f44208038857002b83223aeda0321f0f464da6e"],
+)
+
+http_archive(
+    name = "thiefpool_deque",
+    build_file = "//projects/thiefpool_deque:upstream.BUILD.bazel",
+    sha256 = "ea525af78545b8eca64dfcc71abe387c51ada9a6f946d7d8b9e6ffc9484fbe65",
+    strip_prefix = "ConcurrentDeque-41884b536a53166775fd20918aba4fa066983815",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/ConorWilliams/ConcurrentDeque/tar.gz/41884b536a53166775fd20918aba4fa066983815"],
+)
+
+http_archive(
+    name = "gperftools",
+    build_file = "//projects/gperftools:upstream.BUILD.bazel",
+    sha256 = "365765543734e1c84f39958adad2a326581d3a719b961deca5d067233235469b",
+    strip_prefix = "gperftools-87bb04e13d35c622328e6c36d27f46bdab06f705",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/gperftools/gperftools/tar.gz/87bb04e13d35c622328e6c36d27f46bdab06f705"],
+)
+
+http_archive(
+    name = "rttr",
+    build_file = "//projects/rttr:upstream.BUILD.bazel",
+    sha256 = "bba4b6fac2349fa6badc701aad5e7afb87504a7089a867b1a7cbed08fb2f3a90",
+    strip_prefix = "rttr-7edbd580cfad509a3253c733e70144e36f02ecd4",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/rttrorg/rttr/tar.gz/7edbd580cfad509a3253c733e70144e36f02ecd4"],
+)
+
+http_archive(
+    name = "mqtt_cpp",
+    build_file = "//projects/mqtt_cpp:upstream.BUILD.bazel",
+    sha256 = "fe7f968786f70c4d18452e22e39f016f0a89902b0b270ee4700dc5134f08ccac",
+    strip_prefix = "mqtt_cpp-282b0aac345793f785cfc37abced6ec019cebe1c",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/redboltz/mqtt_cpp/tar.gz/282b0aac345793f785cfc37abced6ec019cebe1c"],
+)
+
+http_archive(
+    name = "qbdi",
+    build_file = "//projects/qbdi:upstream.BUILD.bazel",
+    sha256 = "0ca3ec053ca574b4d9316293ed4b3b46cf758f35e70dd2de86d84434097506cf",
+    strip_prefix = "QBDI-3318580550215a0c7a64e9c2476e02eb5fc55f14",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/QBDI/QBDI/tar.gz/3318580550215a0c7a64e9c2476e02eb5fc55f14"],
+)
+
+http_archive(
+    name = "cstl",
+    build_file = "//projects/cstl:upstream.BUILD.bazel",
+    sha256 = "a3427ba5c36af50e08bd8db8efeb6fcc68a741b95729f3c9507bca5e2543119d",
+    strip_prefix = "cstl-f1ac61b2f1697030736cca5ec65fedd8b1068620",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/facil-io/cstl/tar.gz/f1ac61b2f1697030736cca5ec65fedd8b1068620"],
+)
+
+http_archive(
+    name = "bde",
+    build_file = "//projects/bde:upstream.BUILD.bazel",
+    sha256 = "36e21e055b4c6e0efee9413367bdae8b51eb8f724c53801a070b00bc2210d270",
+    strip_prefix = "bde-a4465cdbe7417a3edb4d036542e8622b68a12b05",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/bloomberg/bde/tar.gz/a4465cdbe7417a3edb4d036542e8622b68a12b05"],
+)
+
+http_archive(
+    name = "quickcpplib",
+    build_file = "//projects/quickcpplib:upstream.BUILD.bazel",
+    patch_cmds = [
+        "mkdir -p include/quickcpplib/CATCH/single_include",
+        "printf '#pragma once\\n#include <catch2/catch.hpp>\\n' > include/quickcpplib/CATCH/single_include/catch.hpp",
+    ],
+    sha256 = "7035bf8c660248d0e4c847b2c4cb95f6657fd025efe86876b9698361c8398a71",
+    strip_prefix = "quickcpplib-15063607c24a5a6cb3bf4fa2770b57bb64e0a840",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/ned14/quickcpplib/tar.gz/15063607c24a5a6cb3bf4fa2770b57bb64e0a840"],
+)
+
+http_archive(
+    name = "outcome",
+    build_file = "//projects/outcome:upstream.BUILD.bazel",
+    sha256 = "c20f52413e1b2a7dbe6fa809f07b923abf43e994d9f01c3179e1cd300c9dd3c7",
+    strip_prefix = "outcome-32f203695dea0073722699890d8f3faca58ff9bb",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/ned14/outcome/tar.gz/32f203695dea0073722699890d8f3faca58ff9bb"],
+)
+
+http_archive(
+    name = "snmalloc",
+    build_file = "//projects/snmalloc:upstream.BUILD.bazel",
+    sha256 = "e342c16c38fff724b9a6de34455668902092b82e5fd2408247ca1cd9bc0e561b",
+    strip_prefix = "snmalloc-429346094239a08cc08e8ae1306fcab052fa8cf7",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/microsoft/snmalloc/tar.gz/429346094239a08cc08e8ae1306fcab052fa8cf7"],
+)
+
+http_archive(
+    name = "pistache",
+    build_file = "//projects/pistache:upstream.BUILD.bazel",
+    sha256 = "c21d18e1923e91a8d686d22ce29bcc4cf3e4f475a355b65b88f3aa5a46fb6452",
+    strip_prefix = "pistache-a7b0dc9ec01b96b95bde55331d83e27a9bf800b9",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/pistacheio/pistache/tar.gz/a7b0dc9ec01b96b95bde55331d83e27a9bf800b9"],
+)
+
+http_archive(
+    name = "boost_process",
+    build_file = "//projects/boost_process:upstream.BUILD.bazel",
+    sha256 = "e96061de1d9c2900ea1eae04288feebddba10ba23a1699be80a75040874690e4",
+    strip_prefix = "process-3db86ac69f509e2735d4c3fa9f687a3686d7a373",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/boostorg/process/tar.gz/3db86ac69f509e2735d4c3fa9f687a3686d7a373"],
+)
+
+http_archive(
+    name = "flac",
+    build_file = "//projects/flac:upstream.BUILD.bazel",
+    sha256 = "ff5fc898e8299558998f69a063805fc41ceb9291fe9ce872cc67f7046669d0b9",
+    strip_prefix = "flac-e94ff9f68b8e7dbd3e9f8b1ac18a8eca1914f181",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/xiph/flac/tar.gz/e94ff9f68b8e7dbd3e9f8b1ac18a8eca1914f181"],
+)
+
+http_archive(
+    name = "seastar",
+    build_file = "//projects/seastar:upstream.BUILD.bazel",
+    sha256 = "f1108c089e669762c5432a01d4fcfe5107ffcd4817c6f3159cf85ecf471178af",
+    strip_prefix = "seastar-0f51d560d97ebceba7084ae28e94c9fb4ba4fb81",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/scylladb/seastar/tar.gz/0f51d560d97ebceba7084ae28e94c9fb4ba4fb81"],
+)
+
+http_archive(
+    name = "libzmq",
+    build_file = "//projects/libzmq:upstream.BUILD.bazel",
+    sha256 = "a5219efcc1bd863f1e37c170ce05a04f0c11cce497ea52222dd8a1952a78c1b9",
+    strip_prefix = "libzmq-46493370217ac135246617fa2f6ac819d8b61bfc",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/zeromq/libzmq/tar.gz/46493370217ac135246617fa2f6ac819d8b61bfc"],
+)
+
+http_archive(
+    name = "libhv",
+    build_file = "//projects/libhv:upstream.BUILD.bazel",
+    sha256 = "a587f4cf5f407423f89a3b5ce04c26df6fef272464f6420857ed4dbf3df2d6e8",
+    strip_prefix = "libhv-060a4b6c0cf8ae252741d0a58976376eac02e8c5",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/ithewei/libhv/tar.gz/060a4b6c0cf8ae252741d0a58976376eac02e8c5"],
+)
+
+http_archive(
+    name = "helio",
+    build_file = "//projects/helio:upstream.BUILD.bazel",
+    sha256 = "af8867164c63e2093f801a26b0b0d197355cbd11f29451bf14fa6bd749462ee6",
+    strip_prefix = "helio-961a34da652ef91ec5ced9c43b70af24473d5478",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/romange/helio/tar.gz/961a34da652ef91ec5ced9c43b70af24473d5478"],
+)
+
+http_archive(
+    name = "h2o",
+    build_file = "//projects/h2o:upstream.BUILD.bazel",
+    sha256 = "cf6719b14029ac500ac22fcc5cc28e09bbc4d33dc81d6941549f0c2117f1c994",
+    strip_prefix = "h2o-8c137fa1da5bb335335483a51cf17efd8af6ac5a",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/h2o/h2o/tar.gz/8c137fa1da5bb335335483a51cf17efd8af6ac5a"],
+)
+
+http_archive(
+    name = "thiefpool",
+    build_file = "//projects/thiefpool:upstream.BUILD.bazel",
+    patch_cmds = ["sed -i '1{/^#define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN$/d;}' test/thiefpool_test.cpp"],
+    sha256 = "208ca99454d3185b0c9d2afaada50c4e548c23be2d2277c909aa3e1a3c5a210c",
+    strip_prefix = "Threadpool-a757265d75c189ad0fd0e429c166efb6281f2770",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/ConorWilliams/Threadpool/tar.gz/a757265d75c189ad0fd0e429c166efb6281f2770"],
+)
+
+http_archive(
+    name = "tcmalloc",
+    build_file = "//projects/tcmalloc:upstream.BUILD.bazel",
+    patch_cmds = ["find tcmalloc -name BUILD -delete -o -name BUILD.bazel -delete"],
+    sha256 = "4c098a883b13fe0cdcab6c6e420172dbdbc16f6b9198382edd6c73c701e95c5d",
+    strip_prefix = "tcmalloc-56203b7187253d11075d04fdeaacf1c18e157f42",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/google/tcmalloc/tar.gz/56203b7187253d11075d04fdeaacf1c18e157f42"],
+)
+
+http_archive(
+    name = "rocksdb",
+    build_file = "//projects/rocksdb:upstream.BUILD.bazel",
+    sha256 = "e007c6047d693cc34689ff6e3345334dc1b5fad761a383ef51b10e1936fd8b11",
+    strip_prefix = "rocksdb-4c38c45ac10a73ff933b20610925da828e52c8ae",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/facebook/rocksdb/tar.gz/4c38c45ac10a73ff933b20610925da828e52c8ae"],
+)
+
+http_archive(
+    name = "drogon",
+    build_file = "//projects/drogon:upstream.BUILD.bazel",
+    sha256 = "edf7d0ddf151d19edc6ac9675087d827d3d9350428609dad7fe0d04ed142cab0",
+    strip_prefix = "drogon-360980c9cd7205b94a0728a10eaa8cff19656977",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/drogonframework/drogon/tar.gz/360980c9cd7205b94a0728a10eaa8cff19656977"],
+)
+
+http_archive(
+    name = "libcopp",
+    build_file = "//projects/libcopp:upstream.BUILD.bazel",
+    sha256 = "a5fa45d1d307dd20594e2016a83eda4530d7384e15c85279c6afae12b792a75d",
+    strip_prefix = "libcopp-5415988b5be0c13369d05c0ad2d8cf5e6ce66255",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/owent/libcopp/tar.gz/5415988b5be0c13369d05c0ad2d8cf5e6ce66255"],
+)
+
+http_archive(
+    name = "protobuf",
+    build_file = "//projects/protobuf:upstream.BUILD.bazel",
+    patch_cmds = ["find src -name BUILD -delete -o -name BUILD.bazel -delete"],
+    sha256 = "d594b561fb41bf243233d8f411c7f2b7d913e5c9c1be4ca439baf7e48384c893",
+    strip_prefix = "protobuf-f0dc78d7e6e331b8c6bb2d5283e06aa26883ca7c",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/protocolbuffers/protobuf/tar.gz/f0dc78d7e6e331b8c6bb2d5283e06aa26883ca7c"],
+)
+
+http_archive(
+    name = "libevent",
+    build_file = "//projects/libevent:upstream.BUILD.bazel",
+    sha256 = "88c1dadc2fcd747eeb4341dcba29e88010070be8c2d66526b0cd5154062bcf7f",
+    strip_prefix = "libevent-d82464a277d0f42703702c4dfd9af6af38595a83",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/libevent/libevent/tar.gz/d82464a277d0f42703702c4dfd9af6af38595a83"],
+)
+
+http_archive(
+    name = "oatpp",
+    build_file = "//projects/oatpp:upstream.BUILD.bazel",
+    sha256 = "08eab7572cc4467df66479ae1461b3780d2fcacbfccc77b1db830dbbc3f6b9fd",
+    strip_prefix = "oatpp-f83d648fd82dc222ef88aabbafb68efbd7d7bf50",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/oatpp/oatpp/tar.gz/f83d648fd82dc222ef88aabbafb68efbd7d7bf50"],
+)
+
+http_archive(
+    name = "nadir",
+    build_file = "//projects/nadir:upstream.BUILD.bazel",
+    sha256 = "7de31ea98e205f6350f892a8debfaa831686400087314a50fdc84f73f9fc9fed",
+    strip_prefix = "nadir-ba2231f86580f50d6ca797efbf5caef46c62b51b",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/DanEngelbrecht/nadir/tar.gz/ba2231f86580f50d6ca797efbf5caef46c62b51b"],
+)
+
+http_archive(
+    name = "ng_munit",
+    build_file = "//projects/ng_munit:upstream.BUILD.bazel",
+    sha256 = "54942b67a3db745ee9d2ac4a3e8c5c062308fad55a6d17f0685075706c3234cf",
+    strip_prefix = "munit-ad886b646ec31de46566c3748f3ac301d9776e15",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/ngtcp2/munit/tar.gz/ad886b646ec31de46566c3748f3ac301d9776e15"],
+)
+
+http_archive(
+    name = "check_engine",
+    build_file = "//projects/check_engine:upstream.BUILD.bazel",
+    sha256 = "816e9792abad1979be03eca9b1b780c8b738eefa9706d6ee5c5b432e39e73196",
+    strip_prefix = "check-35d9cc011faa0545bf56d5062ae90bbc2688eba7",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/libcheck/check/tar.gz/35d9cc011faa0545bf56d5062ae90bbc2688eba7"],
+)
+
+http_archive(
+    name = "paho_cpp",
+    build_file = "//projects/paho_cpp:upstream.BUILD.bazel",
+    sha256 = "06994963739014df18e77d7df974d4ba2a7b0dea5936a3cb9105a0b34a9b8bce",
+    strip_prefix = "paho.mqtt.cpp-561db58ddc4b2f9fdf652cd072a87bba0e274923",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/eclipse-paho/paho.mqtt.cpp/tar.gz/561db58ddc4b2f9fdf652cd072a87bba0e274923"],
+)
+
+http_archive(
+    name = "paho_c",
+    build_file = "//projects/paho_c:upstream.BUILD.bazel",
+    sha256 = "c5a4b0586431a8f63ff839ad49643e56a3456b89357daa35731d867853f98f8c",
+    strip_prefix = "paho.mqtt.c-4a939ddb01eea581a32fd6f0adcfee51b91d2601",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/eclipse-paho/paho.mqtt.c/tar.gz/4a939ddb01eea581a32fd6f0adcfee51b91d2601"],
+)
+
+http_archive(
+    name = "mongoose",
+    build_file = "//projects/mongoose:upstream.BUILD.bazel",
+    sha256 = "9b52768be720c6b30170bd3ccb1b992779d3f594e1090113fae4d775215143bb",
+    strip_prefix = "mongoose-b766c656158aded41bc16fae43c45d513fca0a3d",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/cesanta/mongoose/tar.gz/b766c656158aded41bc16fae43c45d513fca0a3d"],
+)
+
+http_archive(
+    name = "glog",
+    build_file = "//projects/glog:upstream.BUILD.bazel",
+    sha256 = "c643ad2951dd8000c6e1cf527f2c4f0f3e3f111aab4e39c701bdb004271ec534",
+    strip_prefix = "glog-53d58e4531c7c90f71ddab503d915e027432447a",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/google/glog/tar.gz/53d58e4531c7c90f71ddab503d915e027432447a"],
+)
+
+http_archive(
+    name = "gflags",
+    build_file = "//projects/gflags:upstream.BUILD.bazel",
+    sha256 = "77a424a780d06cc209ff1fa02f74afbc87ba57eee6dc8e838fa3bcd83dae9ecd",
+    strip_prefix = "gflags-bdda022e7c34ab865c96fc933604b4b3e617d74d",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/gflags/gflags/tar.gz/bdda022e7c34ab865c96fc933604b4b3e617d74d"],
+)
+
+http_archive(
+    name = "openh264",
+    build_file = "//projects/openh264:upstream.BUILD.bazel",
+    sha256 = "2238d3e5956ef0d288dd43842a0220015cf72c4327d98684e8bc47ffa7cf5308",
+    strip_prefix = "openh264-1bca62311e447fd9c39fc93de2c4b96cd5ce971c",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/cisco/openh264/tar.gz/1bca62311e447fd9c39fc93de2c4b96cd5ce971c"],
+)
+
+http_archive(
+    name = "ffmpeg",
+    build_file = "//projects/ffmpeg:upstream.BUILD.bazel",
+    sha256 = "381d30ab8c986c07bbbe2ca5ab87c3d1d20800fa9fae52518715123c5d65828d",
+    strip_prefix = "FFmpeg-0ea6606418c4602a9de5d43657b7b2f56b0f9681",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/FFmpeg/FFmpeg/tar.gz/0ea6606418c4602a9de5d43657b7b2f56b0f9681"],
+)
+
+http_archive(
+    name = "highwayhash",
+    build_file = "//projects/highwayhash:upstream.BUILD.bazel",
+    sha256 = "d564c621618ef734e0ae68545f59526e97dfe4912612f80b2b8b9b31b9bb02b5",
+    strip_prefix = "highwayhash-f8381f3331d9c56a9792f9b4a35f61c41108c39e",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/google/highwayhash/tar.gz/f8381f3331d9c56a9792f9b4a35f61c41108c39e"],
+)
+
+http_archive(
+    name = "urcu",
+    build_file = "//projects/urcu:upstream.BUILD.bazel",
+    sha256 = "b53843c852bfa99730a8b10281c2d787812169a54adde6453ce203126674fd11",
+    strip_prefix = "userspace-rcu-645fdc9b720606440a3b1ed74ad394e8eaad796b",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/urcu/userspace-rcu/tar.gz/645fdc9b720606440a3b1ed74ad394e8eaad796b"],
+)
+
+http_archive(
+    name = "rpmalloc",
+    build_file = "//projects/rpmalloc:upstream.BUILD.bazel",
+    sha256 = "660a9ac40ddde216f9b0f5ec93b04a49f4fcbb4b06d262ce5fe85b566fda5899",
+    strip_prefix = "rpmalloc-b8455bb84368ea58cc163c62e12b8fa8c4112e8b",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/mjansson/rpmalloc/tar.gz/b8455bb84368ea58cc163c62e12b8fa8c4112e8b"],
+)
+
+http_archive(
+    name = "kdbindings",
+    build_file = "//projects/kdbindings:upstream.BUILD.bazel",
+    patch_cmds = ["sed -i '/^#define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN$/d' tests/signal/tst_signal.cpp"],
+    sha256 = "1609089ef4a30656603e082e21646227bc1707c4c89f237a3fdf13eaa6c1484a",
+    strip_prefix = "KDBindings-4b76386c2f5f3a3e288e4a78157ad0180117643c",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/KDAB/KDBindings/tar.gz/4b76386c2f5f3a3e288e4a78157ad0180117643c"],
+)
+
+http_archive(
+    name = "cpp_redis",
+    build_file = "//projects/cpp_redis:upstream.BUILD.bazel",
+    sha256 = "2f135072624225deb771cc0fee457c5e5345be1fd0992b84133e91aeef8a243c",
+    strip_prefix = "cpp_redis-de0e2665ab2fb058f8dd378aac2462ddc053e119",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/Cylix/cpp_redis/tar.gz/de0e2665ab2fb058f8dd378aac2462ddc053e119"],
+)
+
+http_archive(
+    name = "poco",
+    build_file = "//projects/poco:upstream.BUILD.bazel",
+    sha256 = "b7dc3ca1c2e0665bfa37eb07610a07a3d308adf4724ccbd9afe10750c20ebc5e",
+    strip_prefix = "poco-b6147eed0e69c92fdf8764eab2c197afa5296c53",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/pocoproject/poco/tar.gz/b6147eed0e69c92fdf8764eab2c197afa5296c53"],
+)
+
+http_archive(
+    name = "mbedtls",
+    build_file = "//projects/mbedtls:upstream.BUILD.bazel",
+    sha256 = "fbcc09c39f16b593485141cdc7b88e63b9e656941b1df380359807831f83c9d5",
+    strip_prefix = "mbedtls-22098d41c6620ce07cf8a0134d37302355e1e5ef",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/Mbed-TLS/mbedtls/tar.gz/22098d41c6620ce07cf8a0134d37302355e1e5ef"],
+)
+
+http_archive(
+    name = "not_enough_standards",
+    build_file = "//projects/not_enough_standards:upstream.BUILD.bazel",
+    sha256 = "02718021a7c36bceabef67c145ac958e23a4e952a5bf0c31f82d3cf941d5553e",
+    strip_prefix = "not-enough-standards-9013a68ab88ded4b2ad07b594b5e5cb4d40c685c",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/Alairion/not-enough-standards/tar.gz/9013a68ab88ded4b2ad07b594b5e5cb4d40c685c"],
+)
+
+http_archive(
+    name = "bikeshed",
+    build_file = "//projects/bikeshed:upstream.BUILD.bazel",
+    patch_cmds = [
+        "mkdir -p third-party/nadir/src",
+        "printf '#include <nadir.h>\\n' > third-party/nadir/src/nadir.h",
+    ],
+    sha256 = "befde1ac453e2b90cb73eceba1a4c278ae5b8b0489d5edb216982be0df1e4d7b",
+    strip_prefix = "bikeshed-99237939acb93f71c0c02cfcb39ef88883659e39",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/DanEngelbrecht/bikeshed/tar.gz/99237939acb93f71c0c02cfcb39ef88883659e39"],
+)
+
+http_archive(
+    name = "nanolog_stanford",
+    build_file = "//projects/nanolog_stanford:upstream.BUILD.bazel",
+    sha256 = "b40fe916530671f1b450e75a75a53657cbe060f369916ec435c743cf020dd5ef",
+    strip_prefix = "NanoLog-2a94d70f9d1db4da416053b1b926387fa068a59b",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/PlatformLab/NanoLog/tar.gz/2a94d70f9d1db4da416053b1b926387fa068a59b"],
+)
+
+http_archive(
+    name = "dlib",
+    build_file = "//projects/dlib:upstream.BUILD.bazel",
+    sha256 = "8e7613f8586ae6f7cfad0f495f6087cc52c9aa9834835ac682261b3faf8cb50a",
+    strip_prefix = "dlib-9dfc591c950a45f7cdc399b961473927da4e892f",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/davisking/dlib/tar.gz/9dfc591c950a45f7cdc399b961473927da4e892f"],
+)
+
+http_archive(
+    name = "libplctag",
+    build_file = "//projects/libplctag:upstream.BUILD.bazel",
+    sha256 = "ed1f7869fa266df1bc266b9d135cd09d53dc392e557edb9986b2e172c84eb752",
+    strip_prefix = "libplctag-7712ed7f1ee05ba0ebfca641b3f5c43da52a66ed",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/libplctag/libplctag/tar.gz/7712ed7f1ee05ba0ebfca641b3f5c43da52a66ed"],
+)
+
+http_archive(
+    name = "hiredis",
+    build_file = "//projects/hiredis:upstream.BUILD.bazel",
+    sha256 = "19a563ee086c8a01583524b31a092bc0a7e49a7c971c41de4bd2b1972b1a66d7",
+    strip_prefix = "hiredis-5bb7f030f6631b243438cf0fdd3be84352b905bb",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/redis/hiredis/tar.gz/5bb7f030f6631b243438cf0fdd3be84352b905bb"],
+)
+
+http_archive(
+    name = "grpc",
+    build_file = "//projects/grpc:upstream.BUILD.bazel",
+    patch_cmds = ["find . -mindepth 2 -type f \\( -name BUILD -o -name BUILD.bazel -o -name .bazelignore \\) -delete"],
+    sha256 = "2bbec43075a5eb205d4353db47f631bab629f54adb496ce2fd8d4156a86ba868",
+    strip_prefix = "grpc-32a21d399e1351de5ea34059233ef8f5cb3e7261",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/grpc/grpc/tar.gz/32a21d399e1351de5ea34059233ef8f5cb3e7261"],
+)
+
+http_archive(
+    name = "nghttp2",
+    build_file = "//projects/nghttp2:upstream.BUILD.bazel",
+    sha256 = "7db29fece5ee51af062eb09c806699c29e7d2cc91766f636429d327ee1c9cc79",
+    strip_prefix = "nghttp2-d76b8331d16200df3d969d94438a96495ffbe42b",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/nghttp2/nghttp2/tar.gz/d76b8331d16200df3d969d94438a96495ffbe42b"],
+)
+
+http_archive(
+    name = "redis",
+    build_file = "//projects/redis:upstream.BUILD.bazel",
+    sha256 = "270ed55ce601d3cabe731d8f839561a742e66ef31896e8cafe5179cc22bfa5d9",
+    strip_prefix = "redis-a76a3689a0706dcec7955051e09bdba8dc7cefd8",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/redis/redis/tar.gz/a76a3689a0706dcec7955051e09bdba8dc7cefd8"],
+)
+
+http_archive(
+    name = "log4cplus",
+    build_file = "//projects/log4cplus:upstream.BUILD.bazel",
+    sha256 = "fdc0fe8e99b5a6ca9faee92d90e00993acf73b6a636b6615d38393f6086bc351",
+    strip_prefix = "log4cplus-1747e1617bfc57c47ffb684e8b0598f54eb949bc",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/log4cplus/log4cplus/tar.gz/1747e1617bfc57c47ffb684e8b0598f54eb949bc"],
+)
+
+http_archive(
+    name = "civetweb",
+    build_file = "//projects/civetweb:upstream.BUILD.bazel",
+    sha256 = "d21a21f793fbe86f57dc15c788407b332582b6d4e5a22382143641f9dce77b35",
+    strip_prefix = "civetweb-d7ba35bbb649209c66e582d5a0244ba988a15159",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/civetweb/civetweb/tar.gz/d7ba35bbb649209c66e582d5a0244ba988a15159"],
+)

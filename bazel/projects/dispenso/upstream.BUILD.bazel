@@ -1,0 +1,15 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["dispenso/**/*.h"], exclude = ["dispenso/fast_math/**"]),
+    includes = [".", "dispenso/third-party"],
+    linkopts = ["-pthread", "-latomic"],
+)
+
+filegroup(
+    name = "sources",
+    srcs = glob(["dispenso/**/*.cpp"], exclude = ["dispenso/fast_math/**"]),
+)
+
+exports_files(["tests/latch_test.cpp", "tests/completion_event_test.cpp", "tests/rw_lock_test.cpp"])

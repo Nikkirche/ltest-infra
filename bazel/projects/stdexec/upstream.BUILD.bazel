@@ -1,0 +1,11 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/**/*.hpp", "test/test_common/**/*.hpp"]),
+    includes = ["include", "test"],
+    defines = ["STDEXEC_NAMESPACE=std::execution"],
+    linkopts = ["-pthread"],
+)
+
+exports_files(["test/exec/test_unless_stop_requested.cpp", "test/exec/test_atomic_intrusive_queue.cpp", "test/exec/async_scope/test_stop.cpp"])

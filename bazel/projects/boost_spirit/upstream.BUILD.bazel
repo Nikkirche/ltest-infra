@@ -1,0 +1,9 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.ipp", "**/*.inc", "**/*.inl", "**/*.c"]),
+    includes = ["include", "test/qi"],
+)
+
+exports_files(["test/qi/and_predicate.cpp"])

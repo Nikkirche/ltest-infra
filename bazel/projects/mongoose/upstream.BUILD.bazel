@@ -1,0 +1,11 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.hh", "**/*.hxx", "**/*.ipp", "**/*.inl", "**/*.inc", "**/*.tcc", "**/*.c"]),
+    includes = ["."],
+    defines = ["NO_SLEEP_ABORT"],
+    linkopts = ["-Wl,--gc-sections", "-lm"],
+)
+
+exports_files(["mongoose.c"])

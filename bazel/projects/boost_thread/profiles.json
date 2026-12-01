@@ -1,0 +1,194 @@
+[
+  {
+    "repository": "boost_thread",
+    "name": "concurrency_boost_thread_latch",
+    "binary": ":boost_thread_latch_instrumented",
+    "discovery": ":boost_thread_latch_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "test/test_latch.cpp"
+    ],
+    "source_review": "Original ten-worker latch program, timing fallbacks, counter assertion and joins; presently build-only/manual.",
+    "native_cases": 1,
+    "native_case_names": [
+      "boost_thread_latch_instrumented"
+    ],
+    "native_worker_creations": {
+      "boost_thread_latch_native": 10
+    },
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  },
+  {
+    "repository": "boost_thread",
+    "name": "concurrency_boost_thread_thread_exit",
+    "binary": ":concurrency_boost_thread_thread_exit_instrumented",
+    "discovery": ":concurrency_boost_thread_thread_exit_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "test/test_thread_exit.cpp"
+    ],
+    "app_args": [
+      "--run_test=*",
+      "--catch_system_errors=no",
+      "--report_format=XML",
+      "--report_level=detailed",
+      "--report_sink=stdout",
+      "--log_level=nothing",
+      "--color_output=no"
+    ],
+    "source_review": "Original worker thread-exit callbacks, identity/order, function/member-function launch and ownership-move cases. Scalar default-id, unique_lock-move and user-type cases excluded using supported native Boost.Test filters. Original assertions, joins, worker counts and bounds retained; complete XML internal-case count required. Native framework and compiled native/instrumented product copies reused.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_boost_thread_thread_exit_instrumented"
+    ],
+    "native_worker_counts": [
+      2
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1,
+    "upstream_boost_cases": [
+      "test_thread_exit_func_runs_when_thread_exits",
+      "test_can_use_function_object_for_exit_func"
+    ],
+    "completion_markers": [
+      "test_cases_passed=\"2\"",
+      "test_cases_failed=\"0\"",
+      "assertions_failed=\"0\""
+    ]
+  },
+  {
+    "repository": "boost_thread",
+    "name": "concurrency_boost_thread_thread_id",
+    "binary": ":concurrency_boost_thread_thread_id_instrumented",
+    "discovery": ":concurrency_boost_thread_thread_id_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "test/test_thread_id.cpp"
+    ],
+    "app_args": [
+      "--run_test=!test_thread_id_for_default_constructed_thread_is_default_constructed_id",
+      "--catch_system_errors=no",
+      "--report_format=XML",
+      "--report_level=detailed",
+      "--report_sink=stdout",
+      "--log_level=nothing",
+      "--color_output=no"
+    ],
+    "source_review": "Original worker thread-exit callbacks, identity/order, function/member-function launch and ownership-move cases. Scalar default-id, unique_lock-move and user-type cases excluded using supported native Boost.Test filters. Original assertions, joins, worker counts and bounds retained; complete XML internal-case count required. Native framework and compiled native/instrumented product copies reused.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_boost_thread_thread_id_instrumented"
+    ],
+    "native_worker_counts": [
+      7
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1,
+    "upstream_boost_cases": [
+      "test_thread_id_for_running_thread_is_not_default_constructed_id",
+      "test_different_threads_have_different_ids",
+      "test_thread_ids_have_a_total_order",
+      "test_thread_id_of_running_thread_returned_by_this_thread_get_id"
+    ],
+    "completion_markers": [
+      "test_cases_passed=\"4\"",
+      "test_cases_failed=\"0\"",
+      "assertions_failed=\"0\""
+    ]
+  },
+  {
+    "repository": "boost_thread",
+    "name": "concurrency_boost_thread_thread_launching",
+    "binary": ":concurrency_boost_thread_thread_launching_instrumented",
+    "discovery": ":concurrency_boost_thread_thread_launching_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "test/test_thread_launching.cpp"
+    ],
+    "app_args": [
+      "--run_test=*",
+      "--catch_system_errors=no",
+      "--report_format=XML",
+      "--report_level=detailed",
+      "--report_sink=stdout",
+      "--log_level=nothing",
+      "--color_output=no"
+    ],
+    "source_review": "Original worker thread-exit callbacks, identity/order, function/member-function launch and ownership-move cases. Scalar default-id, unique_lock-move and user-type cases excluded using supported native Boost.Test filters. Original assertions, joins, worker counts and bounds retained; complete XML internal-case count required. Native framework and compiled native/instrumented product copies reused.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_boost_thread_thread_launching_instrumented"
+    ],
+    "native_worker_counts": [
+      9
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1,
+    "upstream_boost_cases": [
+      "test_thread_function_no_arguments",
+      "test_thread_function_one_argument",
+      "test_thread_callable_object_no_arguments",
+      "test_thread_callable_object_ref_no_arguments",
+      "test_thread_callable_object_one_argument",
+      "test_thread_callable_object_multiple_arguments",
+      "test_thread_member_function_no_arguments",
+      "test_thread_member_function_one_argument"
+    ],
+    "completion_markers": [
+      "test_cases_passed=\"8\"",
+      "test_cases_failed=\"0\"",
+      "assertions_failed=\"0\""
+    ]
+  },
+  {
+    "repository": "boost_thread",
+    "name": "concurrency_boost_thread_move_function",
+    "binary": ":concurrency_boost_thread_move_function_instrumented",
+    "discovery": ":concurrency_boost_thread_move_function_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "test/test_move_function.cpp"
+    ],
+    "app_args": [
+      "--run_test=test_thread_move*",
+      "--catch_system_errors=no",
+      "--report_format=XML",
+      "--report_level=detailed",
+      "--report_sink=stdout",
+      "--log_level=nothing",
+      "--color_output=no"
+    ],
+    "source_review": "Original worker thread-exit callbacks, identity/order, function/member-function launch and ownership-move cases. Scalar default-id, unique_lock-move and user-type cases excluded using supported native Boost.Test filters. Original assertions, joins, worker counts and bounds retained; complete XML internal-case count required. Native framework and compiled native/instrumented product copies reused.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_boost_thread_move_function_instrumented"
+    ],
+    "native_worker_counts": [
+      4
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1,
+    "upstream_boost_cases": [
+      "test_thread_move_from_lvalue_on_construction",
+      "test_thread_move_from_lvalue_on_assignment",
+      "test_thread_move_from_rvalue_on_construction",
+      "test_thread_move_from_rvalue_using_explicit_move"
+    ],
+    "completion_markers": [
+      "test_cases_passed=\"4\"",
+      "test_cases_failed=\"0\"",
+      "assertions_failed=\"0\""
+    ]
+  }
+]

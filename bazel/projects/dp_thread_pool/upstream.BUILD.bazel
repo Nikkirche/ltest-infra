@@ -1,0 +1,20 @@
+package(default_visibility = ["//visibility:public"])
+
+genrule(
+    name = "version",
+    srcs = ["cmake/version.h.in"],
+    outs = ["include/thread_pool/version.h"],
+    cmd = "sed -e 's/@PROJECT_VERSION@/0.7.0/g' " +
+          "-e 's/@PROJECT_VERSION_MAJOR@/0/g' " +
+          "-e 's/@PROJECT_VERSION_MINOR@/7/g' " +
+          "-e 's/@PROJECT_VERSION_PATCH@/0/g' " +
+          "-e 's/@TP_VERSION_TWEAK@/0/g' $(location cmake/version.h.in) > $@",
+)
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/**/*.h"]) + [":version"],
+    includes = ["include"],
+)
+
+exports_files(glob(["test/source/*.cpp"]))

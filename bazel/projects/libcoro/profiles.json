@@ -1,0 +1,72 @@
+[
+  {
+    "repository": "libcoro",
+    "name": "concurrency_libcoro_pool_remaining",
+    "binary": ":libcoro_sync_and_pool_instrumented",
+    "discovery": ":libcoro_sync_and_pool_discovery",
+    "framework": "catch2",
+    "case_filter": "\"issue-287\",\"thread_pool N workers 100k tasks\",\"thread_pool event jump threads\",\"thread_pool high cpu usage when threadcount is greater than the number of tasks\",\"thread_pool shutdown\",\"thread_pool::schedule(task)\",\"thread_pool::schedule(task) manually resume returned task\",\"thread_pool::spawn\",\"thread_pool::spawn_joinable\"",
+    "sources": [
+      "test/test_thread_pool.cpp",
+      "test/test_mutex.cpp",
+      "test/test_latch.cpp"
+    ],
+    "source_review": "All omitted original worker pool cases in the compiled source set; original coroutine bodies, threads/loops and native Catch2 engine preserved. Serial marker cases excluded after native controls.",
+    "native_cases": 9,
+    "native_case_names": [
+      "issue-287",
+      "thread_pool N workers 100k tasks",
+      "thread_pool event jump threads",
+      "thread_pool high cpu usage when threadcount is greater than the number of tasks",
+      "thread_pool shutdown",
+      "thread_pool::schedule(task)",
+      "thread_pool::schedule(task) manually resume returned task",
+      "thread_pool::spawn",
+      "thread_pool::spawn_joinable"
+    ],
+    "native_worker_counts": [
+      1,
+      16,
+      2,
+      3,
+      1,
+      1,
+      1,
+      2,
+      1
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 3
+  },
+  {
+    "repository": "libcoro",
+    "name": "concurrency_libcoro_sync_remaining",
+    "binary": ":libcoro_more_sync_instrumented",
+    "discovery": ":libcoro_more_sync_discovery",
+    "framework": "catch2",
+    "case_filter": "\"ring_buffer many elements many producers many consumers\",\"ring_buffer producer consumer separate threads\",\"semaphore 1 producers and many consumers\"",
+    "sources": [
+      "test/test_event.cpp",
+      "test/test_shared_mutex.cpp",
+      "test/test_queue.cpp",
+      "test/test_semaphore.cpp",
+      "test/test_ring_buffer.cpp"
+    ],
+    "source_review": "All omitted original ring/semaphore/shared-mutex cases in the compiled source set; native controls identify actual worker execution and exclude inline coroutine/serial cases. Original bodies and bounds unchanged.",
+    "native_cases": 3,
+    "native_case_names": [
+      "ring_buffer many elements many producers many consumers",
+      "ring_buffer producer consumer separate threads",
+      "semaphore 1 producers and many consumers"
+    ],
+    "native_worker_counts": [
+      4,
+      2,
+      16
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "repository": "atomic_queue",
+    "name": "concurrency_atomic_queue_stress",
+    "binary": ":concurrency_atomic_queue_stress_instrumented",
+    "discovery": ":concurrency_atomic_queue_stress_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "app_args": [
+      "--run_test=stress*",
+      "--catch_system_errors=no",
+      "--report_format=XML",
+      "--report_level=detailed",
+      "--report_sink=stdout",
+      "--log_level=nothing",
+      "--color_output=no"
+    ],
+    "sources": [
+      "src/tests.cc"
+    ],
+    "source_review": "Complete original 16-type stress suite, one million messages per producer with original SPSC or three-producer/three-consumer variants. All sum assertions retained; no work-size changes. Whole Boost.Test executable counts one JUnit group.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_atomic_queue_stress_instrumented"
+    ],
+    "native_worker_counts": [
+      64
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1,
+    "completion_markers": [
+      "test_cases_passed=\"16\"",
+      "test_cases_failed=\"0\"",
+      "assertions_failed=\"0\""
+    ],
+    "upstream_boost_cases": [
+      "stress<atomic_queue__AtomicQueue<unsigned int_ 4096u_ 0u_ true_ true_ false_ false>>",
+      "stress<atomic_queue__AtomicQueue2<unsigned int_ 4096u_ true_ true_ false_ false>>",
+      "stress<atomic_queue__AtomicQueue<unsigned int_ 4096u_ 0u_ true_ true_ false_ true>>",
+      "stress<atomic_queue__AtomicQueue2<unsigned int_ 4096u_ true_ true_ false_ true>>",
+      "stress<atomic_queue__CapacityArgAdaptor<atomic_queue__AtomicQueueB<unsigned int_ std__allocator<unsigned int>_ 0u_ true_ false_ false>_ 4096ul>>",
+      "stress<atomic_queue__CapacityArgAdaptor<atomic_queue__AtomicQueueB2<unsigned int_ std__allocator<unsigned int>_ true_ false_ false>_ 4096ul>>",
+      "stress<atomic_queue__CapacityArgAdaptor<atomic_queue__AtomicQueueB<unsigned int_ std__allocator<unsigned int>_ 0u_ true_ false_ true>_ 4096ul>>",
+      "stress<atomic_queue__CapacityArgAdaptor<atomic_queue__AtomicQueueB2<unsigned int_ std__allocator<unsigned int>_ true_ false_ true>_ 4096ul>>",
+      "stress<atomic_queue__RetryDecorator<atomic_queue__AtomicQueue<unsigned int_ 4096u_ 0u_ true_ true_ false_ false>>>",
+      "stress<atomic_queue__RetryDecorator<atomic_queue__AtomicQueue2<unsigned int_ 4096u_ true_ true_ false_ false>>>",
+      "stress<atomic_queue__RetryDecorator<atomic_queue__AtomicQueue<unsigned int_ 4096u_ 0u_ true_ true_ false_ true>>>",
+      "stress<atomic_queue__RetryDecorator<atomic_queue__AtomicQueue2<unsigned int_ 4096u_ true_ true_ false_ true>>>",
+      "stress<atomic_queue__RetryDecorator<atomic_queue__CapacityArgAdaptor<atomic_queue__AtomicQueueB<unsigned int_ std__allocator<unsigned int>_ 0u_ true_ false_ false>_ 4096ul>>>",
+      "stress<atomic_queue__RetryDecorator<atomic_queue__CapacityArgAdaptor<atomic_queue__AtomicQueueB2<unsigned int_ std__allocator<unsigned int>_ true_ false_ false>_ 4096ul>>>",
+      "stress<atomic_queue__RetryDecorator<atomic_queue__CapacityArgAdaptor<atomic_queue__AtomicQueueB<unsigned int_ std__allocator<unsigned int>_ 0u_ true_ false_ true>_ 4096ul>>>",
+      "stress<atomic_queue__RetryDecorator<atomic_queue__CapacityArgAdaptor<atomic_queue__AtomicQueueB2<unsigned int_ std__allocator<unsigned int>_ true_ false_ true>_ 4096ul>>>"
+    ]
+  }
+]

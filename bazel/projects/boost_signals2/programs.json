@@ -1,0 +1,21 @@
+[
+  {
+    "name": "concurrency_boost_signals2_mutex",
+    "srcs": [
+      "@boost_signals2//:test/mutex_test.cpp",
+      "frameworks/boost_test_main.cpp"
+    ],
+    "deps": [
+      "@boost_signals2//:headers",
+      ":boost_thread_library",
+      ":boost_test_api",
+      ":boost_test_runtime"
+    ],
+    "native_deps": [
+      "@boost_signals2//:headers",
+      ":boost_thread_native_library",
+      ":boost_test_api",
+      ":boost_test_runtime"
+    ]
+  }
+]

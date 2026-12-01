@@ -1,0 +1,20 @@
+package(default_visibility = ["//visibility:public"])
+
+genrule(
+    name = "user_config",
+    outs = ["src/catch2/catch_user_config.hpp"],
+    cmd = "touch $@",
+)
+
+cc_library(
+    name = "catch2",
+    srcs = ["extras/catch_amalgamated.cpp"],
+    hdrs = glob(["src/catch2/**/*.hpp"]) + [
+        "extras/catch_amalgamated.hpp",
+        ":user_config",
+    ],
+    includes = ["src"],
+    copts = ["-DCATCH_AMALGAMATED_CUSTOM_MAIN"],
+    linkopts = ["-pthread"],
+    testonly = True,
+)

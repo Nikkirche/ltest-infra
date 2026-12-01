@@ -1,0 +1,22 @@
+package(
+    default_visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/**/*.h", "src/**/*.h"]),
+    includes = ["include", "src"],
+)
+
+exports_files(
+    [
+        "test/binary_test.cpp",
+        "test/ostream_wrapper_test.cpp",
+        "test/integration/clone_node_test.cpp",
+    ],
+)
+
+filegroup(
+    name = "sources",
+    srcs = glob(["src/*.cpp"]),
+)

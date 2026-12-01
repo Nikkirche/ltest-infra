@@ -1,0 +1,17 @@
+package(default_visibility = ["//visibility:public"])
+
+genrule(
+    name = "config",
+    outs = ["generated/urcu/config.h"],
+    cmd = "printf '#pragma once\\n#define CONFIG_RCU_SMP 1\\n#define CONFIG_RCU_TLS 1\\n#define CONFIG_RCU_HAVE_CLOCK_GETTIME 1\\n#define CONFIG_RCU_HAVE_MULTIFLAVOR 1\\n#define CONFIG_RCU_USE_ATOMIC_BUILTINS 1\\n' > $@",
+)
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.hh", "**/*.hxx", "**/*.ipp", "**/*.inl", "**/*.inc", "**/*.tcc", "**/*.c"]) + [":config"],
+    includes = ["include", "generated", "tests/utils"],
+    defines = [],
+    linkopts = [],
+)
+
+exports_files(["tests/unit/test_uatomic.c", "tests/utils/tap.c"])

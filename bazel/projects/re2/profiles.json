@@ -1,0 +1,24 @@
+[
+  {
+    "repository": "re2",
+    "name": "concurrency_re2_dfa_search",
+    "binary": ":re2_dfa_instrumented",
+    "discovery": ":re2_dfa_discovery",
+    "framework": "gtest",
+    "case_filter": "Multithreaded.SearchDFA",
+    "sources": [
+      "re2/testing/dfa_test.cc"
+    ],
+    "source_review": "Complete original omitted shared-DFA search regression: original n=18 DeBruijn string, single-worker sanity plus default repeated four-worker searches, two positive/negative matches per worker, cache-reset and search-failure assertions. Same source flags/defaults and compiled native/instrumented runtime as retained DFA tests; no bounds changed.",
+    "native_cases": 1,
+    "native_case_names": [
+      "Multithreaded.SearchDFA"
+    ],
+    "native_worker_counts": [
+      9
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  }
+]

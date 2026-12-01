@@ -1,0 +1,38 @@
+[
+  {
+    "name": "concurrency_tlx_thread_pool",
+    "srcs": [
+      "@tlx//:tests/thread_pool_test.cpp",
+      "@tlx//:tlx/thread_pool.cpp",
+      "@tlx//:tlx/die/core.cpp"
+    ],
+    "deps": [
+      "@tlx//:headers"
+    ]
+  },
+  {
+    "name": "concurrency_tlx_sort_parallel_mergesort",
+    "srcs": [
+      "@tlx//:tests/sort_parallel_mergesort_test.cpp",
+      "@tlx//:tlx/die/core.cpp",
+      "@tlx//:tlx/algorithm/parallel_multiway_merge.cpp"
+    ],
+    "deps": [
+      "@tlx//:concurrency_headers"
+    ]
+  },
+  {
+    "name": "concurrency_tlx_sort_strings_parallel",
+    "srcs": [
+      "@tlx//:tests/sort_strings_parallel_test.cpp",
+      "@tlx//:tlx/die/core.cpp",
+      "@tlx//:tlx/thread_pool.cpp",
+      "@tlx//:tlx/logger/core.cpp",
+      "@tlx//:tlx/timestamp.cpp",
+      "@tlx//:tlx/multi_timer.cpp"
+    ],
+    "deps": [
+      "@tlx//:concurrency_headers"
+    ]
+  }
+]

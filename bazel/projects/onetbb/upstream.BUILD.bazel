@@ -1,0 +1,25 @@
+package(default_visibility = ["//visibility:public"])
+
+# Keep upstream test bodies intact and supply doctest's engine separately.
+# The original guard also prevents later relative includes from adding main.
+genrule(
+    name = "test_configuration",
+    srcs = ["test/common/test.h"],
+    outs = ["configured/common/test.h"],
+    cmd = "sed '/^#if !defined(DOCTEST_CONFIG_IMPLEMENT)/,+2d' $(location test/common/test.h) >$@",
+)
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/**/*.h", "src/**/*.h", "test/**/*.h"]) + [":test_configuration"],
+    includes = ["configured", "include", "test", "test/common", "test/conformance", "test/tbb"],
+    defines = ["TBB_USE_DEBUG=1", "DOCTEST_CONFIG_NO_POSIX_SIGNALS"],
+    linkopts = ["-pthread", "-ldl"],
+)
+
+filegroup(
+    name = "sources",
+    srcs = ['src/tbb/address_waiter.cpp', 'src/tbb/allocator.cpp', 'src/tbb/arena.cpp', 'src/tbb/arena_slot.cpp', 'src/tbb/concurrent_bounded_queue.cpp', 'src/tbb/dynamic_link.cpp', 'src/tbb/exception.cpp', 'src/tbb/governor.cpp', 'src/tbb/global_control.cpp', 'src/tbb/itt_notify.cpp', 'src/tbb/main.cpp', 'src/tbb/market.cpp', 'src/tbb/misc.cpp', 'src/tbb/misc_ex.cpp', 'src/tbb/observer_proxy.cpp', 'src/tbb/parallel_pipeline.cpp', 'src/tbb/private_server.cpp', 'src/tbb/profiling.cpp', 'src/tbb/rml_tbb.cpp', 'src/tbb/rtm_mutex.cpp', 'src/tbb/rtm_rw_mutex.cpp', 'src/tbb/semaphore.cpp', 'src/tbb/small_object_pool.cpp', 'src/tbb/task.cpp', 'src/tbb/task_dispatcher.cpp', 'src/tbb/task_group_context.cpp', 'src/tbb/version.cpp', 'src/tbb/queuing_rw_mutex.cpp'],
+)
+
+exports_files(["test/conformance/conformance_mutex.cpp", "test/conformance/conformance_concurrent_queue.cpp"])

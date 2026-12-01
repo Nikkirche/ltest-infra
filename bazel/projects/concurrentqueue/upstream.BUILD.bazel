@@ -1,0 +1,17 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["*.h", "c_api/*.h", "tests/*.h", "tests/common/*.h", "tests/unittests/*.h"]),
+    includes = ["."],
+    defines = ["MOODYCAMEL_STATIC"],
+)
+
+exports_files([
+    "tests/unittests/unittests.cpp",
+    "tests/common/simplethread.cpp",
+    "tests/common/systemtime.cpp",
+    "c_api/concurrentqueue.cpp",
+    "c_api/blockingconcurrentqueue.cpp",
+    "tests/fuzztests/fuzztests.cpp",
+])

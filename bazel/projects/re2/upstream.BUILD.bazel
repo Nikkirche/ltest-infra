@@ -1,0 +1,15 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["re2/**/*.h", "util/*.h"]),
+    includes = ["."],
+    linkopts = ["-pthread"],
+)
+
+filegroup(
+    name = "sources",
+    srcs = glob(["re2/*.cc"]) + ["util/rune.cc", "util/strutil.cc"],
+)
+
+exports_files(["re2/testing/dfa_test.cc", "re2/testing/regexp_generator.cc", "re2/testing/string_generator.cc"])

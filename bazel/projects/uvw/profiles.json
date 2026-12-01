@@ -1,0 +1,24 @@
+[
+  {
+    "repository": "uvw",
+    "name": "concurrency_uvw_thread",
+    "binary": ":concurrency_uvw_thread_instrumented",
+    "discovery": ":concurrency_uvw_thread_native",
+    "framework": "gtest",
+    "case_filter": "Thread.Run",
+    "sources": [
+      "test/uvw/thread.cpp"
+    ],
+    "source_review": "Complete original indirect libuv thread wrapper run/join case; verifies worker-set shared flag after join. TLS and uncontended mutex API-only cases in the same file excluded. Native libuv framework/product control and instrumented compiled product reused.",
+    "native_cases": 1,
+    "native_case_names": [
+      "Thread.Run"
+    ],
+    "native_worker_counts": [
+      1
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  }
+]

@@ -1,0 +1,11 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = ["src/threadpool.h"],
+    includes = ["src"],
+    defines = ["_REENTRANT"],
+    linkopts = ["-pthread"],
+)
+
+exports_files(["src/threadpool.c", "tests/shutdown.c", "tests/thrdtest.c"])

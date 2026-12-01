@@ -1,0 +1,15 @@
+package(default_visibility = ["//visibility:public"])
+
+# Clang 19 / POSIX feature checks with the upstream default options.
+genrule(
+    name = "config",
+    outs = ["generated/turf_config.h"],
+    cmd = "printf '#define TURF_HAS_STDINT 1\n#define TURF_HAS_NOEXCEPT 1\n#define TURF_HAS_CONSTEXPR 1\n#define TURF_HAS_OVERRIDE 1\n#define TURF_HAS_LONG_LONG 1\n#define TURF_HAS_STATIC_ASSERT 1\n#define TURF_HAS_MOVE 1\n#define TURF_REPLACE_OPERATOR_NEW 1\n#define TURF_PREFER_CPP11 0\n#define TURF_WITH_BOOST 0\n#define TURF_PREFER_BOOST 0\n#define TURF_WITH_EXCEPTIONS 0\n#define TURF_USE_DLMALLOC 0\n#define TURF_DLMALLOC_DEBUG_CHECKS 0\n#define TURF_DLMALLOC_FAST_STATS 0\n' > $@",
+)
+genrule(
+    name = "mutex_main",
+    outs = ["mutex_main.cpp"],
+    cmd = "printf '#include <cstdio>\nbool testMutex();\nint main() { bool ok = testMutex(); std::puts(ok ? \"PASS testMutex\" : \"FAIL testMutex\"); return ok ? 0 : 1; }\n' > $@",
+)
+cc_library(name = "headers", hdrs = glob(["turf/**/*.h", "turf/**/*.inc"]) + [":config"], includes = [".", "generated"], linkopts = ["-pthread"])
+exports_files(["samples/SynchroTests/MutexTester.cpp"])

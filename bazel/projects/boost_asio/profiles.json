@@ -1,0 +1,80 @@
+[
+  {
+    "repository": "boost_asio",
+    "name": "concurrency_boost_asio_strand",
+    "binary": ":concurrency_boost_asio_strand_instrumented",
+    "discovery": ":concurrency_boost_asio_strand_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "test/strand.cpp"
+    ],
+    "source_review": "Complete original standalone unit driver exercising executor/event-loop worker threads and handler/timer sequencing. Original ASIO_CHECK assertions, thread counts, waits and all internal cases retained; one whole driver counts one JUnit group, including its embedded serial/compile-only checks. Native controls must actually create workers and finish the original error-count harness. Socket/process integration requires separate source review.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_boost_asio_strand_instrumented"
+    ],
+    "native_worker_counts": [
+      2
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1,
+    "completion_markers": [
+      "No errors detected.",
+      "strand test suite ends"
+    ]
+  },
+  {
+    "repository": "boost_asio",
+    "name": "concurrency_boost_asio_io_context",
+    "binary": ":concurrency_boost_asio_io_context_instrumented",
+    "discovery": ":concurrency_boost_asio_io_context_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "test/io_context.cpp"
+    ],
+    "source_review": "Complete original standalone unit driver exercising executor/event-loop worker threads and handler/timer sequencing. Original ASIO_CHECK assertions, thread counts, waits and all internal cases retained; one whole driver counts one JUnit group, including its embedded serial/compile-only checks. Native controls must actually create workers and finish the original error-count harness. Socket/process integration requires separate source review.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_boost_asio_io_context_instrumented"
+    ],
+    "native_worker_counts": [
+      2
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1,
+    "completion_markers": [
+      "No errors detected.",
+      "io_context test suite ends"
+    ]
+  },
+  {
+    "repository": "boost_asio",
+    "name": "concurrency_boost_asio_io_context_strand",
+    "binary": ":concurrency_boost_asio_io_context_strand_instrumented",
+    "discovery": ":concurrency_boost_asio_io_context_strand_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "test/io_context_strand.cpp"
+    ],
+    "source_review": "Complete original standalone unit driver exercising executor/event-loop worker threads and handler/timer sequencing. Original ASIO_CHECK assertions, thread counts, waits and all internal cases retained; one whole driver counts one JUnit group, including its embedded serial/compile-only checks. Native controls must actually create workers and finish the original error-count harness. Socket/process integration requires separate source review.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_boost_asio_io_context_strand_instrumented"
+    ],
+    "native_worker_counts": [
+      2
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1,
+    "completion_markers": [
+      "No errors detected.",
+      "strand test suite ends"
+    ]
+  }
+]

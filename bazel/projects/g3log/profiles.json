@@ -1,0 +1,34 @@
+[
+  {
+    "repository": "g3log",
+    "name": "concurrency_g3log_sinks_remaining",
+    "binary": ":g3log_sinks_instrumented",
+    "discovery": ":g3log_sinks_discovery",
+    "framework": "gtest",
+    "case_filter": "Sink.DefaultSinkRemove:Sink.NullSinkRemove:ConceptSink.OneHundredSinks:ConceptSink.OneHundredSinksRemoved:ConceptSink.OneHundredRemoveAllSinks:ConceptSink.AggressiveThreadCallsDuringAddAndRemoveSink",
+    "sources": [
+      "test_unit/test_sink.cpp"
+    ],
+    "source_review": "All remaining worker-owning sink cases. Null/default sink removal checks exercise lifecycle/liveness without a value assertion; the null-worker exception case is serial and excluded.",
+    "shard_count": 2,
+    "native_cases": 6,
+    "rounds": 1,
+    "execution_timeout": 60,
+    "native_case_names": [
+      "Sink.DefaultSinkRemove",
+      "Sink.NullSinkRemove",
+      "ConceptSink.OneHundredSinks",
+      "ConceptSink.OneHundredSinksRemoved",
+      "ConceptSink.OneHundredRemoveAllSinks",
+      "ConceptSink.AggressiveThreadCallsDuringAddAndRemoveSink"
+    ],
+    "native_worker_creations": {
+      "Sink.DefaultSinkRemove": 3,
+      "Sink.NullSinkRemove": 1,
+      "ConceptSink.OneHundredSinks": 102,
+      "ConceptSink.OneHundredSinksRemoved": 102,
+      "ConceptSink.OneHundredRemoveAllSinks": 102,
+      "ConceptSink.AggressiveThreadCallsDuringAddAndRemoveSink": 30
+    }
+  }
+]

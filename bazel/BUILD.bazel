@@ -1,0 +1,17 @@
+# Keep root target names stable for existing campaigns and saved evidence.
+load("//projects:defs.bzl", "EXPANDED_TESTS", "project_targets")
+load("//rules:support.bzl", "support_targets")
+
+exports_files(
+    ["ltest_runner.py"],
+    visibility = ["//rules:__pkg__"],
+)
+
+support_targets()
+
+project_targets()
+
+test_suite(
+    name = "expanded_concurrency_tests",
+    tests = EXPANDED_TESTS,
+)

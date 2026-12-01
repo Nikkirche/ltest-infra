@@ -1,0 +1,6 @@
+package(default_visibility = ["//visibility:public"])
+cc_library(
+    name = "headers", hdrs = glob(["include/**/*.hpp"]), includes = ["include"],
+    deps = ["@boost_core//:headers", "@boost_compat//:headers"], linkopts = ["-pthread"],
+)
+exports_files(["test/cfoa/rw_spinlock_test2.cpp", "test/cfoa/rw_spinlock_test5.cpp"])

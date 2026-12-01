@@ -1,0 +1,13 @@
+[
+  {
+    "name": "concurrency_concurrentqueue_fuzz",
+    "srcs": [
+      "@concurrentqueue//:tests/fuzztests/fuzztests.cpp",
+      "@concurrentqueue//:tests/common/simplethread.cpp",
+      "@concurrentqueue//:tests/common/systemtime.cpp"
+    ],
+    "deps": [
+      "@concurrentqueue//:headers"
+    ]
+  }
+]

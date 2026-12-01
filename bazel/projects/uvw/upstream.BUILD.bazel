@@ -1,0 +1,13 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.hh", "**/*.hxx", "**/*.ipp", "**/*.inl", "**/*.inc", "**/*.tcc", "**/*.c"]),
+    includes = ["src"],
+    defines = [],
+    linkopts = [],
+)
+
+exports_files(["test/uvw/emitter.cpp"])
+
+exports_files(["test/uvw/thread.cpp"])

@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+/bazel/bazel-*
+/bazel/.env
+/bazel/results/
+/bazel/tests/rust/*/target/

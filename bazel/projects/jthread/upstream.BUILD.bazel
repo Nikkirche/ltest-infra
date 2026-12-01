@@ -1,0 +1,10 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["source/*.hpp"]),
+    includes = ["source"],
+    linkopts = ["-pthread"],
+)
+
+exports_files(["source/test_stoken.cpp", "source/test_stopcb.cpp", "source/test_jthread1.cpp", "source/test_jthread2.cpp", "source/test_cvcb.cpp"])

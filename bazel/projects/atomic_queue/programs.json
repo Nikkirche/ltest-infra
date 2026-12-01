@@ -1,0 +1,13 @@
+[
+  {
+    "name": "concurrency_atomic_queue_stress",
+    "srcs": [
+      "@atomic_queue//:src/tests.cc",
+      "frameworks/boost_test_main.cpp"
+    ],
+    "deps": [
+      "@atomic_queue//:headers",
+      ":boost_test_runtime"
+    ]
+  }
+]

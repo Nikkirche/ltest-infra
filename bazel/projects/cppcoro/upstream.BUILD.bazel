@@ -1,0 +1,21 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/**/*.hpp", "lib/*.hpp", "test/doctest/*.h"]),
+    includes = ["include", "test"],
+    defines = ["DOCTEST_CONFIG_NO_POSIX_SIGNALS"],
+    linkopts = ["-pthread"],
+)
+
+filegroup(
+    name = "cancellation_sources",
+    srcs = [
+        "lib/cancellation_registration.cpp",
+        "lib/cancellation_source.cpp",
+        "lib/cancellation_state.cpp",
+        "lib/cancellation_token.cpp",
+    ],
+)
+
+exports_files(["test/main.cpp", "test/cancellation_token_tests.cpp"])

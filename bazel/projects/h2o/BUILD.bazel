@@ -1,0 +1,13 @@
+# The overlay describes the external archive; targets are registered at //:.
+exports_files(["upstream.BUILD.bazel"])
+
+# Consumer bridges and project tools used by the root registrations.
+exports_files(
+    [
+        "adapters/h2o_time.c",
+    ],
+    visibility = [
+        "//:__pkg__",
+        "//rules:__pkg__",
+    ],
+)

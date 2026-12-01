@@ -1,0 +1,107 @@
+[
+  {
+    "name": "concurrency_boost_atomic_wait_api",
+    "srcs": [
+      "@boost_atomic//:test/wait_api.cpp",
+      "@boost_atomic//:src/lock_pool.cpp"
+    ],
+    "deps": [
+      "@boost_atomic//:concurrency_headers"
+    ],
+    "copts": [
+      "-DBOOST_ATOMIC_SOURCE",
+      "-DBOOST_ATOMIC_STATIC_LINK",
+      "-DBOOST_ATOMIC_NO_LIB"
+    ]
+  },
+  {
+    "name": "concurrency_boost_atomic_wait_ref_api",
+    "srcs": [
+      "@boost_atomic//:test/wait_ref_api.cpp",
+      "@boost_atomic//:src/lock_pool.cpp"
+    ],
+    "deps": [
+      "@boost_atomic//:concurrency_headers"
+    ],
+    "copts": [
+      "-DBOOST_ATOMIC_SOURCE",
+      "-DBOOST_ATOMIC_STATIC_LINK",
+      "-DBOOST_ATOMIC_NO_LIB"
+    ]
+  },
+  {
+    "name": "concurrency_boost_atomic_atomicity",
+    "srcs": [
+      "@boost_atomic//:test/atomicity.cpp",
+      "@boost_atomic//:src/lock_pool.cpp"
+    ],
+    "deps": [
+      "@boost_atomic//:concurrency_headers"
+    ],
+    "copts": [
+      "-DBOOST_ATOMIC_SOURCE",
+      "-DBOOST_ATOMIC_STATIC_LINK",
+      "-DBOOST_ATOMIC_NO_LIB"
+    ]
+  },
+  {
+    "name": "concurrency_boost_atomic_atomicity_ref",
+    "srcs": [
+      "@boost_atomic//:test/atomicity_ref.cpp",
+      "@boost_atomic//:src/lock_pool.cpp"
+    ],
+    "deps": [
+      "@boost_atomic//:concurrency_headers"
+    ],
+    "copts": [
+      "-DBOOST_ATOMIC_SOURCE",
+      "-DBOOST_ATOMIC_STATIC_LINK",
+      "-DBOOST_ATOMIC_NO_LIB"
+    ]
+  },
+  {
+    "name": "concurrency_boost_atomic_ordering",
+    "srcs": [
+      "@boost_atomic//:test/ordering.cpp",
+      "@boost_atomic//:src/lock_pool.cpp"
+    ],
+    "deps": [
+      "@boost_atomic//:concurrency_headers"
+    ],
+    "copts": [
+      "-DBOOST_ATOMIC_SOURCE",
+      "-DBOOST_ATOMIC_STATIC_LINK",
+      "-DBOOST_ATOMIC_NO_LIB"
+    ]
+  },
+  {
+    "name": "concurrency_boost_atomic_ordering_ref",
+    "srcs": [
+      "@boost_atomic//:test/ordering_ref.cpp",
+      "@boost_atomic//:src/lock_pool.cpp"
+    ],
+    "deps": [
+      "@boost_atomic//:concurrency_headers"
+    ],
+    "copts": [
+      "-DBOOST_ATOMIC_SOURCE",
+      "-DBOOST_ATOMIC_STATIC_LINK",
+      "-DBOOST_ATOMIC_NO_LIB"
+    ]
+  },
+  {
+    "name": "concurrency_boost_atomic_wait_fuzz",
+    "srcs": [
+      "@boost_atomic//:test/wait_fuzz.cpp",
+      "@boost_atomic//:src/lock_pool.cpp"
+    ],
+    "deps": [
+      "@boost_atomic//:concurrency_headers"
+    ],
+    "copts": [
+      "-DBOOST_ATOMIC_SOURCE",
+      "-DBOOST_ATOMIC_STATIC_LINK",
+      "-DBOOST_ATOMIC_NO_LIB"
+    ]
+  }
+]

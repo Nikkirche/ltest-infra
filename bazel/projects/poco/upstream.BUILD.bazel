@@ -1,0 +1,11 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.hh", "**/*.hxx", "**/*.ipp", "**/*.inl", "**/*.inc", "**/*.tcc", "**/*.c"]),
+    includes = ["Foundation/include", "Foundation/testsuite/src", "CppUnit/include"],
+    defines = [],
+    linkopts = [],
+)
+
+exports_files(["Foundation/testsuite/src/ByteOrderTest.cpp", "CppUnit/src/TestResult.cpp", "CppUnit/src/TestFailure.cpp", "CppUnit/src/CppUnitException.cpp", "CppUnit/src/TextTestResult.cpp", "CppUnit/src/TestDecorator.cpp", "CppUnit/src/TestSuite.cpp", "CppUnit/src/TestCase.cpp"])

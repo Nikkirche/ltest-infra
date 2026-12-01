@@ -1,0 +1,19 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["asio/include/**/*.hpp", "asio/include/**/*.ipp", "asio/src/tests/unit/*.hpp"]),
+    includes = ["asio/include"],
+    linkopts = ["-pthread"],
+)
+
+exports_files(["asio/src/tests/unit/thread_pool.cpp", "asio/src/tests/unit/system_executor.cpp"])
+
+exports_files(["asio/src/tests/unit/strand.cpp", "asio/src/tests/unit/io_context_strand.cpp", "asio/src/tests/unit/io_context.cpp", "asio/src/tests/unit/deadline_timer.cpp", "asio/src/tests/unit/system_timer.cpp", "asio/src/tests/unit/any_completion_executor.cpp", "asio/src/tests/unit/any_io_executor.cpp", "asio/src/tests/unit/any_completion_handler.cpp", "asio/src/tests/unit/trampoline.cpp", "asio/src/tests/unit/eager.cpp"])
+
+cc_library(
+    name = "concurrency_headers",
+    hdrs = glob(["asio/include/**/*.hpp", "asio/include/**/*.ipp", "asio/src/tests/unit/**/*.hpp"]),
+    includes = ["asio/include"],
+    linkopts = ["-pthread"],
+)

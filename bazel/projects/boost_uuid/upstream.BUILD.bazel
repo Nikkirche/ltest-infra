@@ -1,0 +1,9 @@
+package(default_visibility = ["//visibility:public"])
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/**/*.hpp", "include/**/*.ipp", "test/*.hpp"]),
+    includes = ["include"],
+    deps = ["@boost_core//:headers", "@boost_compat//:headers"],
+    linkopts = ["-pthread", "-latomic", "-ldl"],
+)
+exports_files(["test/test_time_generator_v1_3.cpp", "test/test_time_generator_v6_3.cpp"])

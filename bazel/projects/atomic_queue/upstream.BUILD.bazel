@@ -1,0 +1,9 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/atomic_queue/*.h", "src/*.h"]),
+    includes = ["include", "src"],
+)
+
+exports_files(["src/tests.cc"])

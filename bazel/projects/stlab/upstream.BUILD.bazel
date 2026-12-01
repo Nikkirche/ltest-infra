@@ -1,0 +1,20 @@
+package(default_visibility = ["//visibility:public"])
+
+# Enable the upstream C++20 coroutine feature.
+# Match cpp-library's 0.0.0 fallback for archives without Git metadata.
+genrule(
+    name = "config",
+    srcs = ["include/stlab/config.hpp.in"],
+    outs = ["generated/stlab/config.hpp"],
+    cmd = "sed -e 's/@PROJECT_VERSION_MAJOR@/0/g' -e 's/@PROJECT_VERSION_MINOR@/0/g' -e 's/@PROJECT_VERSION_PATCH@/0/g' -e 's/^#cmakedefine01 STLAB_STD_COROUTINES()/#define STLAB_STD_COROUTINES() 1/' -e 's/^#cmakedefine01 \\([^ ]*\\)/#define \\1 0/' -e 's/@STLAB_TASK_POOL_MAXIMUM@/0/g' $(<) > $@",
+)
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/**/*.hpp", "test/*.hpp"]) + [":config"],
+    includes = ["include", "generated", "test"],
+    deps = ["@stlab_execution//:headers"],
+    defines = ["DOCTEST_CONFIG_NO_POSIX_SIGNALS"],
+)
+
+exports_files(["test/main.cpp", "test/serial_queue_test.cpp", "test/future_tests.cpp", "test/execution_dependency_test.cpp"])

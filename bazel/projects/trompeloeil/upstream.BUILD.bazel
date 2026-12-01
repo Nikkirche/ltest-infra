@@ -1,0 +1,8 @@
+package(default_visibility = ["//visibility:public"])
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/**/*.hpp", "test/*.hpp"]),
+    includes = ["include", "test"],
+    defines = ["CATCH2_VERSION=3"],
+)
+exports_files(["test/compiling_tests.cpp", "test/test_co_mock.cpp", "test/thread_terror.cpp"])

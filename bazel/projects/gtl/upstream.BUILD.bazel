@@ -1,0 +1,6 @@
+package(default_visibility = ["//visibility:public"])
+cc_library(
+    name = "headers", hdrs = glob(["include/**/*.hpp", "tests/**/*.hpp", "tests/phmap/*test.cpp"]),
+    includes = ["include", "tests/phmap"], linkopts = ["-pthread"],
+)
+exports_files(["tests/phmap/parallel_flat_hash_map_test.cpp"])

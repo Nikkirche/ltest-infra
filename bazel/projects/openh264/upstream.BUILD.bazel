@@ -1,0 +1,11 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.hh", "**/*.hxx", "**/*.ipp", "**/*.inl", "**/*.inc", "**/*.tcc", "**/*.c"]),
+    includes = ["codec/common/inc", "codec/api/wels"],
+    defines = [],
+    linkopts = [],
+)
+
+exports_files(["test/common/CWelsListTest.cpp", "codec/common/src/WelsTaskThread.cpp", "codec/common/src/WelsThread.cpp", "codec/common/src/WelsThreadLib.cpp"])

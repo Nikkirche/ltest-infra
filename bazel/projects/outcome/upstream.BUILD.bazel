@@ -1,0 +1,11 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.hh", "**/*.hxx", "**/*.ipp", "**/*.inl", "**/*.inc", "**/*.tcc", "**/*.c"]) + ["test/tests/comparison.cpp"],
+    includes = ["include", "."],
+    defines = ["QUICKCPPLIB_BOOST_UNIT_TEST_IMPL=1", "QUICKCPPLIB_BOOST_UNIT_TEST_CUSTOM_MAIN_DEFINED", "BOOST_OUTCOME_AUTO_TEST_CASE=BOOST_AUTO_TEST_CASE"],
+    linkopts = [],
+)
+
+exports_files([])

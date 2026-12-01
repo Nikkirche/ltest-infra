@@ -1,0 +1,18 @@
+package(
+    default_visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/**/*.hpp", "include/**/*.ipp", "test/beast/core/*.hpp"]),
+    includes = ["include"],
+    linkopts = ["-pthread"],
+)
+
+exports_files(
+    [
+        "test/lib_test.cpp",
+        "test/beast/core/saved_handler.cpp",
+        "test/beast/core/bind_handler.cpp",
+    ],
+)

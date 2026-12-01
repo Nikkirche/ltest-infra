@@ -1,0 +1,10 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["*.h", "src/*.h"]),
+    includes = [".", "src"],
+    linkopts = ["-latomic"],
+)
+
+exports_files(["src/gtest_mpmc_queue.cpp"])

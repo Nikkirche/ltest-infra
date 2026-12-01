@@ -1,0 +1,21 @@
+package(default_visibility = ["//visibility:public"])
+
+exports_files([
+    "tests/barrier_test.cpp",
+    "tests/latch_test.cpp",
+    "tests/spinlock_test.cpp",
+    "tests/basic_test.cpp",
+    "tests/checked_test.cpp",
+    "tests/deadlock_test.cpp",
+    "tests/fairness_test.cpp",
+    "tests/rwlock_test.cpp",
+    "tests/lock_test.cpp",
+    "tests/semaphore_test.cpp",
+])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/*.hpp", "tests/*.hpp"]),
+    includes = ["include", "tests"],
+    linkopts = ["-pthread"],
+)

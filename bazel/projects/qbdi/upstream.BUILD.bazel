@@ -1,0 +1,24 @@
+package(default_visibility = ["//visibility:public"])
+
+genrule(
+    name = "config",
+    outs = ["generated/QBDI/Config.h"],
+    cmd = "printf '/*\\n * This file is part of QBDI.\\n *\\n * Copyright 2017 - 2025 Quarkslab\\n *\\n * Licensed under the Apache License, Version 2.0 (the \"License\");\\n * you may not use this file except in compliance with the License.\\n * You may obtain a copy of the License at\\n *\\n *     http://www.apache.org/licenses/LICENSE-2.0\\n *\\n * Unless required by applicable law or agreed to in writing, software\\n * distributed under the License is distributed on an \"AS IS\" BASIS,\\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\\n * See the License for the specific language governing permissions and\\n * limitations under the License.\\n */\\n#ifndef QBDI_CONFIG_H_\\n#define QBDI_CONFIG_H_\\n\\n/* #undef QBDI_ARCH_ARM */\\n/* #undef QBDI_ARCH_AARCH64 */\\n/* #undef QBDI_ARCH_X86 */\\n#define QBDI_ARCH_X86_64 1\\n\\n/* #undef QBDI_PLATFORM_WINDOWS */\\n#define QBDI_PLATFORM_LINUX 1\\n/* #undef QBDI_PLATFORM_ANDROID */\\n/* #undef QBDI_PLATFORM_OSX */\\n/* #undef QBDI_PLATFORM_MACOS */\\n/* #undef QBDI_PLATFORM_IOS */\\n\\n/* #undef QBDI_NOT_AVX_SUPPORT */\\n\\n/* #undef QBDI_BITS_32 */\\n#define QBDI_BITS_64 1\\n\\n/* #undef QBDI_LOG_DEBUG */\\n\\n/* #undef QBDI_EXPORT_SYM */\\n\\n/* #undef QBDI_PTRAUTH */\\n\\n#ifdef __cplusplus\\nnamespace QBDI {\\n\\nstatic constexpr bool is_android = false;\\nstatic constexpr bool is_linux   = true;\\nstatic constexpr bool is_osx     = false;\\nstatic constexpr bool is_macos   = false;\\nstatic constexpr bool is_ios     = false;\\nstatic constexpr bool is_windows = false;\\n\\n\\nstatic constexpr bool is_arm     = false;\\nstatic constexpr bool is_aarch64 = false;\\nstatic constexpr bool is_x86     = false;\\nstatic constexpr bool is_x86_64  = true;\\n\\nstatic constexpr bool it_bits_32 = false;\\nstatic constexpr bool is_bits_64 = true;\\n\\nstatic constexpr bool has_debug_log = false;\\n}\\n#endif // __cplusplus\\n\\n#endif // QBDI_CONFIG_H_\\n' > $@",
+)
+
+genrule(
+    name = "state",
+    srcs = ["include/QBDI/arch/X86_64/State.h"],
+    outs = ["generated/QBDI/State.h"],
+    cmd = "cp $(<) $@",
+)
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.hh", "**/*.hxx", "**/*.ipp", "**/*.inl", "**/*.inc", "**/*.tcc", "**/*.c"]) + [":config", ":state"],
+    includes = ["include", "test", "generated"],
+    defines = [],
+    linkopts = [],
+)
+
+exports_files(["test/API/RangeTest.cpp", "test/Patch/Utils.cpp"])

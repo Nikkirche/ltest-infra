@@ -1,0 +1,25 @@
+[build]
+target = "x86_64-unknown-linux-gnu"
+incremental = false
+
+[target.x86_64-unknown-linux-gnu]
+linker = "clang-19"
+rustflags = [
+    "-Clinker-plugin-lto", "-Clto=off", "-Cembed-bitcode=no",
+    "-Cdebug-assertions=yes", "-Clink-arg=-fuse-ld=lld-19",
+    "-Clink-arg=-Xlinker", "-Clink-arg=--load-pass-plugin=/opt/ltest/lib/ltest/libYieldPassExternal.so",
+    "-Clink-arg=-Xlinker", "-Clink-arg=--lto-newpm-passes=ltest-yield,mainreplacer",
+    "-Clink-arg=-Xlinker", "-Clink-arg=--lto-O0",
+    "-Clink-arg=-Xlinker", "-Clink-arg=--export-dynamic",
+    "-Clink-arg=-Xlinker", "-Clink-arg=--no-as-needed",
+    "-Clink-arg=/opt/ltest/lib/ltest/libpreload_with_main.so",
+    "-Clink-arg=/opt/ltest/lib/ltest/libruntime.so",
+    "-Clink-arg=-Xlinker", "-Clink-arg=--as-needed",
+    "-Clink-arg=-Xlinker", "-Clink-arg=-rpath=/opt/ltest/lib/ltest",
+]
+
+[source.crates-io]
+replace-with = "ltest-vendor"
+
+[source.ltest-vendor]
+directory = "/opt/ltest/rust/vendor"

@@ -1,0 +1,9 @@
+package(default_visibility = ["//visibility:public"])
+genrule(name = "exports", outs = ["generated/trantor/exports.h"], cmd = "printf '#pragma once\n#define TRANTOR_EXPORT\n#define TRANTOR_NO_EXPORT\n' > $@")
+cc_library(name = "headers", hdrs = glob(["trantor/**/*.h"]) + [":exports"], includes = [".", "generated"], linkopts = ["-pthread"])
+exports_files(["trantor/utils/MsgBuffer.cc", "trantor/unittests/MsgBufferUnittest.cc"])
+
+filegroup(
+    name = "native_test_engine_sources",
+    srcs = ["trantor/utils/Logger.cc", "trantor/utils/LogStream.cc", "trantor/utils/Date.cc"],
+)

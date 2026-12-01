@@ -1,0 +1,10 @@
+[package]
+name = "ltest-crossbeam-consumer"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+crossbeam-queue = "=0.3.12"
+
+[workspace]

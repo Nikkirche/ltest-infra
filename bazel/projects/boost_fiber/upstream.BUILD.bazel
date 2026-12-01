@@ -1,0 +1,17 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/**/*.hpp"]),
+    includes = ["include"],
+    defines = ["BOOST_FIBERS_STATIC_LINK"],
+    linkopts = ["-pthread", "-lboost_context", "-lboost_filesystem"],
+)
+
+# Match the non-NUMA core library in upstream build/Jamfile.v2.
+filegroup(
+    name = "sources",
+    srcs = glob(["src/*.cpp", "src/algo/*.cpp"]),
+)
+
+exports_files(glob(["test/test_*.cpp"]))

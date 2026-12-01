@@ -1,0 +1,33 @@
+package(default_visibility = ["//visibility:public"])
+
+# GenerateExportHeader emits an empty export annotation for the static build.
+genrule(
+    name = "export_header",
+    outs = ["generated/coro/export.hpp"],
+    cmd = "printf '#pragma once\n#define CORO_EXPORT\n' >$@",
+)
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/coro/**/*.hpp"]) + [":export_header"],
+    includes = ["include", "generated"],
+    linkopts = ["-pthread"],
+)
+
+# Match the supported upstream networking/TLS-disabled build.
+filegroup(
+    name = "sources",
+    srcs = ["src/condition_variable.cpp", "src/default_executor.cpp", "src/event.cpp", "src/mutex.cpp", "src/semaphore.cpp", "src/sync_wait.cpp", "src/thread_pool.cpp", "src/detail/task_self_deleting.cpp"],
+)
+
+cc_library(
+    name = "catch2",
+    srcs = ["test/catch_amalgamated.cpp"],
+    hdrs = ["test/catch_amalgamated.hpp"],
+    includes = ["test"],
+    defines = ["CATCH_CONFIG_NO_POSIX_SIGNALS"],
+    copts = ["-Dmain=ltest_libcoro_main"],
+    linkopts = ["-pthread"],
+)
+
+exports_files(["test/main.cpp", "test/test_mutex.cpp", "test/test_latch.cpp", "test/test_thread_pool.cpp", "test/test_event.cpp", "test/test_shared_mutex.cpp", "test/test_queue.cpp", "test/test_semaphore.cpp", "test/test_ring_buffer.cpp"])

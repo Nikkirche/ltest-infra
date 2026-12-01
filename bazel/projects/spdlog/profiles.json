@@ -1,0 +1,174 @@
+[
+  {
+    "repository": "spdlog",
+    "name": "concurrency_spdlog_async_remaining",
+    "binary": ":spdlog_async_instrumented",
+    "discovery": ":spdlog_async_discovery",
+    "framework": "catch2",
+    "case_filter": "discard policy*,async periodic flush,tp->wait_empty()*,to_file*",
+    "sources": [
+      "tests/test_async.cpp"
+    ],
+    "source_review": "Original async pool/discard/file/periodic-flush workloads. Serial invalid-configuration and missing-pool cases are excluded; existing passing async cases stay unchanged.",
+    "shard_count": 2,
+    "native_cases": 7,
+    "rounds": 1,
+    "execution_timeout": 60,
+    "native_case_names": [
+      "async periodic flush",
+      "discard policy ",
+      "discard policy discard_new ",
+      "discard policy using factory ",
+      "to_file",
+      "to_file multi-workers",
+      "tp->wait_empty() "
+    ],
+    "native_worker_creations": {
+      "async periodic flush": 2,
+      "discard policy ": 1,
+      "discard policy discard_new ": 1,
+      "discard policy using factory ": 1,
+      "to_file": 1,
+      "to_file multi-workers": 10,
+      "tp->wait_empty() ": 2
+    }
+  },
+  {
+    "repository": "spdlog",
+    "name": "concurrency_spdlog_backtrace",
+    "binary": ":concurrency_spdlog_backtrace_instrumented",
+    "discovery": ":concurrency_spdlog_backtrace_native",
+    "framework": "catch2",
+    "case_filter": "bactrace-async",
+    "sources": [
+      "tests/test_backtrace.cpp"
+    ],
+    "source_review": "Original async pool, periodic-worker or MDC thread-isolation cases. Every original section, worker and work/timing bound is retained; native controls must report actual successful worker creation.",
+    "native_cases": 1,
+    "native_case_names": [
+      "bactrace-async"
+    ],
+    "native_worker_creations": {
+      "bactrace-async": 1
+    },
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  },
+  {
+    "repository": "spdlog",
+    "name": "concurrency_spdlog_errors",
+    "binary": ":concurrency_spdlog_errors_instrumented",
+    "discovery": ":concurrency_spdlog_errors_native",
+    "framework": "catch2",
+    "case_filter": "async_error_handler*",
+    "sources": [
+      "tests/test_errors.cpp"
+    ],
+    "source_review": "Original async pool, periodic-worker or MDC thread-isolation cases. Every original section, worker and work/timing bound is retained; native controls must report actual successful worker creation.",
+    "native_cases": 2,
+    "native_case_names": [
+      "async_error_handler",
+      "async_error_handler2"
+    ],
+    "native_worker_creations": {
+      "async_error_handler": 2,
+      "async_error_handler2": 2
+    },
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  },
+  {
+    "repository": "spdlog",
+    "name": "concurrency_spdlog_misc",
+    "binary": ":concurrency_spdlog_misc_instrumented",
+    "discovery": ":concurrency_spdlog_misc_native",
+    "framework": "catch2",
+    "case_filter": "periodic flush,clone async",
+    "sources": [
+      "tests/test_misc.cpp"
+    ],
+    "source_review": "Original async pool, periodic-worker or MDC thread-isolation cases. Every original section, worker and work/timing bound is retained; native controls must report actual successful worker creation.",
+    "native_cases": 2,
+    "native_case_names": [
+      "clone async",
+      "periodic flush"
+    ],
+    "native_worker_creations": {
+      "clone async": 1,
+      "periodic flush": 1
+    },
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  },
+  {
+    "repository": "spdlog",
+    "name": "concurrency_spdlog_dup_filter",
+    "binary": ":concurrency_spdlog_dup_filter_instrumented",
+    "discovery": ":concurrency_spdlog_dup_filter_native",
+    "framework": "catch2",
+    "case_filter": "dup_filter_summary_uses_event_time",
+    "sources": [
+      "tests/test_dup_filter.cpp"
+    ],
+    "source_review": "Original async pool, periodic-worker or MDC thread-isolation cases. Every original section, worker and work/timing bound is retained; native controls must report actual successful worker creation.",
+    "native_cases": 1,
+    "native_case_names": [
+      "dup_filter_summary_uses_event_time"
+    ],
+    "native_worker_creations": {
+      "dup_filter_summary_uses_event_time": 1
+    },
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  },
+  {
+    "repository": "spdlog",
+    "name": "concurrency_spdlog_registry",
+    "binary": ":concurrency_spdlog_registry_instrumented",
+    "discovery": ":concurrency_spdlog_registry_native",
+    "framework": "catch2",
+    "case_filter": "disable automatic registration",
+    "sources": [
+      "tests/test_registry.cpp"
+    ],
+    "source_review": "Original async pool, periodic-worker or MDC thread-isolation cases. Every original section, worker and work/timing bound is retained; native controls must report actual successful worker creation.",
+    "native_cases": 1,
+    "native_case_names": [
+      "disable automatic registration"
+    ],
+    "native_worker_creations": {
+      "disable automatic registration": 1
+    },
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  },
+  {
+    "repository": "spdlog",
+    "name": "concurrency_spdlog_pattern_formatter",
+    "binary": ":concurrency_spdlog_pattern_formatter_instrumented",
+    "discovery": ":concurrency_spdlog_pattern_formatter_native",
+    "framework": "catch2",
+    "case_filter": "mdc different threads,mdc context is created lazily",
+    "sources": [
+      "tests/test_pattern_formatter.cpp"
+    ],
+    "source_review": "Original async pool, periodic-worker or MDC thread-isolation cases. Every original section, worker and work/timing bound is retained; native controls must report actual successful worker creation.",
+    "native_cases": 2,
+    "native_case_names": [
+      "mdc context is created lazily",
+      "mdc different threads"
+    ],
+    "native_worker_creations": {
+      "mdc context is created lazily": 2,
+      "mdc different threads": 2
+    },
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  }
+]

@@ -1,0 +1,9 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/boost/**/*.hpp"]),
+    includes = ["include"],
+)
+
+exports_files(["test/test_threading.cpp"])

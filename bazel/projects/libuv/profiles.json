@@ -1,0 +1,35 @@
+[
+  {
+    "repository": "libuv",
+    "name": "concurrency_libuv_threads_remaining",
+    "binary": ":libuv_threads_instrumented",
+    "discovery": ":libuv_threads_discovery",
+    "framework": "gtest",
+    "case_filter": "Libuv.threadpool_multiple_event_loops:Libuv.thread_stack_size:Libuv.thread_stack_size_explicit:Libuv.thread_detach:Libuv.condvar_3:Libuv.condvar_4",
+    "sources": [
+      "test/test-thread.c",
+      "test/test-condvar.c"
+    ],
+    "source_review": "All remaining worker-creating cases in the existing six-file adapter. Serial timeout-only condvar_5 and semaphore_1 are excluded. Other libuv fixture/network files still need integration.",
+    "shard_count": 2,
+    "native_cases": 6,
+    "rounds": 1,
+    "execution_timeout": 60,
+    "native_case_names": [
+      "Libuv.threadpool_multiple_event_loops",
+      "Libuv.thread_stack_size",
+      "Libuv.thread_stack_size_explicit",
+      "Libuv.thread_detach",
+      "Libuv.condvar_3",
+      "Libuv.condvar_4"
+    ],
+    "native_worker_creations": {
+      "Libuv.threadpool_multiple_event_loops": 12,
+      "Libuv.thread_stack_size": 1,
+      "Libuv.thread_stack_size_explicit": 7,
+      "Libuv.thread_detach": 1,
+      "Libuv.condvar_3": 1,
+      "Libuv.condvar_4": 1
+    }
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "repository": "highway",
+    "name": "concurrency_highway_pool_remaining",
+    "binary": ":highway_thread_pool_instrumented",
+    "discovery": ":highway_thread_pool_discovery",
+    "framework": "gtest",
+    "case_filter": "ThreadPoolTest.TestPool:ThreadPoolTest.TestWaitMode",
+    "sources": [
+      "hwy/contrib/thread_pool/thread_pool_test.cc"
+    ],
+    "source_review": "The two remaining threaded pool cases. Coprime/permutation/task-distribution model checks are serial and excluded; TestSmallAssignments/Counter/Waiter remain in the existing profile.",
+    "shard_count": 1,
+    "native_cases": 2,
+    "rounds": 1,
+    "execution_timeout": 60,
+    "native_case_names": [
+      "ThreadPoolTest.TestPool",
+      "ThreadPoolTest.TestWaitMode"
+    ],
+    "native_worker_creations": {
+      "ThreadPoolTest.TestPool": 9,
+      "ThreadPoolTest.TestWaitMode": 9
+    }
+  }
+]

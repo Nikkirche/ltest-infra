@@ -1,0 +1,21 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/**/*.hpp", "test/unit/binlog/*.hpp"]) + glob(["test/doctest/**/*.h"]),
+    includes = ["include", "test", "test/unit/binlog"],
+    defines = ["DOCTEST_CONFIG_NO_POSIX_SIGNALS"],
+)
+
+exports_files([
+    "test/unit/UnitTest.cpp",
+    "test/unit/binlog/TestQueue.cpp",
+    "test/unit/binlog/TestSession.cpp",
+    "test/unit/binlog/TestSessionWriter.cpp",
+    "test/unit/binlog/test_utils.cpp",
+])
+
+filegroup(
+    name = "sources",
+    srcs = glob(["include/**/*.cpp"]),
+)

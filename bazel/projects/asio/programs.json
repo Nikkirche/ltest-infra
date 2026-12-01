@@ -1,0 +1,95 @@
+[
+  {
+    "name": "concurrency_asio_strand",
+    "srcs": [
+      "@asio//:asio/src/tests/unit/strand.cpp"
+    ],
+    "deps": [
+      "@asio//:concurrency_headers"
+    ]
+  },
+  {
+    "name": "concurrency_asio_io_context_strand",
+    "srcs": [
+      "@asio//:asio/src/tests/unit/io_context_strand.cpp"
+    ],
+    "deps": [
+      "@asio//:concurrency_headers"
+    ]
+  },
+  {
+    "name": "concurrency_asio_io_context",
+    "srcs": [
+      "@asio//:asio/src/tests/unit/io_context.cpp"
+    ],
+    "deps": [
+      "@asio//:concurrency_headers"
+    ]
+  },
+  {
+    "name": "concurrency_asio_deadline_timer",
+    "srcs": [
+      "@asio//:asio/src/tests/unit/deadline_timer.cpp"
+    ],
+    "deps": [
+      "@asio//:concurrency_headers"
+    ],
+    "copts": [
+      "-DASIO_HAS_BOOST_DATE_TIME=1"
+    ]
+  },
+  {
+    "name": "concurrency_asio_system_timer",
+    "srcs": [
+      "@asio//:asio/src/tests/unit/system_timer.cpp"
+    ],
+    "deps": [
+      "@asio//:concurrency_headers"
+    ]
+  },
+  {
+    "name": "concurrency_asio_any_completion_executor",
+    "srcs": [
+      "@asio//:asio/src/tests/unit/any_completion_executor.cpp"
+    ],
+    "deps": [
+      "@asio//:concurrency_headers"
+    ]
+  },
+  {
+    "name": "concurrency_asio_any_io_executor",
+    "srcs": [
+      "@asio//:asio/src/tests/unit/any_io_executor.cpp"
+    ],
+    "deps": [
+      "@asio//:concurrency_headers"
+    ]
+  },
+  {
+    "name": "concurrency_asio_any_completion_handler",
+    "srcs": [
+      "@asio//:asio/src/tests/unit/any_completion_handler.cpp"
+    ],
+    "deps": [
+      "@asio//:concurrency_headers"
+    ]
+  },
+  {
+    "name": "concurrency_asio_trampoline",
+    "srcs": [
+      "@asio//:asio/src/tests/unit/trampoline.cpp"
+    ],
+    "deps": [
+      "@asio//:concurrency_headers"
+    ]
+  },
+  {
+    "name": "concurrency_asio_eager",
+    "srcs": [
+      "@asio//:asio/src/tests/unit/eager.cpp"
+    ],
+    "deps": [
+      "@asio//:concurrency_headers"
+    ]
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "repository": "tinycthread",
+    "name": "concurrency_tinycthread_mutex_locking",
+    "binary": ":tinycthread_functional_instrumented",
+    "discovery": ":concurrency_tinycthread_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "test/test.c",
+      "source/tinycthread.c"
+    ],
+    "source_review": "Original previously omitted worker-creating TinyCThread case selected through its upstream CLI. All original workers, iterations and assertions preserved; serial sleep/time cases excluded.",
+    "app_args": [
+      "-s",
+      "1729",
+      "mutex-locking"
+    ],
+    "native_cases": 1,
+    "native_case_names": [
+      "tinycthread_functional_instrumented"
+    ],
+    "native_worker_creations": {
+      "concurrency_tinycthread_native": 128
+    },
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  },
+  {
+    "repository": "tinycthread",
+    "name": "concurrency_tinycthread_mutex_recursive",
+    "binary": ":tinycthread_functional_instrumented",
+    "discovery": ":concurrency_tinycthread_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "test/test.c",
+      "source/tinycthread.c"
+    ],
+    "source_review": "Original previously omitted worker-creating TinyCThread case selected through its upstream CLI. All original workers, iterations and assertions preserved; serial sleep/time cases excluded.",
+    "app_args": [
+      "-s",
+      "1729",
+      "mutex-recursive"
+    ],
+    "native_cases": 1,
+    "native_case_names": [
+      "tinycthread_functional_instrumented"
+    ],
+    "native_worker_creations": {
+      "concurrency_tinycthread_native": 128
+    },
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  },
+  {
+    "repository": "tinycthread",
+    "name": "concurrency_tinycthread_mutex_timed",
+    "binary": ":tinycthread_functional_instrumented",
+    "discovery": ":concurrency_tinycthread_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "test/test.c",
+      "source/tinycthread.c"
+    ],
+    "source_review": "Original previously omitted worker-creating TinyCThread case selected through its upstream CLI. All original workers, iterations and assertions preserved; serial sleep/time cases excluded.",
+    "app_args": [
+      "-s",
+      "1729",
+      "mutex-timed"
+    ],
+    "native_cases": 1,
+    "native_case_names": [
+      "tinycthread_functional_instrumented"
+    ],
+    "native_worker_creations": {
+      "concurrency_tinycthread_native": 1
+    },
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  },
+  {
+    "repository": "tinycthread",
+    "name": "concurrency_tinycthread_once",
+    "binary": ":tinycthread_functional_instrumented",
+    "discovery": ":concurrency_tinycthread_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "test/test.c",
+      "source/tinycthread.c"
+    ],
+    "source_review": "Original previously omitted worker-creating TinyCThread case selected through its upstream CLI. All original workers, iterations and assertions preserved; serial sleep/time cases excluded.",
+    "app_args": [
+      "-s",
+      "1729",
+      "once"
+    ],
+    "native_cases": 1,
+    "native_case_names": [
+      "tinycthread_functional_instrumented"
+    ],
+    "native_worker_creations": {
+      "concurrency_tinycthread_native": 16
+    },
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  },
+  {
+    "repository": "tinycthread",
+    "name": "concurrency_tinycthread_thread_exit",
+    "binary": ":tinycthread_functional_instrumented",
+    "discovery": ":concurrency_tinycthread_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "test/test.c",
+      "source/tinycthread.c"
+    ],
+    "source_review": "Original previously omitted worker-creating TinyCThread case selected through its upstream CLI. All original workers, iterations and assertions preserved; serial sleep/time cases excluded.",
+    "app_args": [
+      "-s",
+      "1729",
+      "thread-exit"
+    ],
+    "native_cases": 1,
+    "native_case_names": [
+      "tinycthread_functional_instrumented"
+    ],
+    "native_worker_creations": {
+      "concurrency_tinycthread_native": 1
+    },
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  }
+]

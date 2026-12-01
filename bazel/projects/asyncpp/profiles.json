@@ -1,0 +1,26 @@
+[
+  {
+    "repository": "asyncpp",
+    "name": "concurrency_asyncpp_pool",
+    "binary": ":asyncpp_mutex_instrumented",
+    "discovery": ":asyncpp_mutex_discovery",
+    "framework": "gtest",
+    "case_filter": "ASYNCPP.ThreadPoolResize:ASYNCPP.ThreadPool",
+    "sources": [
+      "test/thread_pool.cpp"
+    ],
+    "source_review": "Both original pool/resize programs, currently manual only; original worker counts, bounds and assertions unchanged.",
+    "native_cases": 2,
+    "native_case_names": [
+      "ASYNCPP.ThreadPoolResize",
+      "ASYNCPP.ThreadPool"
+    ],
+    "native_worker_counts": [
+      64,
+      16
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  }
+]

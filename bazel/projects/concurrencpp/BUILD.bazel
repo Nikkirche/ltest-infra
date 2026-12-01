@@ -1,0 +1,39 @@
+# The overlay describes the external archive; targets are registered at //:.
+exports_files(["upstream.BUILD.bazel"])
+
+# Consumer bridges and project tools used by the root registrations.
+exports_files(
+    [
+        "adapters/concurrencpp_steps.json",
+        "adapters/concurrency_concurrencpp_async_condition_variable.cpp",
+        "adapters/concurrency_concurrencpp_async_lock.cpp",
+        "adapters/concurrency_concurrencpp_coroutine.cpp",
+        "adapters/concurrency_concurrencpp_coroutine_promise.cpp",
+        "adapters/concurrency_concurrencpp_generator.cpp",
+        "adapters/concurrency_concurrencpp_inline_executor.cpp",
+        "adapters/concurrency_concurrencpp_lazy_result.cpp",
+        "adapters/concurrency_concurrencpp_make_result.cpp",
+        "adapters/concurrency_concurrencpp_manual_executor.cpp",
+        "adapters/concurrency_concurrencpp_result.cpp",
+        "adapters/concurrency_concurrencpp_result_promise.cpp",
+        "adapters/concurrency_concurrencpp_result_resolve_await.cpp",
+        "adapters/concurrency_concurrencpp_resume_on.cpp",
+        "adapters/concurrency_concurrencpp_runtime.cpp",
+        "adapters/concurrency_concurrencpp_scoped_async_lock.cpp",
+        "adapters/concurrency_concurrencpp_shared_result.cpp",
+        "adapters/concurrency_concurrencpp_shared_result_await.cpp",
+        "adapters/concurrency_concurrencpp_shared_result_resolve.cpp",
+        "adapters/concurrency_concurrencpp_task.cpp",
+        "adapters/concurrency_concurrencpp_thread_executor.cpp",
+        "adapters/concurrency_concurrencpp_thread_pool_executor.cpp",
+        "adapters/concurrency_concurrencpp_timer.cpp",
+        "adapters/concurrency_concurrencpp_timer_queue.cpp",
+        "adapters/concurrency_concurrencpp_when_all.cpp",
+        "adapters/concurrency_concurrencpp_when_any.cpp",
+        "adapters/concurrency_concurrencpp_worker_thread_executor.cpp",
+    ],
+    visibility = [
+        "//:__pkg__",
+        "//rules:__pkg__",
+    ],
+)

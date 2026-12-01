@@ -1,0 +1,31 @@
+[
+  {
+    "repository": "cereal",
+    "name": "concurrency_cereal_versioning",
+    "binary": ":cereal_versioning_instrumented",
+    "discovery": ":cereal_versioning_discovery",
+    "framework": "doctest",
+    "case_filter": "*versioning_threading",
+    "sources": [
+      "unittests/versioning.cpp"
+    ],
+    "source_review": "All four original binary/portable/XML/JSON concurrent version-registry cases, each preserving 100 native workers.",
+    "app_args": [],
+    "shard_count": 1,
+    "native_cases": 4,
+    "rounds": 1,
+    "execution_timeout": 60,
+    "native_case_names": [
+      "binary_versioning_threading",
+      "json_versioning_threading",
+      "portable_binary_versioning_threading",
+      "xml_versioning_threading"
+    ],
+    "native_worker_creations": {
+      "binary_versioning_threading": 100,
+      "json_versioning_threading": 100,
+      "portable_binary_versioning_threading": 100,
+      "xml_versioning_threading": 100
+    }
+  }
+]

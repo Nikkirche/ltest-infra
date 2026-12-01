@@ -1,0 +1,30 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["hwy/**/*.h"]),
+    includes = ["."],
+    defines = ["HWY_TEST_STANDALONE=0", "HWY_AUTOTUNE_STDSORT=1"],
+)
+
+filegroup(
+    name = "sources",
+    srcs = [
+        "hwy/abort.cc",
+        "hwy/aligned_allocator.cc",
+        "hwy/nanobenchmark.cc",
+        "hwy/os_rng.cc",
+        "hwy/per_target.cc",
+        "hwy/perf_counters.cc",
+        "hwy/print.cc",
+        "hwy/profiler.cc",
+        "hwy/stats.cc",
+        "hwy/targets.cc",
+        "hwy/timer.cc",
+        "hwy/contrib/thread_pool/thread_pool.cc",
+        "hwy/contrib/thread_pool/topology.cc",
+        "hwy/tests/test_util.cc",
+    ],
+)
+
+exports_files(["hwy/contrib/thread_pool/thread_pool_test.cc"])

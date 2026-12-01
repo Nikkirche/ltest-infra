@@ -1,0 +1,17 @@
+package(default_visibility = ["//visibility:public"])
+
+genrule(
+    name = "platform",
+    outs = ["generated/platform.hpp"],
+    cmd = "printf '#pragma once\\n#define ZMQ_HAVE_LINUX 1\\n#define ZMQ_HAVE_STDINT_H 1\\n#define ZMQ_HAVE_CXX11 1\\n#define ZMQ_HAVE_NOEXCEPT 1\\n' > $@",
+)
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.hh", "**/*.hxx", "**/*.ipp", "**/*.inl", "**/*.inc", "**/*.tcc", "**/*.c"]) + [":platform"],
+    includes = ["include", "src", "external/unity", "generated"],
+    defines = ["ZMQ_CUSTOM_PLATFORM_HPP", "ZMQ_USE_CV_IMPL_STL11", "ZMQ_HAVE_CLOCK_GETTIME", "HAVE_POSIX_MEMALIGN=1"],
+    linkopts = [],
+)
+
+exports_files(["tests/test_atomics.cpp", "src/zmq_utils.cpp", "src/err.cpp", "src/clock.cpp", "src/thread.cpp", "external/unity/unity.c"])

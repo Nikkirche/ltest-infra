@@ -1,0 +1,11 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.hh", "**/*.hxx", "**/*.ipp", "**/*.inl", "**/*.inc", "**/*.tcc", "**/*.c"]),
+    includes = ["include", "test/TestUtilities"],
+    defines = ["SFML_STATIC"],
+    linkopts = ["-Wl,--gc-sections"],
+)
+
+exports_files(["test/System/Angle.test.cpp", "test/TestUtilities/SystemUtil.cpp"])

@@ -1,0 +1,263 @@
+[
+  {
+    "repository": "asio",
+    "name": "concurrency_asio_strand",
+    "binary": ":concurrency_asio_strand_instrumented",
+    "discovery": ":concurrency_asio_strand_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "asio/src/tests/unit/strand.cpp"
+    ],
+    "source_review": "Complete original standalone unit driver exercising executor/event-loop worker threads and handler/timer sequencing. Original ASIO_CHECK assertions, thread counts, waits and all internal cases retained; one whole driver counts one JUnit group, including its embedded serial/compile-only checks. Native controls must actually create workers and finish the original error-count harness. Socket/process integration requires separate source review.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_asio_strand_instrumented"
+    ],
+    "native_worker_counts": [
+      2
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1,
+    "completion_markers": [
+      "No errors detected.",
+      "strand test suite ends"
+    ]
+  },
+  {
+    "repository": "asio",
+    "name": "concurrency_asio_io_context_strand",
+    "binary": ":concurrency_asio_io_context_strand_instrumented",
+    "discovery": ":concurrency_asio_io_context_strand_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "asio/src/tests/unit/io_context_strand.cpp"
+    ],
+    "source_review": "Complete original standalone unit driver exercising executor/event-loop worker threads and handler/timer sequencing. Original ASIO_CHECK assertions, thread counts, waits and all internal cases retained; one whole driver counts one JUnit group, including its embedded serial/compile-only checks. Native controls must actually create workers and finish the original error-count harness. Socket/process integration requires separate source review.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_asio_io_context_strand_instrumented"
+    ],
+    "native_worker_counts": [
+      2
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1,
+    "completion_markers": [
+      "No errors detected.",
+      "strand test suite ends"
+    ]
+  },
+  {
+    "repository": "asio",
+    "name": "concurrency_asio_io_context",
+    "binary": ":concurrency_asio_io_context_instrumented",
+    "discovery": ":concurrency_asio_io_context_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "asio/src/tests/unit/io_context.cpp"
+    ],
+    "source_review": "Complete original standalone unit driver exercising executor/event-loop worker threads and handler/timer sequencing. Original ASIO_CHECK assertions, thread counts, waits and all internal cases retained; one whole driver counts one JUnit group, including its embedded serial/compile-only checks. Native controls must actually create workers and finish the original error-count harness. Socket/process integration requires separate source review.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_asio_io_context_instrumented"
+    ],
+    "native_worker_counts": [
+      2
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1,
+    "completion_markers": [
+      "No errors detected.",
+      "io_context test suite ends"
+    ]
+  },
+  {
+    "repository": "asio",
+    "name": "concurrency_asio_system_timer",
+    "binary": ":concurrency_asio_system_timer_instrumented",
+    "discovery": ":concurrency_asio_system_timer_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "asio/src/tests/unit/system_timer.cpp"
+    ],
+    "source_review": "Complete original standalone unit driver exercising executor/event-loop worker threads and handler/timer sequencing. Original ASIO_CHECK assertions, thread counts, waits and all internal cases retained; one whole driver counts one JUnit group, including its embedded serial/compile-only checks. Native controls must actually create workers and finish the original error-count harness. Socket/process integration requires separate source review.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_asio_system_timer_instrumented"
+    ],
+    "native_worker_counts": [
+      1
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1,
+    "completion_markers": [
+      "No errors detected.",
+      "system_timer test suite ends"
+    ]
+  },
+  {
+    "repository": "asio",
+    "name": "concurrency_asio_any_completion_executor",
+    "binary": ":concurrency_asio_any_completion_executor_instrumented",
+    "discovery": ":concurrency_asio_any_completion_executor_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "asio/src/tests/unit/any_completion_executor.cpp"
+    ],
+    "source_review": "Complete original standalone unit driver exercising executor/event-loop worker threads and handler/timer sequencing. Original ASIO_CHECK assertions, thread counts, waits and all internal cases retained; one whole driver counts one JUnit group, including its embedded serial/compile-only checks. Native controls must actually create workers and finish the original error-count harness. Socket/process integration requires separate source review.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_asio_any_completion_executor_instrumented"
+    ],
+    "native_worker_counts": [
+      7
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1,
+    "completion_markers": [
+      "No errors detected.",
+      "any_completion_executor test suite ends"
+    ]
+  },
+  {
+    "repository": "asio",
+    "name": "concurrency_asio_any_io_executor",
+    "binary": ":concurrency_asio_any_io_executor_instrumented",
+    "discovery": ":concurrency_asio_any_io_executor_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "asio/src/tests/unit/any_io_executor.cpp"
+    ],
+    "source_review": "Complete original standalone unit driver exercising executor/event-loop worker threads and handler/timer sequencing. Original ASIO_CHECK assertions, thread counts, waits and all internal cases retained; one whole driver counts one JUnit group, including its embedded serial/compile-only checks. Native controls must actually create workers and finish the original error-count harness. Socket/process integration requires separate source review.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_asio_any_io_executor_instrumented"
+    ],
+    "native_worker_counts": [
+      7
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1,
+    "completion_markers": [
+      "No errors detected.",
+      "any_io_executor test suite ends"
+    ]
+  },
+  {
+    "repository": "asio",
+    "name": "concurrency_asio_any_completion_handler",
+    "binary": ":concurrency_asio_any_completion_handler_instrumented",
+    "discovery": ":concurrency_asio_any_completion_handler_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "asio/src/tests/unit/any_completion_handler.cpp"
+    ],
+    "source_review": "Complete original standalone unit driver exercising executor/event-loop worker threads and handler/timer sequencing. Original ASIO_CHECK assertions, thread counts, waits and all internal cases retained; one whole driver counts one JUnit group, including its embedded serial/compile-only checks. Native controls must actually create workers and finish the original error-count harness. Socket/process integration requires separate source review.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_asio_any_completion_handler_instrumented"
+    ],
+    "native_worker_counts": [
+      1
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1,
+    "completion_markers": [
+      "No errors detected.",
+      "any_completion_handler test suite ends"
+    ]
+  },
+  {
+    "repository": "asio",
+    "name": "concurrency_asio_trampoline",
+    "binary": ":concurrency_asio_trampoline_instrumented",
+    "discovery": ":concurrency_asio_trampoline_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "asio/src/tests/unit/trampoline.cpp"
+    ],
+    "source_review": "Complete original standalone unit driver exercising executor/event-loop worker threads and handler/timer sequencing. Original ASIO_CHECK assertions, thread counts, waits and all internal cases retained; one whole driver counts one JUnit group, including its embedded serial/compile-only checks. Native controls must actually create workers and finish the original error-count harness. Socket/process integration requires separate source review.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_asio_trampoline_instrumented"
+    ],
+    "native_worker_counts": [
+      1
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1,
+    "completion_markers": [
+      "No errors detected.",
+      "trampoline test suite ends"
+    ]
+  },
+  {
+    "repository": "asio",
+    "name": "concurrency_asio_eager",
+    "binary": ":concurrency_asio_eager_instrumented",
+    "discovery": ":concurrency_asio_eager_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "asio/src/tests/unit/eager.cpp"
+    ],
+    "source_review": "Complete original standalone unit driver exercising executor/event-loop worker threads and handler/timer sequencing. Original ASIO_CHECK assertions, thread counts, waits and all internal cases retained; one whole driver counts one JUnit group, including its embedded serial/compile-only checks. Native controls must actually create workers and finish the original error-count harness. Socket/process integration requires separate source review.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_asio_eager_instrumented"
+    ],
+    "native_worker_counts": [
+      2001
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1,
+    "completion_markers": [
+      "No errors detected.",
+      "eager test suite ends"
+    ]
+  },
+  {
+    "repository": "asio",
+    "name": "concurrency_asio_deadline_timer",
+    "binary": ":concurrency_asio_deadline_timer_instrumented",
+    "discovery": ":concurrency_asio_deadline_timer_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "asio/src/tests/unit/deadline_timer.cpp"
+    ],
+    "source_review": "Complete original standalone unit driver exercising executor/event-loop worker threads and handler/timer sequencing. Original ASIO_CHECK assertions, thread counts, waits and all internal cases retained; one whole driver counts one JUnit group, including its embedded serial/compile-only checks. Native controls must actually create workers and finish the original error-count harness. Socket/process integration requires separate source review. Explicit original ASIO_HAS_BOOST_DATE_TIME mode enables its worker test rather than the standalone default null_test fallback; SDK Boost.DateTime headers are available.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_asio_deadline_timer_instrumented"
+    ],
+    "native_worker_counts": [
+      1
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1,
+    "completion_markers": [
+      "No errors detected.",
+      "deadline_timer_thread_test passed",
+      "deadline_timer test suite ends"
+    ]
+  }
+]

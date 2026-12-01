@@ -1,0 +1,17 @@
+package(default_visibility = ["//visibility:public"])
+
+genrule(
+    name = "config",
+    outs = ["generated/thrift/config.h"],
+    cmd = "printf '#pragma once\\n#define HAVE_INTTYPES_H 1\\n#define HAVE_STDINT_H 1\\n#define HAVE_NETINET_IN_H 1\\n#define HAVE_ARPA_INET_H 1\\n#define HAVE_NETDB_H 1\\n#define HAVE_UNISTD_H 1\\n#define HAVE_SYS_SOCKET_H 1\\n#define HAVE_SYS_TIME_H 1\\n#define HAVE_PTHREAD_H 1\\n#define HAVE_SCHED_H 1\\n' > $@",
+)
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.hh", "**/*.hxx", "**/*.ipp", "**/*.inl", "**/*.inc", "**/*.tcc", "**/*.c"]) + [":config", "lib/cpp/test/TUuidTest.cpp"],
+    includes = ["lib/cpp/src", "generated", "."],
+    defines = [],
+    linkopts = [],
+)
+
+exports_files(["lib/cpp/src/thrift/TUuid.cpp"])

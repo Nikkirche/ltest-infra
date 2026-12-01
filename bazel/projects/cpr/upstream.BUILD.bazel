@@ -1,0 +1,7 @@
+package(default_visibility = ["//visibility:public"])
+genrule(name = "config", outs = ["generated/cpr/cprexport.h"], cmd = "printf '#pragma once\n#define CPR_EXPORT\n#define CPR_NO_EXPORT\n' > $@")
+cc_library(
+    name = "headers", hdrs = glob(["include/cpr/*.h"]) + [":config"],
+    includes = ["include", "generated"], linkopts = ["-pthread"],
+)
+exports_files(["cpr/threadpool.cpp", "cpr/threadpool_builtin.cpp", "cpr/async.cpp", "test/threadpool_tests.cpp"])

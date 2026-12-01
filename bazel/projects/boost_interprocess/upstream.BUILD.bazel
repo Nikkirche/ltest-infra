@@ -1,0 +1,10 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/**/*.hpp", "test/*.hpp"]),
+    includes = ["include"],
+    deps = ["@boost_core//:headers", "@boost_move//:headers"],
+    linkopts = ["-pthread", "-lrt"],
+)
+exports_files(["test/mutex_test.cpp", "test/spin_mutex_test.cpp", "test/semaphore_test.cpp"])

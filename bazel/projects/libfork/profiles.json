@@ -1,0 +1,28 @@
+[
+  {
+    "repository": "libfork",
+    "name": "concurrency_libfork_deque_remaining",
+    "binary": ":libfork_deque_instrumented",
+    "discovery": ":libfork_deque_discovery",
+    "framework": "catch2",
+    "case_filter": "\"Example\",\"Single producer + pop()\\, multiple consumer\",\"Single producer\\, multiple consumer\"",
+    "sources": [
+      "test/source/core/deque.cpp"
+    ],
+    "source_review": "All three remaining original worker cases: original 10000-item example plus both 100000-item native hardware-concurrency multi-consumer regressions. Original push/pop/steal paths and final empty/count assertions preserved; Native filter selects Example plus both multiple-consumer names, and final discovery must match all three exact original names.",
+    "native_cases": 3,
+    "native_case_names": [
+      "Example",
+      "Single producer + pop(), multiple consumer",
+      "Single producer, multiple consumer"
+    ],
+    "native_worker_counts": [
+      2,
+      16,
+      16
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  }
+]

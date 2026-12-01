@@ -1,0 +1,10 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.ipp", "**/*.inc", "**/*.inl", "**/*.c"]),
+    includes = ["include"],
+    defines = ["CSV_ENABLE_THREADS=1"],
+)
+
+exports_files(["tests/test_indexed_task_pool.cpp"])

@@ -1,0 +1,12 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/**/*.h", "src/**/*.h", "src/**/*.c", "test/*.h"]),
+    includes = ["include", "src", "test"],
+    # Match the supported static library without overriding libc allocation.
+    defines = ["MI_STATIC_LIB", "MI_DEBUG=1"],
+    linkopts = ["-pthread", "-lrt"],
+)
+
+exports_files(["src/static.c", "test/test-api.c", "test/test-api-fill.c", "test/test-qsbr.c"])

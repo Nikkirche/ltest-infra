@@ -1,0 +1,85 @@
+[
+  {
+    "name": "concurrency_yamc_basic",
+    "srcs": [
+      "@yamc//:tests/basic_test.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@yamc//:headers",
+      "@googletest//:gtest"
+    ]
+  },
+  {
+    "name": "concurrency_yamc_checked0",
+    "srcs": [
+      "@yamc//:tests/checked_test.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@yamc//:headers",
+      "@googletest//:gtest"
+    ],
+    "copts": [
+      "-DYAMC_CHECKED_CALL_ABORT=0"
+    ]
+  },
+  {
+    "name": "concurrency_yamc_deadlock0",
+    "srcs": [
+      "@yamc//:tests/deadlock_test.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@yamc//:headers",
+      "@googletest//:gtest"
+    ],
+    "copts": [
+      "-DYAMC_CHECKED_CALL_ABORT=0"
+    ]
+  },
+  {
+    "name": "concurrency_yamc_fairness",
+    "srcs": [
+      "@yamc//:tests/fairness_test.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@yamc//:headers",
+      "@googletest//:gtest"
+    ]
+  },
+  {
+    "name": "concurrency_yamc_rwlock",
+    "srcs": [
+      "@yamc//:tests/rwlock_test.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@yamc//:headers",
+      "@googletest//:gtest"
+    ]
+  },
+  {
+    "name": "concurrency_yamc_lock",
+    "srcs": [
+      "@yamc//:tests/lock_test.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@yamc//:headers",
+      "@googletest//:gtest"
+    ]
+  },
+  {
+    "name": "concurrency_yamc_semaphore",
+    "srcs": [
+      "@yamc//:tests/semaphore_test.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@yamc//:headers",
+      "@googletest//:gtest"
+    ]
+  }
+]

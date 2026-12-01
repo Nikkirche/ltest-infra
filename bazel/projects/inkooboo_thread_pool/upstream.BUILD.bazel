@@ -1,0 +1,10 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/thread_pool/*.hpp"]),
+    includes = ["include"],
+    linkopts = ["-pthread"],
+)
+
+exports_files(glob(["tests/*.cpp"]))

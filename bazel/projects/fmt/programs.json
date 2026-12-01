@@ -1,0 +1,40 @@
+[
+  {
+    "name": "concurrency_fmt_os",
+    "srcs": [
+      "@fmt//:test/os-test.cc",
+      "@fmt//:test/test-main.cc",
+      "@fmt//:test/gtest-extra.cc",
+      "@fmt//:test/util.cc"
+    ],
+    "deps": [
+      ":fmt_library",
+      "@googletest//:gmock"
+    ],
+    "native_deps": [
+      ":fmt_native_library",
+      "@googletest//:gmock"
+    ]
+  },
+  {
+    "name": "concurrency_fmt_scan",
+    "srcs": [
+      "@fmt//:test/scan-test.cc",
+      "@fmt//:test/test-main.cc",
+      "@fmt//:test/gtest-extra.cc",
+      "@fmt//:test/util.cc",
+      "@fmt//:src/os.cc"
+    ],
+    "deps": [
+      "@fmt//:headers",
+      "@googletest//:gmock"
+    ],
+    "native_deps": [
+      "@fmt//:headers",
+      "@googletest//:gmock"
+    ],
+    "copts": [
+      "-DFMT_HEADER_ONLY=1"
+    ]
+  }
+]

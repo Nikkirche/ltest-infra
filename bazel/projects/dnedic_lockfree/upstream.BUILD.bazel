@@ -1,0 +1,15 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["lockfree/**/*.hpp"]),
+    includes = ["lockfree"],
+    # The upstream CMake suite exposes this supported workload parameter.
+    defines = [
+        "LOCKFREE_CACHE_COHERENT=1",
+        "LOCKFREE_CACHELINE_LENGTH=64",
+        "TEST_MT_TRANSFER_CNT=64",
+    ],
+)
+
+exports_files(glob(["tests/**/*.cpp"]))

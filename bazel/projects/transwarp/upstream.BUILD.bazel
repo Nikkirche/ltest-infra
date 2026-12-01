@@ -1,0 +1,15 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/*.h", "test/*.h", "test/*.hpp", "examples/*.h"]),
+    includes = ["include"],
+    defines = ["UNITTEST"],
+    linkopts = ["-pthread"],
+)
+
+exports_files(["test/test.cpp", "test/test_executors.cpp", "test/test_schedule.cpp"])
+
+exports_files(["test/test_accept_type.cpp", "test/test_consume_type.cpp", "test/test_exceptions.cpp", "test/test_cancel.cpp", "test/test_for_each.cpp", "test/test_transform.cpp", "test/test_wait_type.cpp"])
+
+exports_files(["test/test_examples.cpp", "examples/basic_with_three_tasks.cpp", "examples/statistical_key_facts.cpp", "examples/benchmark_simple.cpp", "examples/benchmark_statistical.cpp", "examples/single_thread_lock_free.cpp", "examples/wide_graph_with_pool.cpp"])

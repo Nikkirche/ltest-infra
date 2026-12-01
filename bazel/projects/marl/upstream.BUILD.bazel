@@ -1,0 +1,25 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/marl/*.h", "src/*.h"]),
+    includes = ["include", "src"],
+    defines = ["MARL_DEBUG_ENABLED=1"],
+    linkopts = ["-pthread"],
+)
+
+# The native x86-64 fiber switch retains its original assembly implementation.
+cc_library(
+    name = "fiber_switch",
+    srcs = ["src/osfiber_asm_x64.S"],
+    deps = [":headers"],
+)
+
+filegroup(
+    name = "sources",
+    srcs = ["src/debug.cpp", "src/memory.cpp", "src/scheduler.cpp", "src/thread.cpp", "src/trace.cpp", "src/osfiber_x64.c"],
+)
+
+exports_files(["src/marl_test.cpp", "src/event_test.cpp", "src/conditionvariable_test.cpp", "src/waitgroup_test.cpp"])
+
+exports_files(["src/scheduler_test.cpp", "src/pool_test.cpp", "src/dag_test.cpp", "src/parallelize_test.cpp", "src/blockingcall_test.cpp", "src/ticket_test.cpp"])

@@ -1,0 +1,27 @@
+package(default_visibility = ["//visibility:public"])
+
+exports_files(["test/pthreadpool.cc", "test/pthreadpool-cxx.cc"])
+
+filegroup(
+    name = "sources",
+    srcs = [
+        "src/fastpath.c",
+        "src/memory.c",
+        "src/portable-api.c",
+        "src/pthreads.c",
+    ],
+)
+
+cc_library(
+    name = "headers",
+    hdrs = ["include/pthreadpool.h"] + glob(["src/*.h"]),
+    includes = ["include", "src"],
+    defines = [
+        "PTHREADPOOL_NO_DEPRECATED_API=1",
+        "PTHREADPOOL_USE_CPUINFO=0",
+        "PTHREADPOOL_USE_FASTPATH=1",
+        "_GNU_SOURCE=1",
+    ],
+    deps = ["@fxdiv//:headers"],
+    linkopts = ["-pthread"],
+)

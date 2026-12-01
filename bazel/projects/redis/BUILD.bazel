@@ -1,0 +1,14 @@
+# The overlay describes the external archive; targets are registered at //:.
+exports_files(["upstream.BUILD.bazel"])
+
+# Consumer bridges and project tools used by the root registrations.
+exports_files(
+    [
+        "adapters/redis_crc64.c",
+        "internal_groups.json",
+    ],
+    visibility = [
+        "//:__pkg__",
+        "//rules:__pkg__",
+    ],
+)

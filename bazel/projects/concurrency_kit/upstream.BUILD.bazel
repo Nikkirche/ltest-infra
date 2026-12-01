@@ -1,0 +1,22 @@
+package(default_visibility = ["//visibility:public"])
+
+# Configure the upstream template for the Linux x86-64 worker toolchain.
+genrule(
+    name = "config",
+    srcs = ["include/ck_md.h.in"],
+    outs = ["generated/ck_md.h"],
+    cmd = "sed -e 's/@RTM_ENABLE@/CK_MD_RTM_DISABLE/g' -e 's/@LSE_ENABLE@/CK_MD_LSE_DISABLE/g' -e 's/@POINTER_PACK_ENABLE@/CK_MD_POINTER_PACK_DISABLE/g' -e 's/@SSE_DISABLE@/CK_MD_SSE_ENABLE/g' -e 's/@PPC32_LWSYNC_ENABLE@/CK_MD_PPC32_LWSYNC_DISABLE/g' -e 's/@VMA_BITS@/CK_MD_VMA_BITS/g' -e 's/@VMA_BITS_VALUE@/48ULL/g' -e 's/@MM@/CK_MD_TSO/g' -e 's/@DISABLE_DOUBLE@/CK_PR_ENABLE_DOUBLE/g' -e 's/@VERSION@/0.7.2/g' -e 's/@GIT_SHA@/8f0847cfe57b1479d8e63b89028831d94d0e4d26/g' $(location include/ck_md.h.in) >$@",
+)
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/**/*.h", "regressions/**/*.h"]) + [":config"],
+    includes = ["include", "generated"],
+    defines = ["CK_USE_CC_BUILTINS=1", "_GNU_SOURCE"],
+    linkopts = ["-pthread"],
+)
+
+exports_files([
+    "regressions/ck_ring/validate/ck_ring_spsc.c",
+    "src/ck_barrier_centralized.c",
+])

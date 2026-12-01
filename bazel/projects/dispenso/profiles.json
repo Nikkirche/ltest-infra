@@ -1,0 +1,28 @@
+[
+  {
+    "repository": "dispenso",
+    "name": "concurrency_dispenso_rwlock",
+    "binary": ":dispenso_sync_instrumented",
+    "discovery": ":dispenso_sync_discovery",
+    "framework": "gtest",
+    "case_filter": "RWLock.BasicWriterTest:RWLock.HighContentionReaderWriterTest:RWLock.ReaderWriterTest",
+    "sources": [
+      "tests/rw_lock_test.cpp"
+    ],
+    "source_review": "All omitted original worker-creating RWLock writer/contention cases; original threads, loops and checks preserved.",
+    "native_cases": 3,
+    "native_case_names": [
+      "RWLock.BasicWriterTest",
+      "RWLock.HighContentionReaderWriterTest",
+      "RWLock.ReaderWriterTest"
+    ],
+    "native_worker_counts": [
+      2,
+      2,
+      2
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  }
+]

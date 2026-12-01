@@ -1,0 +1,20 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/**/*.hpp", "src/**/*.hpp"]) + ["src/pthread/once_atomic.cpp"],
+    includes = ["include"],
+    defines = ["BOOST_THREAD_USE_LIB=1"],
+    linkopts = ["-lboost_chrono", "-lboost_date_time", "-lboost_atomic", "-pthread"],
+)
+
+filegroup(
+    name = "sources",
+    srcs = ["src/pthread/thread.cpp", "src/pthread/once.cpp", "src/future.cpp"],
+)
+
+exports_files(["test/test_barrier.cpp", "test/test_barrier_void_fct.cpp", "test/test_barrier_size_fct.cpp", "test/test_latch.cpp", "test/test_completion_latch.cpp"])
+
+exports_files(["test/test_thread_exit.cpp", "test/test_thread_id.cpp", "test/test_thread_launching.cpp", "test/test_move_function.cpp"])
+
+exports_files(["test/test_once.cpp"])

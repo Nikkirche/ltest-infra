@@ -1,0 +1,11 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.hh", "**/*.hxx", "**/*.ipp", "**/*.inl", "**/*.inc", "**/*.tcc", "**/*.c"]),
+    includes = ["."],
+    defines = ["HAVE_MPROTECT=1", "HAVE_POSIX_MEMALIGN=1"],
+    linkopts = ["-lrt"],
+)
+
+exports_files(["tests/cls.c", "chan.c", "cr.c", "debug.c", "ip.c", "list.c", "mfork.c", "poller.c", "slist.c", "stack.c", "tcp.c", "timer.c", "udp.c", "unix.c", "dns/dns.c", "file.c", "ssl.c"])

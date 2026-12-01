@@ -1,0 +1,29 @@
+[
+  {
+    "repository": "boost_signals2",
+    "name": "concurrency_boost_signals2_mutex",
+    "binary": ":concurrency_boost_signals2_mutex_instrumented",
+    "discovery": ":concurrency_boost_signals2_mutex_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "test/mutex_test.cpp"
+    ],
+    "source_review": "Original mutex exclusion test plus monitor and helper workers; native Boost.Test engine retained.",
+    "app_args": [
+      "--catch_system_errors=no",
+      "--report_level=short",
+      "--log_level=test_suite"
+    ],
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_boost_signals2_mutex_instrumented"
+    ],
+    "native_worker_creations": {
+      "concurrency_boost_signals2_mutex_native": 5
+    },
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  }
+]

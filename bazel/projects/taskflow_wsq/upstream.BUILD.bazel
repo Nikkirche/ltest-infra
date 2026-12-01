@@ -1,0 +1,10 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = ["wsq.hpp"],
+    includes = ["."],
+    linkopts = ["-pthread"],
+)
+
+exports_files(["unittests/unittest_wsq.cpp"])

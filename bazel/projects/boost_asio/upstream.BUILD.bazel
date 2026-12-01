@@ -1,0 +1,23 @@
+package(
+    default_visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/**/*.hpp", "include/**/*.ipp", "test/*.hpp"]),
+    includes = ["include"],
+    linkopts = ["-pthread"],
+)
+
+exports_files(
+    ["test/thread_pool.cpp"],
+)
+
+exports_files(["test/strand.cpp", "test/io_context.cpp", "test/io_context_strand.cpp"])
+
+cc_library(
+    name = "concurrency_headers",
+    hdrs = glob(["include/**/*.hpp", "include/**/*.ipp", "test/**/*.hpp"]),
+    includes = ["include"],
+    linkopts = ["-pthread"],
+)

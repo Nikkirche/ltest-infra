@@ -1,0 +1,15 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["muduo/base/*.h"]),
+    includes = ["."],
+    linkopts = ["-pthread", "-lrt"],
+)
+
+filegroup(
+    name = "sources",
+    srcs = glob(["muduo/base/*.cc"]),
+)
+
+exports_files(["muduo/base/tests/BlockingQueue_test.cc", "muduo/base/tests/BoundedBlockingQueue_test.cc"])

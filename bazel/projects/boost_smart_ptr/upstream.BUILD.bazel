@@ -1,0 +1,26 @@
+package(default_visibility = ["//visibility:public"])
+
+exports_files([
+    "test/atomic_count_mt_test.cpp",
+    "test/atomic_count_test.cpp",
+    "test/atomic_count_test2.cpp",
+    "test/atomic_sp_test.cpp",
+    "test/lw_thread_test.cpp",
+    "test/sp_atomic_test.cpp",
+    "test/spinlock_try_test.cpp",
+])
+
+exports_files([
+    "test/shared_ptr_mt_test.cpp",
+    "test/weak_ptr_mt_test.cpp",
+    "test/spinlock_mt_test.cpp",
+    "test/spinlock_pool_mt_test.cpp",
+    "extras/test/sp_atomic_mt_test.cpp",
+])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/**/*.hpp"]),
+    includes = ["include"],
+    linkopts = ["-pthread", "-latomic"],
+)

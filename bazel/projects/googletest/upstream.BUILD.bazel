@@ -1,0 +1,27 @@
+package(default_visibility = ["//visibility:public"])
+
+exports_files(["googletest/src/gtest_main.cc", "googletest/test/googletest-port-test.cc"])
+
+cc_library(
+    name = "gtest",
+    srcs = glob(
+        ["googletest/src/*.cc"],
+        exclude = ["googletest/src/gtest-all.cc", "googletest/src/gtest_main.cc"],
+    ),
+    hdrs = glob(["googletest/include/**/*.h", "googletest/src/*.h"]),
+    includes = ["googletest", "googletest/include"],
+    linkopts = ["-pthread"],
+    testonly = True,
+)
+
+cc_library(
+    name = "gmock",
+    srcs = glob(
+        ["googlemock/src/*.cc"],
+        exclude = ["googlemock/src/gmock-all.cc", "googlemock/src/gmock_main.cc"],
+    ),
+    hdrs = glob(["googlemock/include/**/*.h", "googlemock/src/*.h"]),
+    includes = ["googlemock", "googlemock/include"],
+    deps = [":gtest"],
+    testonly = True,
+)

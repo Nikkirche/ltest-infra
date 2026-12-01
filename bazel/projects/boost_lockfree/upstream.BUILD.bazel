@@ -1,0 +1,19 @@
+package(default_visibility = ["//visibility:public"])
+
+exports_files(glob(["test/*stress_test.cpp"]))
+
+exports_files([
+    "test/destructor_test.cpp",
+    "test/freelist_test.cpp",
+    "test/queue_test.cpp",
+    "test/spsc_queue_test.cpp",
+    "test/stack_test.cpp",
+    "test/tagged_ptr_test.cpp",
+])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/**/*.hpp", "test/*.hpp"]),
+    includes = ["include", "test"],
+    linkopts = ["-lboost_thread", "-lboost_atomic", "-lboost_chrono", "-latomic", "-pthread"],
+)

@@ -1,0 +1,36 @@
+[
+  {
+    "name": "concurrency_transwarp_remaining",
+    "srcs": [
+      "frameworks/catch2_main.cpp",
+      "@transwarp//:test/test_accept_type.cpp",
+      "@transwarp//:test/test_consume_type.cpp",
+      "@transwarp//:test/test_exceptions.cpp",
+      "@transwarp//:test/test_cancel.cpp",
+      "@transwarp//:test/test_for_each.cpp",
+      "@transwarp//:test/test_transform.cpp",
+      "@transwarp//:test/test_wait_type.cpp"
+    ],
+    "deps": [
+      "@transwarp//:headers",
+      "@catch2//:catch2"
+    ]
+  },
+  {
+    "name": "concurrency_transwarp_examples",
+    "srcs": [
+      "frameworks/catch2_main.cpp",
+      "@transwarp//:test/test_examples.cpp",
+      "@transwarp//:examples/basic_with_three_tasks.cpp",
+      "@transwarp//:examples/statistical_key_facts.cpp",
+      "@transwarp//:examples/benchmark_simple.cpp",
+      "@transwarp//:examples/benchmark_statistical.cpp",
+      "@transwarp//:examples/single_thread_lock_free.cpp",
+      "@transwarp//:examples/wide_graph_with_pool.cpp"
+    ],
+    "deps": [
+      "@transwarp//:headers",
+      "@catch2//:catch2"
+    ]
+  }
+]

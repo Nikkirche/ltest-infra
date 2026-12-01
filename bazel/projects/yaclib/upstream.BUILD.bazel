@@ -1,0 +1,29 @@
+package(default_visibility = ["//visibility:public"])
+
+# Match the upstream normal build: no fault injection, coroutines or sanitizers.
+genrule(
+    name = "config",
+    srcs = ["src/config.hpp.in"],
+    outs = ["generated/yaclib/config.hpp"],
+    cmd = "sed -e 's/$${YACLIB_SYMMETRIC_TRANSFER}/1/g' -e 's/$${YACLIB_FINAL_SUSPEND_TRANSFER}/1/g' -e 's/$${YACLIB_[A-Z_]*}/0/g' $(location src/config.hpp.in) >$@",
+)
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/**", "src/**/*.hpp", "test/util/*.hpp"]) + [":config"],
+    includes = ["include", "generated", "src", "test"],
+    defines = ["YACLIB_CXX_STANDARD=20", "YACLIB_CI_SLOWDOWN=1", "YACLIB_LOG_DEBUG", "YACLIB_LOG_WARN"],
+    linkopts = ["-pthread"],
+)
+
+filegroup(
+    name = "sources",
+    srcs = glob(["src/**/*.cpp"], exclude = ["src/coro/**", "src/fault/**"]) + [
+        "src/fault/util.cpp",
+        "src/fault/config.cpp",
+        "src/fault/inject.cpp",
+        "src/fault/injector.cpp",
+    ],
+)
+
+exports_files(["test/test.cpp", "test/unit/runtime/fair_thread_pool.cpp", "test/unit/exe/strand.cpp"])

@@ -1,0 +1,74 @@
+[
+  {
+    "name": "concurrency_spdlog_backtrace",
+    "srcs": [
+      "@spdlog//:tests/test_backtrace.cpp",
+      "@spdlog//:tests/utils.cpp",
+      "frameworks/catch2_main.cpp"
+    ],
+    "deps": [
+      "@spdlog//:headers",
+      "@catch2//:catch2"
+    ]
+  },
+  {
+    "name": "concurrency_spdlog_errors",
+    "srcs": [
+      "@spdlog//:tests/test_errors.cpp",
+      "@spdlog//:tests/utils.cpp",
+      "frameworks/catch2_main.cpp"
+    ],
+    "deps": [
+      "@spdlog//:headers",
+      "@catch2//:catch2"
+    ]
+  },
+  {
+    "name": "concurrency_spdlog_misc",
+    "srcs": [
+      "@spdlog//:tests/test_misc.cpp",
+      "@spdlog//:tests/utils.cpp",
+      "frameworks/catch2_main.cpp"
+    ],
+    "deps": [
+      "@spdlog//:headers",
+      "@catch2//:catch2"
+    ]
+  },
+  {
+    "name": "concurrency_spdlog_dup_filter",
+    "srcs": [
+      "@spdlog//:tests/test_dup_filter.cpp",
+      "@spdlog//:tests/utils.cpp",
+      "frameworks/catch2_main.cpp"
+    ],
+    "deps": [
+      "@spdlog//:headers",
+      "@catch2//:catch2"
+    ]
+  },
+  {
+    "name": "concurrency_spdlog_registry",
+    "srcs": [
+      "@spdlog//:tests/test_registry.cpp",
+      "@spdlog//:tests/utils.cpp",
+      "frameworks/catch2_main.cpp"
+    ],
+    "deps": [
+      "@spdlog//:headers",
+      "@catch2//:catch2"
+    ]
+  },
+  {
+    "name": "concurrency_spdlog_pattern_formatter",
+    "srcs": [
+      "@spdlog//:tests/test_pattern_formatter.cpp",
+      "@spdlog//:tests/utils.cpp",
+      "frameworks/catch2_main.cpp"
+    ],
+    "deps": [
+      "@spdlog//:headers",
+      "@catch2//:catch2"
+    ]
+  }
+]

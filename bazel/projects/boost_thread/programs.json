@@ -1,0 +1,62 @@
+[
+  {
+    "name": "concurrency_boost_thread_thread_exit",
+    "srcs": [
+      "@boost_thread//:test/test_thread_exit.cpp",
+      "frameworks/boost_test_main.cpp"
+    ],
+    "deps": [
+      ":boost_thread_library",
+      ":boost_test_runtime"
+    ],
+    "native_deps": [
+      ":boost_thread_native_library",
+      ":boost_test_runtime"
+    ]
+  },
+  {
+    "name": "concurrency_boost_thread_thread_id",
+    "srcs": [
+      "@boost_thread//:test/test_thread_id.cpp",
+      "frameworks/boost_test_main.cpp"
+    ],
+    "deps": [
+      ":boost_thread_library",
+      ":boost_test_runtime"
+    ],
+    "native_deps": [
+      ":boost_thread_native_library",
+      ":boost_test_runtime"
+    ]
+  },
+  {
+    "name": "concurrency_boost_thread_thread_launching",
+    "srcs": [
+      "@boost_thread//:test/test_thread_launching.cpp",
+      "frameworks/boost_test_main.cpp"
+    ],
+    "deps": [
+      ":boost_thread_library",
+      ":boost_test_runtime"
+    ],
+    "native_deps": [
+      ":boost_thread_native_library",
+      ":boost_test_runtime"
+    ]
+  },
+  {
+    "name": "concurrency_boost_thread_move_function",
+    "srcs": [
+      "@boost_thread//:test/test_move_function.cpp",
+      "frameworks/boost_test_main.cpp"
+    ],
+    "deps": [
+      ":boost_thread_library",
+      ":boost_test_runtime"
+    ],
+    "native_deps": [
+      ":boost_thread_native_library",
+      ":boost_test_runtime"
+    ]
+  }
+]

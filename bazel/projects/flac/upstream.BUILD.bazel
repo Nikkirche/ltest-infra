@@ -1,0 +1,17 @@
+package(default_visibility = ["//visibility:public"])
+
+genrule(
+    name = "config",
+    outs = ["generated/config.h"],
+    cmd = "printf '#pragma once\\n#define PACKAGE_VERSION \"1.5.0\"\\n' > $@",
+)
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.hh", "**/*.hxx", "**/*.ipp", "**/*.inl", "**/*.inc", "**/*.tcc", "**/*.c"]) + [":config"],
+    includes = ["include", "src/libFLAC/include", "generated"],
+    defines = ["HAVE_INTTYPES_H=1", "HAVE_CONFIG_H=1"],
+    linkopts = [],
+)
+
+exports_files(["src/test_libFLAC/format.c", "src/libFLAC/format.c"])

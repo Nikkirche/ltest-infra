@@ -1,0 +1,68 @@
+[
+  {
+    "repository": "jthread",
+    "name": "concurrency_jthread_jthread1",
+    "binary": ":jthread_jthread1_instrumented",
+    "discovery": ":jthread_jthread1_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "source/test_jthread1.cpp"
+    ],
+    "source_review": "Whole original assertion harness, preserving the pre-standard C++17 implementation, stop requests, callbacks, workers and real-time wait intervals. Currently available only as manual/build-only coverage.",
+    "native_cases": 1,
+    "native_case_names": [
+      "jthread_jthread1_instrumented"
+    ],
+    "native_worker_creations": {
+      "jthread_jthread1_native": 9
+    },
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  },
+  {
+    "repository": "jthread",
+    "name": "concurrency_jthread_jthread2",
+    "binary": ":jthread_jthread2_instrumented",
+    "discovery": ":jthread_jthread2_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "source/test_jthread2.cpp"
+    ],
+    "source_review": "Whole original assertion harness, preserving the pre-standard C++17 implementation, stop requests, callbacks, workers and real-time wait intervals. Currently available only as manual/build-only coverage.",
+    "native_cases": 1,
+    "native_case_names": [
+      "jthread_jthread2_instrumented"
+    ],
+    "native_worker_creations": {
+      "jthread_jthread2_native": 38
+    },
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  },
+  {
+    "repository": "jthread",
+    "name": "concurrency_jthread_cvcb",
+    "binary": ":jthread_cvcb_instrumented",
+    "discovery": ":jthread_cvcb_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "source/test_cvcb.cpp"
+    ],
+    "source_review": "Whole original assertion harness, preserving the pre-standard C++17 implementation, stop requests, callbacks, workers and real-time wait intervals. Currently available only as manual/build-only coverage.",
+    "native_cases": 1,
+    "native_case_names": [
+      "jthread_cvcb_instrumented"
+    ],
+    "native_worker_creations": {
+      "jthread_cvcb_native": 1
+    },
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  }
+]

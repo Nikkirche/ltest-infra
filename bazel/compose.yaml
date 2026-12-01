@@ -1,0 +1,133 @@
+name: ltest-bazel
+
+# Linux host networking also avoids the bridge TCP issue on the pilot host.
+x-worker: &worker
+  image: ltest-buildfarm:local
+  network_mode: host
+  init: true
+  extra_hosts:
+    - ltest-worker-1:127.0.0.1
+    - ltest-worker-2:127.0.0.1
+  entrypoint: [/opt/java/bin/java, -jar, /app/build_buildfarm/buildfarm-shard-worker_deploy.jar]
+  environment:
+    JAVA_TOOL_OPTIONS: -Xmx512m -XX:ActiveProcessorCount=2
+  volumes:
+    - ./buildfarm.yaml:/etc/buildfarm.yaml:ro
+  depends_on:
+    redis:
+      condition: service_healthy
+    server:
+      condition: service_healthy
+
+services:
+  redis:
+    image: redis:7.2.4
+    network_mode: host
+    command: [redis-server, --bind, 127.0.0.1, --port, '16379', --appendonly, 'yes']
+    volumes:
+      - redis:/data
+    healthcheck:
+      test: [CMD, redis-cli, -p, '16379', ping]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+
+  server:
+    image: bazelbuild/buildfarm-server:2.17.1
+    network_mode: host
+    environment:
+      CONFIG_PATH: /etc/buildfarm.yaml
+      JAVA_TOOL_OPTIONS: -Xmx512m -XX:ActiveProcessorCount=2
+    command: [--prometheus_port=19090]
+    volumes:
+      - ./buildfarm.yaml:/etc/buildfarm.yaml:ro
+    healthcheck:
+      test: [CMD, bash, -c, 'exec 3<>/dev/tcp/127.0.0.1/8980']
+      interval: 2s
+      timeout: 2s
+      retries: 30
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  worker-1:
+    <<: *worker
+    hostname: ltest-worker-1
+    build:
+      context: .
+      dockerfile: Dockerfile
+      additional_contexts:
+        ltest-source: ${LTEST_SOURCE_DIR:-../../LTest}
+      network: host
+    command: [/etc/buildfarm.yaml, --public_name=127.0.0.1:8981, --port=8981, --prometheus_port=19091]
+    healthcheck:
+      test: [CMD, python3, -c, "import socket; socket.create_connection(('127.0.0.1', 8981), 1)"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+    volumes:
+      - ./buildfarm.yaml:/etc/buildfarm.yaml:ro
+      - worker-1:/var/lib/buildfarm
+
+  worker-2:
+    <<: *worker
+    hostname: ltest-worker-2
+    command: [/etc/buildfarm.yaml, --public_name=127.0.0.1:8982, --port=8982, --prometheus_port=19092]
+    healthcheck:
+      test: [CMD, python3, -c, "import socket; socket.create_connection(('127.0.0.1', 8982), 1)"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+    volumes:
+      - ./buildfarm.yaml:/etc/buildfarm.yaml:ro
+      - worker-2:/var/lib/buildfarm
+
+  buildbuddy:
+    image: gcr.io/flame-public/buildbuddy-app-onprem:v2.318.0@sha256:a0bde83fba43ad59be8fa9b2d762ab19e96c986bb0dfd840e15445fc82b92c1f
+    network_mode: host
+    command:
+      - --config_file=/config.yaml
+      - --listen=127.0.0.1
+      - --port=8080
+      - --grpc_port=1985
+      - --monitoring_port=19093
+      - --disable_telemetry=true
+    volumes:
+      - ./buildbuddy.yaml:/config.yaml:ro
+      - buildbuddy:/data
+
+  client:
+    image: ltest-buildfarm:local
+    network_mode: host
+    profiles: [client]
+    depends_on:
+      worker-1:
+        condition: service_healthy
+      worker-2:
+        condition: service_healthy
+      buildbuddy:
+        condition: service_started
+    volumes:
+      - .:/workspace
+      - bazel:/root/.cache/bazel
+
+  allure:
+    image: ltest-allure:local
+    build:
+      context: reporting
+      network: host
+    profiles: [reporting]
+    network_mode: host
+    init: true
+    volumes:
+      - .:/workspace:ro
+      - bazel:/root/.cache/bazel:ro
+      - allure:/reports
+
+volumes:
+  redis:
+  worker-1:
+  worker-2:
+  bazel:
+  buildbuddy:
+  allure:

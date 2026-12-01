@@ -1,0 +1,574 @@
+[
+  {
+    "repository": "concurrencpp",
+    "name": "concurrency_concurrencpp_async_lock",
+    "binary": ":concurrency_concurrencpp_async_lock_instrumented",
+    "discovery": ":concurrency_concurrencpp_async_lock_native",
+    "framework": "gtest",
+    "case_filter": "Concurrencpp_async_lock.Step001:Concurrencpp_async_lock.Step003:Concurrencpp_async_lock.Step004",
+    "sources": [
+      "test/source/tests/async_lock_tests.cpp"
+    ],
+    "source_review": "Independent original tester steps registered through GoogleTest. The generator verifies that original main contains no fixture setup. Original worker/loop counts and all function bodies remain unchanged; only native controls with workers are enabled.",
+    "native_cases": 3,
+    "shard_count": 1,
+    "rounds": 1,
+    "execution_timeout": 60,
+    "native_case_names": [
+      "Concurrencpp_async_lock.Step001",
+      "Concurrencpp_async_lock.Step003",
+      "Concurrencpp_async_lock.Step004"
+    ],
+    "native_worker_creations": {
+      "Concurrencpp_async_lock.Step001": 2,
+      "Concurrencpp_async_lock.Step003": 1,
+      "Concurrencpp_async_lock.Step004": 32
+    }
+  },
+  {
+    "repository": "concurrencpp",
+    "name": "concurrency_concurrencpp_coroutine_promise",
+    "binary": ":concurrency_concurrencpp_coroutine_promise_instrumented",
+    "discovery": ":concurrency_concurrencpp_coroutine_promise_native",
+    "framework": "gtest",
+    "case_filter": "Concurrencpp_coroutine_promise.Step001:Concurrencpp_coroutine_promise.Step002:Concurrencpp_coroutine_promise.Step003:Concurrencpp_coroutine_promise.Step004:Concurrencpp_coroutine_promise.Step005",
+    "sources": [
+      "test/source/tests/coroutine_tests/coroutine_promise_tests.cpp"
+    ],
+    "source_review": "Independent original tester steps registered through GoogleTest. The generator verifies that original main contains no fixture setup. Original worker/loop counts and all function bodies remain unchanged; only native controls with workers are enabled.",
+    "native_cases": 5,
+    "shard_count": 2,
+    "rounds": 1,
+    "execution_timeout": 60,
+    "native_case_names": [
+      "Concurrencpp_coroutine_promise.Step001",
+      "Concurrencpp_coroutine_promise.Step002",
+      "Concurrencpp_coroutine_promise.Step003",
+      "Concurrencpp_coroutine_promise.Step004",
+      "Concurrencpp_coroutine_promise.Step005"
+    ],
+    "native_worker_creations": {
+      "Concurrencpp_coroutine_promise.Step001": 8,
+      "Concurrencpp_coroutine_promise.Step002": 8,
+      "Concurrencpp_coroutine_promise.Step003": 8,
+      "Concurrencpp_coroutine_promise.Step004": 8,
+      "Concurrencpp_coroutine_promise.Step005": 8
+    }
+  },
+  {
+    "repository": "concurrencpp",
+    "name": "concurrency_concurrencpp_coroutine",
+    "binary": ":concurrency_concurrencpp_coroutine_instrumented",
+    "discovery": ":concurrency_concurrencpp_coroutine_native",
+    "framework": "gtest",
+    "case_filter": "Concurrencpp_coroutine.Step001:Concurrencpp_coroutine.Step002:Concurrencpp_coroutine.Step003:Concurrencpp_coroutine.Step004",
+    "sources": [
+      "test/source/tests/coroutine_tests/coroutine_tests.cpp"
+    ],
+    "source_review": "Independent original tester steps registered through GoogleTest. The generator verifies that original main contains no fixture setup. Original worker/loop counts and all function bodies remain unchanged; only native controls with workers are enabled.",
+    "native_cases": 4,
+    "shard_count": 1,
+    "rounds": 1,
+    "execution_timeout": 60,
+    "native_case_names": [
+      "Concurrencpp_coroutine.Step001",
+      "Concurrencpp_coroutine.Step002",
+      "Concurrencpp_coroutine.Step003",
+      "Concurrencpp_coroutine.Step004"
+    ],
+    "native_worker_creations": {
+      "Concurrencpp_coroutine.Step001": 210,
+      "Concurrencpp_coroutine.Step002": 10,
+      "Concurrencpp_coroutine.Step003": 210,
+      "Concurrencpp_coroutine.Step004": 10
+    }
+  },
+  {
+    "repository": "concurrencpp",
+    "name": "concurrency_concurrencpp_manual_executor",
+    "binary": ":concurrency_concurrencpp_manual_executor_instrumented",
+    "discovery": ":concurrency_concurrencpp_manual_executor_native",
+    "framework": "gtest",
+    "case_filter": "Concurrencpp_manual_executor.Step009:Concurrencpp_manual_executor.Step010:Concurrencpp_manual_executor.Step012:Concurrencpp_manual_executor.Step013:Concurrencpp_manual_executor.Step014:Concurrencpp_manual_executor.Step015:Concurrencpp_manual_executor.Step016:Concurrencpp_manual_executor.Step017:Concurrencpp_manual_executor.Step018:Concurrencpp_manual_executor.Step019",
+    "sources": [
+      "test/source/tests/executor_tests/manual_executor_tests.cpp"
+    ],
+    "source_review": "Independent original tester steps registered through GoogleTest. The generator verifies that original main contains no fixture setup. Original worker/loop counts and all function bodies remain unchanged; only native controls with workers are enabled.",
+    "native_cases": 10,
+    "shard_count": 3,
+    "rounds": 1,
+    "execution_timeout": 60,
+    "native_case_names": [
+      "Concurrencpp_manual_executor.Step009",
+      "Concurrencpp_manual_executor.Step010",
+      "Concurrencpp_manual_executor.Step012",
+      "Concurrencpp_manual_executor.Step013",
+      "Concurrencpp_manual_executor.Step014",
+      "Concurrencpp_manual_executor.Step015",
+      "Concurrencpp_manual_executor.Step016",
+      "Concurrencpp_manual_executor.Step017",
+      "Concurrencpp_manual_executor.Step018",
+      "Concurrencpp_manual_executor.Step019"
+    ],
+    "native_worker_creations": {
+      "Concurrencpp_manual_executor.Step009": 2,
+      "Concurrencpp_manual_executor.Step010": 2,
+      "Concurrencpp_manual_executor.Step012": 2,
+      "Concurrencpp_manual_executor.Step013": 2,
+      "Concurrencpp_manual_executor.Step014": 2,
+      "Concurrencpp_manual_executor.Step015": 2,
+      "Concurrencpp_manual_executor.Step016": 2,
+      "Concurrencpp_manual_executor.Step017": 2,
+      "Concurrencpp_manual_executor.Step018": 2,
+      "Concurrencpp_manual_executor.Step019": 2
+    }
+  },
+  {
+    "repository": "concurrencpp",
+    "name": "concurrency_concurrencpp_thread_executor",
+    "binary": ":concurrency_concurrencpp_thread_executor_instrumented",
+    "discovery": ":concurrency_concurrencpp_thread_executor_native",
+    "framework": "gtest",
+    "case_filter": "Concurrencpp_thread_executor.Step001:Concurrencpp_thread_executor.Step004:Concurrencpp_thread_executor.Step005:Concurrencpp_thread_executor.Step006:Concurrencpp_thread_executor.Step007:Concurrencpp_thread_executor.Step008",
+    "sources": [
+      "test/source/tests/executor_tests/thread_executor_tests.cpp"
+    ],
+    "source_review": "Independent original tester steps registered through GoogleTest. The generator verifies that original main contains no fixture setup. Original worker/loop counts and all function bodies remain unchanged; only native controls with workers are enabled.",
+    "native_cases": 6,
+    "shard_count": 2,
+    "rounds": 1,
+    "execution_timeout": 60,
+    "native_case_names": [
+      "Concurrencpp_thread_executor.Step001",
+      "Concurrencpp_thread_executor.Step004",
+      "Concurrencpp_thread_executor.Step005",
+      "Concurrencpp_thread_executor.Step006",
+      "Concurrencpp_thread_executor.Step007",
+      "Concurrencpp_thread_executor.Step008"
+    ],
+    "native_worker_creations": {
+      "Concurrencpp_thread_executor.Step001": 16,
+      "Concurrencpp_thread_executor.Step004": 258,
+      "Concurrencpp_thread_executor.Step005": 258,
+      "Concurrencpp_thread_executor.Step006": 261,
+      "Concurrencpp_thread_executor.Step007": 261,
+      "Concurrencpp_thread_executor.Step008": 1
+    }
+  },
+  {
+    "repository": "concurrencpp",
+    "name": "concurrency_concurrencpp_thread_pool_executor",
+    "binary": ":concurrency_concurrencpp_thread_pool_executor_instrumented",
+    "discovery": ":concurrency_concurrencpp_thread_pool_executor_native",
+    "framework": "gtest",
+    "case_filter": "Concurrencpp_thread_pool_executor.Step002:Concurrencpp_thread_pool_executor.Step003:Concurrencpp_thread_pool_executor.Step004:Concurrencpp_thread_pool_executor.Step005:Concurrencpp_thread_pool_executor.Step006:Concurrencpp_thread_pool_executor.Step007:Concurrencpp_thread_pool_executor.Step008:Concurrencpp_thread_pool_executor.Step009",
+    "sources": [
+      "test/source/tests/executor_tests/thread_pool_executor_tests.cpp"
+    ],
+    "source_review": "Independent original tester steps registered through GoogleTest. The generator verifies that original main contains no fixture setup. Original worker/loop counts and all function bodies remain unchanged; only native controls with workers are enabled.",
+    "native_cases": 8,
+    "shard_count": 2,
+    "rounds": 1,
+    "execution_timeout": 60,
+    "native_case_names": [
+      "Concurrencpp_thread_pool_executor.Step002",
+      "Concurrencpp_thread_pool_executor.Step003",
+      "Concurrencpp_thread_pool_executor.Step004",
+      "Concurrencpp_thread_pool_executor.Step005",
+      "Concurrencpp_thread_pool_executor.Step006",
+      "Concurrencpp_thread_pool_executor.Step007",
+      "Concurrencpp_thread_pool_executor.Step008",
+      "Concurrencpp_thread_pool_executor.Step009"
+    ],
+    "native_worker_creations": {
+      "Concurrencpp_thread_pool_executor.Step002": 8,
+      "Concurrencpp_thread_pool_executor.Step003": 33,
+      "Concurrencpp_thread_pool_executor.Step004": 31,
+      "Concurrencpp_thread_pool_executor.Step005": 36,
+      "Concurrencpp_thread_pool_executor.Step006": 36,
+      "Concurrencpp_thread_pool_executor.Step007": 13,
+      "Concurrencpp_thread_pool_executor.Step008": 20,
+      "Concurrencpp_thread_pool_executor.Step009": 1
+    }
+  },
+  {
+    "repository": "concurrencpp",
+    "name": "concurrency_concurrencpp_worker_thread_executor",
+    "binary": ":concurrency_concurrencpp_worker_thread_executor_instrumented",
+    "discovery": ":concurrency_concurrencpp_worker_thread_executor_native",
+    "framework": "gtest",
+    "case_filter": "Concurrencpp_worker_thread_executor.Step002:Concurrencpp_worker_thread_executor.Step004:Concurrencpp_worker_thread_executor.Step005:Concurrencpp_worker_thread_executor.Step006:Concurrencpp_worker_thread_executor.Step007:Concurrencpp_worker_thread_executor.Step008",
+    "sources": [
+      "test/source/tests/executor_tests/worker_thread_executor_tests.cpp"
+    ],
+    "source_review": "Independent original tester steps registered through GoogleTest. The generator verifies that original main contains no fixture setup. Original worker/loop counts and all function bodies remain unchanged; only native controls with workers are enabled.",
+    "native_cases": 6,
+    "shard_count": 2,
+    "rounds": 1,
+    "execution_timeout": 60,
+    "native_case_names": [
+      "Concurrencpp_worker_thread_executor.Step002",
+      "Concurrencpp_worker_thread_executor.Step004",
+      "Concurrencpp_worker_thread_executor.Step005",
+      "Concurrencpp_worker_thread_executor.Step006",
+      "Concurrencpp_worker_thread_executor.Step007",
+      "Concurrencpp_worker_thread_executor.Step008"
+    ],
+    "native_worker_creations": {
+      "Concurrencpp_worker_thread_executor.Step002": 1,
+      "Concurrencpp_worker_thread_executor.Step004": 3,
+      "Concurrencpp_worker_thread_executor.Step005": 3,
+      "Concurrencpp_worker_thread_executor.Step006": 3,
+      "Concurrencpp_worker_thread_executor.Step007": 3,
+      "Concurrencpp_worker_thread_executor.Step008": 1
+    }
+  },
+  {
+    "repository": "concurrencpp",
+    "name": "concurrency_concurrencpp_lazy_result",
+    "binary": ":concurrency_concurrencpp_lazy_result_instrumented",
+    "discovery": ":concurrency_concurrencpp_lazy_result_native",
+    "framework": "gtest",
+    "case_filter": "Concurrencpp_lazy_result.Step004:Concurrencpp_lazy_result.Step005:Concurrencpp_lazy_result.Step006",
+    "sources": [
+      "test/source/tests/result_tests/lazy_result_tests.cpp"
+    ],
+    "source_review": "Independent original tester steps registered through GoogleTest. The generator verifies that original main contains no fixture setup. Original worker/loop counts and all function bodies remain unchanged; only native controls with workers are enabled.",
+    "native_cases": 3,
+    "shard_count": 1,
+    "rounds": 1,
+    "execution_timeout": 60,
+    "native_case_names": [
+      "Concurrencpp_lazy_result.Step004",
+      "Concurrencpp_lazy_result.Step005",
+      "Concurrencpp_lazy_result.Step006"
+    ],
+    "native_worker_creations": {
+      "Concurrencpp_lazy_result.Step004": 10,
+      "Concurrencpp_lazy_result.Step005": 10,
+      "Concurrencpp_lazy_result.Step006": 5
+    }
+  },
+  {
+    "repository": "concurrencpp",
+    "name": "concurrency_concurrencpp_result_promise",
+    "binary": ":concurrency_concurrencpp_result_promise_instrumented",
+    "discovery": ":concurrency_concurrencpp_result_promise_native",
+    "framework": "gtest",
+    "case_filter": "Concurrencpp_result_promise.Step004:Concurrencpp_result_promise.Step005",
+    "sources": [
+      "test/source/tests/result_tests/result_promise_tests.cpp"
+    ],
+    "source_review": "Independent original tester steps registered through GoogleTest. The generator verifies that original main contains no fixture setup. Original worker/loop counts and all function bodies remain unchanged; only native controls with workers are enabled.",
+    "native_cases": 2,
+    "shard_count": 1,
+    "rounds": 1,
+    "execution_timeout": 60,
+    "native_case_names": [
+      "Concurrencpp_result_promise.Step004",
+      "Concurrencpp_result_promise.Step005"
+    ],
+    "native_worker_creations": {
+      "Concurrencpp_result_promise.Step004": 5,
+      "Concurrencpp_result_promise.Step005": 5
+    }
+  },
+  {
+    "repository": "concurrencpp",
+    "name": "concurrency_concurrencpp_result_resolve_await",
+    "binary": ":concurrency_concurrencpp_result_resolve_await_instrumented",
+    "discovery": ":concurrency_concurrencpp_result_resolve_await_native",
+    "framework": "gtest",
+    "case_filter": "Concurrencpp_result_resolve_await.Step001:Concurrencpp_result_resolve_await.Step002",
+    "sources": [
+      "test/source/tests/result_tests/result_resolve_await_tests.cpp"
+    ],
+    "source_review": "Independent original tester steps registered through GoogleTest. The generator verifies that original main contains no fixture setup. Original worker/loop counts and all function bodies remain unchanged; only native controls with workers are enabled.",
+    "native_cases": 2,
+    "shard_count": 1,
+    "rounds": 1,
+    "execution_timeout": 60,
+    "native_case_names": [
+      "Concurrencpp_result_resolve_await.Step001",
+      "Concurrencpp_result_resolve_await.Step002"
+    ],
+    "native_worker_creations": {
+      "Concurrencpp_result_resolve_await.Step001": 10,
+      "Concurrencpp_result_resolve_await.Step002": 10
+    }
+  },
+  {
+    "repository": "concurrencpp",
+    "name": "concurrency_concurrencpp_result",
+    "binary": ":concurrency_concurrencpp_result_instrumented",
+    "discovery": ":concurrency_concurrencpp_result_native",
+    "framework": "gtest",
+    "case_filter": "Concurrencpp_result.Step003:Concurrencpp_result.Step004:Concurrencpp_result.Step005:Concurrencpp_result.Step006",
+    "sources": [
+      "test/source/tests/result_tests/result_tests.cpp"
+    ],
+    "source_review": "Independent original tester steps registered through GoogleTest. The generator verifies that original main contains no fixture setup. Original worker/loop counts and all function bodies remain unchanged; only native controls with workers are enabled.",
+    "native_cases": 4,
+    "shard_count": 1,
+    "rounds": 1,
+    "execution_timeout": 60,
+    "native_case_names": [
+      "Concurrencpp_result.Step003",
+      "Concurrencpp_result.Step004",
+      "Concurrencpp_result.Step005",
+      "Concurrencpp_result.Step006"
+    ],
+    "native_worker_creations": {
+      "Concurrencpp_result.Step003": 10,
+      "Concurrencpp_result.Step004": 15,
+      "Concurrencpp_result.Step005": 15,
+      "Concurrencpp_result.Step006": 15
+    }
+  },
+  {
+    "repository": "concurrencpp",
+    "name": "concurrency_concurrencpp_resume_on",
+    "binary": ":concurrency_concurrencpp_resume_on_instrumented",
+    "discovery": ":concurrency_concurrencpp_resume_on_native",
+    "framework": "gtest",
+    "case_filter": "Concurrencpp_resume_on.Step004:Concurrencpp_resume_on.Step005",
+    "sources": [
+      "test/source/tests/result_tests/resume_on_tests.cpp"
+    ],
+    "source_review": "Independent original tester steps registered through GoogleTest. The generator verifies that original main contains no fixture setup. Original worker/loop counts and all function bodies remain unchanged; only native controls with workers are enabled.",
+    "native_cases": 2,
+    "shard_count": 1,
+    "rounds": 1,
+    "execution_timeout": 60,
+    "native_case_names": [
+      "Concurrencpp_resume_on.Step004",
+      "Concurrencpp_resume_on.Step005"
+    ],
+    "native_worker_creations": {
+      "Concurrencpp_resume_on.Step004": 4,
+      "Concurrencpp_resume_on.Step005": 4
+    }
+  },
+  {
+    "repository": "concurrencpp",
+    "name": "concurrency_concurrencpp_shared_result_await",
+    "binary": ":concurrency_concurrencpp_shared_result_await_instrumented",
+    "discovery": ":concurrency_concurrencpp_shared_result_await_native",
+    "framework": "gtest",
+    "case_filter": "Concurrencpp_shared_result_await.Step001",
+    "sources": [
+      "test/source/tests/result_tests/shared_result_await_tests.cpp"
+    ],
+    "source_review": "Independent original tester steps registered through GoogleTest. The generator verifies that original main contains no fixture setup. Original worker/loop counts and all function bodies remain unchanged; only native controls with workers are enabled.",
+    "native_cases": 1,
+    "shard_count": 1,
+    "rounds": 1,
+    "execution_timeout": 60,
+    "native_case_names": [
+      "Concurrencpp_shared_result_await.Step001"
+    ],
+    "native_worker_creations": {
+      "Concurrencpp_shared_result_await.Step001": 10
+    }
+  },
+  {
+    "repository": "concurrencpp",
+    "name": "concurrency_concurrencpp_shared_result_resolve",
+    "binary": ":concurrency_concurrencpp_shared_result_resolve_instrumented",
+    "discovery": ":concurrency_concurrencpp_shared_result_resolve_native",
+    "framework": "gtest",
+    "case_filter": "Concurrencpp_shared_result_resolve.Step001",
+    "sources": [
+      "test/source/tests/result_tests/shared_result_resolve_tests.cpp"
+    ],
+    "source_review": "Independent original tester steps registered through GoogleTest. The generator verifies that original main contains no fixture setup. Original worker/loop counts and all function bodies remain unchanged; only native controls with workers are enabled.",
+    "native_cases": 1,
+    "shard_count": 1,
+    "rounds": 1,
+    "execution_timeout": 60,
+    "native_case_names": [
+      "Concurrencpp_shared_result_resolve.Step001"
+    ],
+    "native_worker_creations": {
+      "Concurrencpp_shared_result_resolve.Step001": 10
+    }
+  },
+  {
+    "repository": "concurrencpp",
+    "name": "concurrency_concurrencpp_shared_result",
+    "binary": ":concurrency_concurrencpp_shared_result_instrumented",
+    "discovery": ":concurrency_concurrencpp_shared_result_native",
+    "framework": "gtest",
+    "case_filter": "Concurrencpp_shared_result.Step003:Concurrencpp_shared_result.Step004:Concurrencpp_shared_result.Step005:Concurrencpp_shared_result.Step006",
+    "sources": [
+      "test/source/tests/result_tests/shared_result_tests.cpp"
+    ],
+    "source_review": "Independent original tester steps registered through GoogleTest. The generator verifies that original main contains no fixture setup. Original worker/loop counts and all function bodies remain unchanged; only native controls with workers are enabled.",
+    "native_cases": 4,
+    "shard_count": 1,
+    "rounds": 1,
+    "execution_timeout": 60,
+    "native_case_names": [
+      "Concurrencpp_shared_result.Step003",
+      "Concurrencpp_shared_result.Step004",
+      "Concurrencpp_shared_result.Step005",
+      "Concurrencpp_shared_result.Step006"
+    ],
+    "native_worker_creations": {
+      "Concurrencpp_shared_result.Step003": 10,
+      "Concurrencpp_shared_result.Step004": 15,
+      "Concurrencpp_shared_result.Step005": 15,
+      "Concurrencpp_shared_result.Step006": 15
+    }
+  },
+  {
+    "repository": "concurrencpp",
+    "name": "concurrency_concurrencpp_when_all",
+    "binary": ":concurrency_concurrencpp_when_all_instrumented",
+    "discovery": ":concurrency_concurrencpp_when_all_native",
+    "framework": "gtest",
+    "case_filter": "Concurrencpp_when_all.Step001:Concurrencpp_when_all.Step002",
+    "sources": [
+      "test/source/tests/result_tests/when_all_tests.cpp"
+    ],
+    "source_review": "Independent original tester steps registered through GoogleTest. The generator verifies that original main contains no fixture setup. Original worker/loop counts and all function bodies remain unchanged; only native controls with workers are enabled.",
+    "native_cases": 2,
+    "shard_count": 1,
+    "rounds": 1,
+    "execution_timeout": 60,
+    "native_case_names": [
+      "Concurrencpp_when_all.Step001",
+      "Concurrencpp_when_all.Step002"
+    ],
+    "native_worker_creations": {
+      "Concurrencpp_when_all.Step001": 5125,
+      "Concurrencpp_when_all.Step002": 11
+    }
+  },
+  {
+    "repository": "concurrencpp",
+    "name": "concurrency_concurrencpp_when_any",
+    "binary": ":concurrency_concurrencpp_when_any_instrumented",
+    "discovery": ":concurrency_concurrencpp_when_any_native",
+    "framework": "gtest",
+    "case_filter": "Concurrencpp_when_any.Step001:Concurrencpp_when_any.Step002",
+    "sources": [
+      "test/source/tests/result_tests/when_any_tests.cpp"
+    ],
+    "source_review": "Independent original tester steps registered through GoogleTest. The generator verifies that original main contains no fixture setup. Original worker/loop counts and all function bodies remain unchanged; only native controls with workers are enabled.",
+    "native_cases": 2,
+    "shard_count": 1,
+    "rounds": 1,
+    "execution_timeout": 60,
+    "native_case_names": [
+      "Concurrencpp_when_any.Step001",
+      "Concurrencpp_when_any.Step002"
+    ],
+    "native_worker_creations": {
+      "Concurrencpp_when_any.Step001": 325,
+      "Concurrencpp_when_any.Step002": 11
+    }
+  },
+  {
+    "repository": "concurrencpp",
+    "name": "concurrency_concurrencpp_runtime",
+    "binary": ":concurrency_concurrencpp_runtime_instrumented",
+    "discovery": ":concurrency_concurrencpp_runtime_native",
+    "framework": "gtest",
+    "case_filter": "Concurrencpp_runtime.Step001",
+    "sources": [
+      "test/source/tests/runtime_tests.cpp"
+    ],
+    "source_review": "Independent original tester steps registered through GoogleTest. The generator verifies that original main contains no fixture setup. Original worker/loop counts and all function bodies remain unchanged; only native controls with workers are enabled.",
+    "native_cases": 1,
+    "shard_count": 1,
+    "rounds": 1,
+    "execution_timeout": 60,
+    "native_case_names": [
+      "Concurrencpp_runtime.Step001"
+    ],
+    "native_worker_creations": {
+      "Concurrencpp_runtime.Step001": 3
+    }
+  },
+  {
+    "repository": "concurrencpp",
+    "name": "concurrency_concurrencpp_timer",
+    "binary": ":concurrency_concurrencpp_timer_instrumented",
+    "discovery": ":concurrency_concurrencpp_timer_native",
+    "framework": "gtest",
+    "case_filter": "Concurrencpp_timer.Step002:Concurrencpp_timer.Step003:Concurrencpp_timer.Step004:Concurrencpp_timer.Step005:Concurrencpp_timer.Step006:Concurrencpp_timer.Step007:Concurrencpp_timer.Step008",
+    "sources": [
+      "test/source/tests/timer_tests/timer_tests.cpp"
+    ],
+    "source_review": "Independent original tester steps registered through GoogleTest. The generator verifies that original main contains no fixture setup. Original worker/loop counts and all function bodies remain unchanged; only native controls with workers are enabled.",
+    "native_cases": 7,
+    "shard_count": 7,
+    "rounds": 1,
+    "execution_timeout": 840,
+    "native_case_names": [
+      "Concurrencpp_timer.Step002",
+      "Concurrencpp_timer.Step003",
+      "Concurrencpp_timer.Step004",
+      "Concurrencpp_timer.Step005",
+      "Concurrencpp_timer.Step006",
+      "Concurrencpp_timer.Step007",
+      "Concurrencpp_timer.Step008"
+    ],
+    "native_worker_creations": {
+      "Concurrencpp_timer.Step002": 3,
+      "Concurrencpp_timer.Step003": 5,
+      "Concurrencpp_timer.Step004": 1,
+      "Concurrencpp_timer.Step005": 2,
+      "Concurrencpp_timer.Step006": 1,
+      "Concurrencpp_timer.Step007": 2,
+      "Concurrencpp_timer.Step008": 4
+    }
+  },
+  {
+    "repository": "concurrencpp",
+    "name": "concurrency_concurrencpp_timer_queue",
+    "binary": ":concurrency_concurrencpp_timer_queue_instrumented",
+    "discovery": ":concurrency_concurrencpp_timer_queue_native",
+    "framework": "gtest",
+    "case_filter": "Concurrencpp_timer_queue.Step005:Concurrencpp_timer_queue.Step006",
+    "sources": [
+      "test/source/tests/timer_tests/timer_queue_tests.cpp"
+    ],
+    "source_review": "Original per-step registration, independent native worker controls required before enabling.",
+    "native_cases": 2,
+    "shard_count": 1,
+    "rounds": 1,
+    "execution_timeout": 60,
+    "native_case_names": [
+      "Concurrencpp_timer_queue.Step005",
+      "Concurrencpp_timer_queue.Step006"
+    ],
+    "native_worker_creations": {
+      "Concurrencpp_timer_queue.Step005": 5,
+      "Concurrencpp_timer_queue.Step006": 1
+    }
+  },
+  {
+    "repository": "concurrencpp",
+    "name": "concurrency_concurrencpp_timer_constructor",
+    "binary": ":concurrency_concurrencpp_timer_instrumented",
+    "discovery": ":concurrency_concurrencpp_timer_native",
+    "framework": "gtest",
+    "case_filter": "Concurrencpp_timer.Step001",
+    "sources": [
+      "test/source/tests/timer_tests/timer_tests.cpp"
+    ],
+    "source_review": "Original constructor step runs test_one_timer (20-second wait) and test_many_timers (1024 timers, five-minute wait). Per-step native control passes with two timer workers; no waits, counts or test bodies shortened. Separate 840-second execution budget per seed.",
+    "native_cases": 1,
+    "shard_count": 1,
+    "rounds": 1,
+    "execution_timeout": 840,
+    "native_case_names": [
+      "Concurrencpp_timer.Step001"
+    ],
+    "native_worker_creations": {
+      "Concurrencpp_timer.Step001": 2
+    }
+  }
+]

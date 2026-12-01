@@ -1,0 +1,10 @@
+**
+!bazel.sh
+!tests/
+!tests/rust/
+!tests/rust/config.toml
+!tests/rust/crossbeam/
+!tests/rust/crossbeam/**
+**/.git
+**/__pycache__
+**/target

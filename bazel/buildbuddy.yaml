@@ -1,0 +1,17 @@
+app:
+  build_buddy_url: http://localhost:8080
+  events_api_url: grpc://127.0.0.1:1985
+  cache_api_url: grpc://127.0.0.1:8980
+  remote_execution_api_url: grpc://127.0.0.1:8980
+  # Buildfarm uses plaintext gRPC; enabling this disables that fallback.
+  restrict_bytestream_dialing: false
+database:
+  data_source: sqlite3:///data/buildbuddy.db
+storage:
+  ttl_seconds: 2592000
+  disk:
+    root_directory: /data/blobs
+cache:
+  max_size_bytes: 1073741824
+  disk:
+    root_directory: /data/cache

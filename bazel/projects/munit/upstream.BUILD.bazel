@@ -1,0 +1,9 @@
+package(default_visibility = ["//visibility:public"])
+cc_library(
+    name = "munit",
+    srcs = ["munit.c"],
+    hdrs = ["munit.h"],
+    includes = ["."],
+    testonly = True,
+)
+exports_files(["munit.h"])

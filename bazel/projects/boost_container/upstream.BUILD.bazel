@@ -1,0 +1,11 @@
+package(default_visibility = ["//visibility:public"])
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/**/*.hpp", "test/*.hpp"]),
+    includes = ["include"],
+    # LTest allocates during instrumented calls; global-new accounting is incompatible.
+    defines = ["BOOST_CONTAINER_TEST_NO_NEW_REPLACEMENT"],
+    deps = ["@boost_move//:headers", "@boost_core//:headers", "@boost_compat//:headers"],
+    linkopts = ["-pthread", "-latomic", "-ldl"],
+)
+exports_files(["test/global_resource_test.cpp"])

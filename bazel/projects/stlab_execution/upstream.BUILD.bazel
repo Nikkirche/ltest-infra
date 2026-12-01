@@ -1,0 +1,28 @@
+package(default_visibility = ["//visibility:public"])
+
+# Match upstream Linux defaults: pthreads, portable tasks, no main executor,
+# static linkage and an unmodified hardware-sized task pool.
+# Match cpp-library's 0.0.0 fallback for archives without Git metadata.
+genrule(
+    name = "config",
+    srcs = ["include/stlab/execution/config.hpp.in"],
+    outs = ["generated/stlab/execution/config.hpp"],
+    cmd = "sed -e 's/@PROJECT_VERSION_MAJOR@/0/g' -e 's/@PROJECT_VERSION_MINOR@/0/g' -e 's/@PROJECT_VERSION_PATCH@/0/g' -e 's/^#cmakedefine01 STLAB_THREADS_PTHREAD()/#define STLAB_THREADS_PTHREAD() 1/' -e 's/^#cmakedefine01 STLAB_TASK_SYSTEM_PORTABLE()/#define STLAB_TASK_SYSTEM_PORTABLE() 1/' -e 's/^#cmakedefine01 STLAB_MAIN_EXECUTOR_NONE()/#define STLAB_MAIN_EXECUTOR_NONE() 1/' -e 's/^#cmakedefine01 \\([^ ]*\\)/#define \\1 0/' -e 's/@STLAB_TASK_POOL_MAXIMUM@/0/g' $(<) > $@",
+)
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/**/*.hpp", "src/**/*.hpp"]) + [":config"],
+    includes = ["include", "generated"],
+)
+
+filegroup(
+    name = "sources",
+    srcs = [
+        "src/pre_exit.cpp",
+        "src/concurrency/executor_abi.cpp",
+        "src/concurrency/core_shutdown.cpp",
+        "src/concurrency/system_timer_portable.cpp",
+        "src/concurrency/main_executor_none.cpp",
+    ],
+)

@@ -1,0 +1,28 @@
+[
+  {
+    "repository": "es_mpmc_queue",
+    "name": "concurrency_es_mpmc_queue_stress",
+    "binary": ":es_mpmc_queue_instrumented",
+    "discovery": ":es_mpmc_queue_discovery",
+    "framework": "gtest",
+    "case_filter": "MPMC_Queue_FunctionalityTest.HashInputOutput:MPMC_Queue_FunctionalityTest.hash2:MPMC_Queue_FunctionalityTest.hash3",
+    "sources": [
+      "src/gtest_mpmc_queue.cpp"
+    ],
+    "source_review": "All three original threaded integrity/hash stress cases omitted from retained filter: original million iterations per producer, 1/1, 3/1 and 4/3 producer/consumer counts, tiny capacities and final hash equality assertions retained. Different_sizes remains serial.",
+    "native_cases": 3,
+    "native_case_names": [
+      "MPMC_Queue_FunctionalityTest.HashInputOutput",
+      "MPMC_Queue_FunctionalityTest.hash2",
+      "MPMC_Queue_FunctionalityTest.hash3"
+    ],
+    "native_worker_counts": [
+      2,
+      4,
+      7
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  }
+]

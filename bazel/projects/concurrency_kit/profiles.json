@@ -1,0 +1,30 @@
+[
+  {
+    "repository": "concurrency_kit",
+    "name": "concurrency_concurrency_kit_ring_spsc",
+    "binary": ":concurrency_kit_ring_spsc_instrumented",
+    "discovery": ":concurrency_kit_ring_spsc_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "regressions/ck_ring/validate/ck_ring_spsc.c",
+      "src/ck_barrier_centralized.c"
+    ],
+    "source_review": "Original ring validation: two workers, eight slots, no affinity offset, default 128 iterations. Existing compiler-atomic backend preserved.",
+    "app_args": [
+      "2",
+      "0",
+      "8"
+    ],
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_kit_ring_spsc_instrumented"
+    ],
+    "native_worker_creations": {
+      "concurrency_kit_ring_spsc_native": 2
+    },
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  }
+]

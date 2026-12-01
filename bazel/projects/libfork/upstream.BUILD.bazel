@@ -1,0 +1,10 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/**/*.hpp"]),
+    includes = ["include"],
+    linkopts = ["-pthread", "-latomic"],
+)
+
+exports_files(["test/source/core/deque.cpp"])

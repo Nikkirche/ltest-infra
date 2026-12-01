@@ -1,0 +1,24 @@
+[
+  {
+    "repository": "abseil",
+    "name": "concurrency_abseil_notification",
+    "binary": ":abseil_notification_instrumented",
+    "discovery": ":abseil_notification_discovery",
+    "framework": "gtest",
+    "case_filter": "NotificationTest.SanityTest",
+    "sources": [
+      "absl/synchronization/notification_test.cc"
+    ],
+    "source_review": "Original threaded notification sanity helper with real timeout assertions retained; tracing-only cases do not create workers and are excluded.",
+    "shard_count": 1,
+    "native_cases": 1,
+    "rounds": 1,
+    "execution_timeout": 60,
+    "native_case_names": [
+      "NotificationTest.SanityTest"
+    ],
+    "native_worker_creations": {
+      "NotificationTest.SanityTest": 20
+    }
+  }
+]

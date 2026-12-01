@@ -1,0 +1,17 @@
+[
+  {
+    "name": "concurrency_pthreadpool_cxx",
+    "srcs": [
+      "@pthreadpool//:test/pthreadpool-cxx.cc",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      ":pthreadpool_library",
+      "@googletest//:gtest"
+    ],
+    "native_deps": [
+      ":pthreadpool_native_library",
+      "@googletest//:gtest"
+    ]
+  }
+]

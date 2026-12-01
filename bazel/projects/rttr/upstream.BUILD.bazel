@@ -1,0 +1,23 @@
+package(default_visibility = ["//visibility:public"])
+
+genrule(
+    name = "version",
+    outs = ["generated/rttr/detail/base/version.h"],
+    cmd = "printf '#pragma once\\n#define RTTR_VERSION_MAJOR 0\\n#define RTTR_VERSION_MINOR 9\\n#define RTTR_VERSION_PATCH 7\\n#define RTTR_VERSION 907\\n#define RTTR_VERSION_STR \"0.9.7\"\\n' > $@",
+)
+
+genrule(
+    name = "catch_header",
+    outs = ["generated/catch/catch.hpp"],
+    cmd = "printf '#pragma once\\n#include <catch2/catch.hpp>\\n' > $@",
+)
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.hh", "**/*.hxx", "**/*.ipp", "**/*.inl", "**/*.inc", "**/*.tcc", "**/*.c"]) + [":version", ":catch_header"] + ["src/rttr/registration", "src/rttr/registration_friend", "src/rttr/type"],
+    includes = ["src", "generated"],
+    defines = [],
+    linkopts = [],
+)
+
+exports_files(["src/unit_tests/misc/enum_flags_test.cpp"])

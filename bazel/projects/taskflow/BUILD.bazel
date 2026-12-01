@@ -1,0 +1,45 @@
+# The overlay describes the external archive; targets are registered at //:.
+exports_files(["upstream.BUILD.bazel"])
+
+# Consumer bridges and project tools used by the root registrations.
+exports_files(
+    [
+        "adapters/concurrency_taskflow_asyncs.cpp",
+        "adapters/concurrency_taskflow_basics.cpp",
+        "adapters/concurrency_taskflow_cancellation.cpp",
+        "adapters/concurrency_taskflow_control_flow.cpp",
+        "adapters/concurrency_taskflow_data_pipelines.cpp",
+        "adapters/concurrency_taskflow_dependent_asyncs.cpp",
+        "adapters/concurrency_taskflow_exceptions.cpp",
+        "adapters/concurrency_taskflow_fill.cpp",
+        "adapters/concurrency_taskflow_find.cpp",
+        "adapters/concurrency_taskflow_for_each.cpp",
+        "adapters/concurrency_taskflow_generate.cpp",
+        "adapters/concurrency_taskflow_graph_priorities.cpp",
+        "adapters/concurrency_taskflow_merge.cpp",
+        "adapters/concurrency_taskflow_modules.cpp",
+        "adapters/concurrency_taskflow_movable.cpp",
+        "adapters/concurrency_taskflow_notifiers.cpp",
+        "adapters/concurrency_taskflow_object_pool.cpp",
+        "adapters/concurrency_taskflow_partitioners.cpp",
+        "adapters/concurrency_taskflow_pipelines.cpp",
+        "adapters/concurrency_taskflow_reduce.cpp",
+        "adapters/concurrency_taskflow_runtimes.cpp",
+        "adapters/concurrency_taskflow_scalable_pipelines.cpp",
+        "adapters/concurrency_taskflow_scan.cpp",
+        "adapters/concurrency_taskflow_semaphores.cpp",
+        "adapters/concurrency_taskflow_sort.cpp",
+        "adapters/concurrency_taskflow_spsc.cpp",
+        "adapters/concurrency_taskflow_subflows.cpp",
+        "adapters/concurrency_taskflow_task_group.cpp",
+        "adapters/concurrency_taskflow_transform.cpp",
+        "adapters/concurrency_taskflow_traversals.cpp",
+        "adapters/concurrency_taskflow_utility.cpp",
+        "adapters/concurrency_taskflow_work_stealing.cpp",
+        "adapters/taskflow_doctest_runtime.cpp",
+    ],
+    visibility = [
+        "//:__pkg__",
+        "//rules:__pkg__",
+    ],
+)

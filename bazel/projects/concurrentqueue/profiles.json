@@ -1,0 +1,261 @@
+[
+  {
+    "repository": "concurrentqueue",
+    "name": "concurrency_concurrentqueue",
+    "binary": ":moodycamel_concurrentqueue_instrumented",
+    "discovery": ":moodycamel_concurrentqueue_discovery",
+    "framework": "minitest",
+    "case_filter": "multi_producers,block_recycling,try_dequeue_threaded,try_dequeue_bulk_threaded,implicit_producer_hash,exceptions,implicit_producer_churn,test_threaded,test_threaded_bulk,blocking_wrappers,timed_blocking_wrappers,acquire_and_signal,core_add_only_list,core_thread_local,core_free_list,core_spmc_hash,explicit_strings_threaded,large_traits",
+    "sources": [
+      "tests/unittests/unittests.cpp"
+    ],
+    "source_review": "Registered cases containing successful SimpleThread starts, including shared threaded helper variants. Original default eight harness iterations retained; no --iterations override.",
+    "app_args": [],
+    "shard_count": 5,
+    "native_cases": 18,
+    "rounds": 1,
+    "execution_timeout": 60,
+    "native_case_names": [
+      "acquire_and_signal",
+      "block_recycling",
+      "blocking_wrappers",
+      "core_add_only_list",
+      "core_free_list",
+      "core_spmc_hash",
+      "core_thread_local",
+      "exceptions",
+      "explicit_strings_threaded",
+      "implicit_producer_churn",
+      "implicit_producer_hash",
+      "large_traits",
+      "multi_producers",
+      "test_threaded",
+      "test_threaded_bulk",
+      "timed_blocking_wrappers",
+      "try_dequeue_bulk_threaded",
+      "try_dequeue_threaded"
+    ],
+    "native_worker_creations": {
+      "acquire_and_signal": 88,
+      "block_recycling": 32,
+      "blocking_wrappers": 256,
+      "core_add_only_list": 640,
+      "core_free_list": 512,
+      "core_spmc_hash": 1408,
+      "core_thread_local": 5600,
+      "exceptions": 48,
+      "explicit_strings_threaded": 64,
+      "implicit_producer_churn": 65536,
+      "implicit_producer_hash": 800,
+      "large_traits": 384,
+      "multi_producers": 40,
+      "test_threaded": 48,
+      "test_threaded_bulk": 32,
+      "timed_blocking_wrappers": 128,
+      "try_dequeue_bulk_threaded": 192,
+      "try_dequeue_threaded": 320
+    }
+  },
+  {
+    "repository": "concurrentqueue",
+    "name": "concurrency_concurrentqueue_fuzz_multithread_produce",
+    "binary": ":concurrency_concurrentqueue_fuzz_instrumented",
+    "discovery": ":concurrency_concurrentqueue_fuzz_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "tests/fuzztests/fuzztests.cpp"
+    ],
+    "app_args": [
+      "--seed",
+      "0x1"
+    ],
+    "upstream_fuzz_kind": "multithread_produce",
+    "source_review": "Original supported --seed mode, retaining SINGLE_SEED_ITERATIONS=100 and all original random parameter/worker/loop bounds. Deterministic application seed selects multithread_produce with the same minstd_rand/uniform_int_distribution and standard library as the original driver. Infinite default outer campaign is not used; native log must confirm the selected kind succeeds.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_concurrentqueue_fuzz_instrumented"
+    ],
+    "native_worker_counts": [
+      700
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1,
+    "completion_markers": [
+      "Running 100 iterations of single test with seed",
+      "    multithread_produce succeeded!"
+    ]
+  },
+  {
+    "repository": "concurrentqueue",
+    "name": "concurrency_concurrentqueue_fuzz_multithread_consume",
+    "binary": ":concurrency_concurrentqueue_fuzz_instrumented",
+    "discovery": ":concurrency_concurrentqueue_fuzz_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "tests/fuzztests/fuzztests.cpp"
+    ],
+    "app_args": [
+      "--seed",
+      "0x1cf7"
+    ],
+    "upstream_fuzz_kind": "multithread_consume",
+    "source_review": "Original supported --seed mode, retaining SINGLE_SEED_ITERATIONS=100 and all original random parameter/worker/loop bounds. Deterministic application seed selects multithread_consume with the same minstd_rand/uniform_int_distribution and standard library as the original driver. Infinite default outer campaign is not used; native log must confirm the selected kind succeeds.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_concurrentqueue_fuzz_instrumented"
+    ],
+    "native_worker_counts": [
+      300
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1,
+    "completion_markers": [
+      "Running 100 iterations of single test with seed",
+      "    multithread_consume succeeded!"
+    ]
+  },
+  {
+    "repository": "concurrentqueue",
+    "name": "concurrency_concurrentqueue_fuzz_multithread_produce_and_consume",
+    "binary": ":concurrency_concurrentqueue_fuzz_instrumented",
+    "discovery": ":concurrency_concurrentqueue_fuzz_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "tests/fuzztests/fuzztests.cpp"
+    ],
+    "app_args": [
+      "--seed",
+      "0x39ee"
+    ],
+    "upstream_fuzz_kind": "multithread_produce_and_consume",
+    "source_review": "Original supported --seed mode, retaining SINGLE_SEED_ITERATIONS=100 and all original random parameter/worker/loop bounds. Deterministic application seed selects multithread_produce_and_consume with the same minstd_rand/uniform_int_distribution and standard library as the original driver. Infinite default outer campaign is not used; native log must confirm the selected kind succeeds.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_concurrentqueue_fuzz_instrumented"
+    ],
+    "native_worker_counts": [
+      900
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1,
+    "completion_markers": [
+      "Running 100 iterations of single test with seed",
+      "    multithread_produce_and_consume succeeded!"
+    ]
+  },
+  {
+    "repository": "concurrentqueue",
+    "name": "concurrency_concurrentqueue_fuzz_completely_random",
+    "binary": ":concurrency_concurrentqueue_fuzz_instrumented",
+    "discovery": ":concurrency_concurrentqueue_fuzz_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "tests/fuzztests/fuzztests.cpp"
+    ],
+    "app_args": [
+      "--seed",
+      "0x56e5"
+    ],
+    "upstream_fuzz_kind": "completely_random",
+    "source_review": "Original supported --seed mode, retaining SINGLE_SEED_ITERATIONS=100 and all original random parameter/worker/loop bounds. Deterministic application seed selects completely_random with the same minstd_rand/uniform_int_distribution and standard library as the original driver. Infinite default outer campaign is not used; successful native and PCT logs must confirm the selected kind and all 100 iterations. The native baseline is intermittently failing; see native_known_failure.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_concurrentqueue_fuzz_instrumented"
+    ],
+    "native_worker_counts": [
+      36
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1,
+    "completion_markers": [
+      "Running 100 iterations of single test with seed",
+      "    completely_random succeeded!"
+    ],
+    "native_known_failure": {
+      "exit_code": -6,
+      "stderr_marker": "Assertion `localBlockIndex->index[idx]->key.load(std::memory_order_relaxed) == index && localBlockIndex->index[idx]->value.load(std::memory_order_relaxed) != nullptr' failed.",
+      "diagnosis": "Native fuzz baseline is intermittent: 5 aborts and 2 segfaults in 20 probe-free Docker runs of the same binary and original --seed 0x56e5. The original implicit-producer assertion also reproduces without the pthread-count probe. This predates LTest execution; target/toolchain/fuzz-harness attribution remains unresolved. Retained and enabled as requested, without treating it as a passing native control.",
+      "reproductions": [
+        {
+          "directory": "native-fuzz-reproduction/no-probe",
+          "exit_code": 0
+        },
+        {
+          "directory": "native-fuzz-reproduction/no-probe-series-10",
+          "exit_code": -6,
+          "stderr_marker": "Assertion `localBlockIndex->index[idx]->key.load(std::memory_order_relaxed) == index && localBlockIndex->index[idx]->value.load(std::memory_order_relaxed) != nullptr' failed."
+        }
+      ]
+    }
+  },
+  {
+    "repository": "concurrentqueue",
+    "name": "concurrency_concurrentqueue_fuzz_core_add_only_list",
+    "binary": ":concurrency_concurrentqueue_fuzz_instrumented",
+    "discovery": ":concurrency_concurrentqueue_fuzz_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "tests/fuzztests/fuzztests.cpp"
+    ],
+    "app_args": [
+      "--seed",
+      "0x73db"
+    ],
+    "upstream_fuzz_kind": "core_add_only_list",
+    "source_review": "Original supported --seed mode, retaining SINGLE_SEED_ITERATIONS=100 and all original random parameter/worker/loop bounds. Deterministic application seed selects core_add_only_list with the same minstd_rand/uniform_int_distribution and standard library as the original driver. Infinite default outer campaign is not used; native log must confirm the selected kind succeeds.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_concurrentqueue_fuzz_instrumented"
+    ],
+    "native_worker_counts": [
+      4700
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1,
+    "completion_markers": [
+      "Running 100 iterations of single test with seed",
+      "    core_add_only_list succeeded!"
+    ]
+  },
+  {
+    "repository": "concurrentqueue",
+    "name": "concurrency_concurrentqueue_fuzz_core_thread_local",
+    "binary": ":concurrency_concurrentqueue_fuzz_instrumented",
+    "discovery": ":concurrency_concurrentqueue_fuzz_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "tests/fuzztests/fuzztests.cpp"
+    ],
+    "app_args": [
+      "--seed",
+      "0x90d2"
+    ],
+    "upstream_fuzz_kind": "core_thread_local",
+    "source_review": "Original supported --seed mode, retaining SINGLE_SEED_ITERATIONS=100 and all original random parameter/worker/loop bounds. Deterministic application seed selects core_thread_local with the same minstd_rand/uniform_int_distribution and standard library as the original driver. Infinite default outer campaign is not used; native log must confirm the selected kind succeeds.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_concurrentqueue_fuzz_instrumented"
+    ],
+    "native_worker_counts": [
+      14200
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1,
+    "completion_markers": [
+      "Running 100 iterations of single test with seed",
+      "    core_thread_local succeeded!"
+    ]
+  }
+]

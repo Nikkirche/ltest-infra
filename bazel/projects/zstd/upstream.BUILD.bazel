@@ -1,0 +1,11 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.hh", "**/*.hxx", "**/*.ipp", "**/*.inl", "**/*.inc", "**/*.tcc", "**/*.c"]),
+    includes = ["contrib/pzstd"],
+    defines = [],
+    linkopts = [],
+)
+
+exports_files(["contrib/pzstd/utils/test/ThreadPoolTest.cpp", "contrib/pzstd/utils/test/WorkQueueTest.cpp"])

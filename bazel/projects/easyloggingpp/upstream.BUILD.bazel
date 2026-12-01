@@ -1,0 +1,10 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["test/*.h", "src/*.h"]),
+    includes = ["test", "src"],
+    defines = ["ELPP_NO_DEFAULT_LOG_FILE", "ELPP_FEATURE_ALL", "ELPP_LOGGING_FLAGS_FROM_ARG", "ELPP_FRESH_LOG_FILE", "ELPP_STOP_ON_FIRST_ASSERTION", "ELPP_STL_LOGGING", "ELPP_FORCE_ENV_VAR_FROM_BASH", "ELPP_ENABLE_THREADING", "ELPP_FEATURE_CRASH_LOG", "ELPP_SYSLOG"],
+    linkopts = ["-pthread"],
+)
+exports_files(["test/main.cc", "src/easylogging++.cc"])

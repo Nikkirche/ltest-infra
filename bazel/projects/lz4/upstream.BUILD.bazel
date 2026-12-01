@@ -1,0 +1,16 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.ipp", "**/*.inc", "**/*.inl", "**/*.c"]),
+    includes = ["lib", "tests/unit", "tests/tools", "programs"],
+)
+
+exports_files([
+        "lib/lz4.c",
+        "lib/lz4hc.c",
+        "lib/xxhash.c",
+        "tests/tools/datagen.c",
+        "tests/unit/unittest.c",
+        "tests/unit/unittest_lz4.c",
+    ])

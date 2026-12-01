@@ -1,0 +1,18 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/**/*.h", "tests/*.h"]),
+    includes = ["include"],
+    linkopts = ["-pthread"],
+)
+
+exports_files(["tests/test_async.cpp", "tests/test_mpmc_q.cpp", "tests/utils.cpp"])
+exports_files([
+    "tests/test_backtrace.cpp",
+    "tests/test_errors.cpp",
+    "tests/test_misc.cpp",
+    "tests/test_dup_filter.cpp",
+    "tests/test_registry.cpp",
+    "tests/test_pattern_formatter.cpp",
+])

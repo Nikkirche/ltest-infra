@@ -1,0 +1,11 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.hh", "**/*.hxx", "**/*.ipp", "**/*.inl", "**/*.inc", "**/*.tcc", "**/*.c"]),
+    includes = ["include"],
+    defines = ["ASIO_STANDALONE"],
+    linkopts = ["-lssl", "-lcrypto", "-lz"],
+)
+
+exports_files(["tests/unit_tests/test_utility.cpp"])

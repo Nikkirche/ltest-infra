@@ -1,0 +1,33 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/**/*.hpp", "test/*.hpp"]),
+    includes = ["include", "test"],
+    defines = ["UNIFEX_NO_LIBURING=1", "UNIFEX_NO_EPOLL=1"],
+    linkopts = ["-pthread"],
+)
+
+filegroup(
+    name = "sources",
+    srcs = glob(["source/*.cpp"]),
+)
+
+cc_library(
+    name = "test_config",
+    defines = ["UNIFEX_UNIT_TEST=1"],
+    deps = [":headers"],
+)
+
+exports_files([
+    "test/get_return_address_mock.cpp",
+    "test/async_mutex_v2_test.cpp",
+    "test/fused_stop_source_test.cpp",
+    "test/async_scope_test.cpp",
+    "test/async_scope_v0_test.cpp",
+    "test/async_manual_reset_event_v1_test.cpp",
+    "test/async_manual_reset_event_v2_test.cpp",
+    "test/async_auto_reset_event_test.cpp",
+])
+
+exports_files(["test/static_thread_pool_test.cpp", "test/async_mutex_v1_test.cpp", "test/task_scheduler_affinity_test.cpp", "test/scheduler_hop_stop_test.cpp", "test/bulk_schedule_test.cpp", "test/stop_when_test.cpp", "test/when_any_test.cpp"])

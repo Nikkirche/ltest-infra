@@ -1,0 +1,23 @@
+# The overlay describes the external archive; targets are registered at //:.
+exports_files(["upstream.BUILD.bazel"])
+
+# Consumer bridges and project tools used by the root registrations.
+exports_files(
+    [
+        "fate/build_ffmpeg_tests.py",
+        "fate/fate_oracle.py",
+        "fate/fate_oracle.sh",
+        "fate/ffmpeg_cases.bzl",
+        "fate/ffmpeg_controls.json",
+        "fate/ffmpeg_inventory.json",
+        "fate/ffmpeg_manifest.json",
+        "fate/ffmpeg_native_checks.json",
+        "fate/import_ffmpeg_fate.py",
+        "fate/native_fate_controls.py",
+        "fate/native_fate_controls.sh",
+    ],
+    visibility = [
+        "//:__pkg__",
+        "//rules:__pkg__",
+    ],
+)

@@ -1,0 +1,260 @@
+[
+  {
+    "repository": "libguarded",
+    "name": "concurrency_libguarded_cow",
+    "binary": ":concurrency_libguarded_cow_instrumented",
+    "discovery": ":concurrency_libguarded_cow_native",
+    "sources": [
+      "test/test_cow.cpp"
+    ],
+    "framework": "catch2-v2",
+    "case_filter": "*",
+    "upstream_cases": [
+      "Cow guarded 1",
+      "Cow guarded 2"
+    ],
+    "app_args": [
+      "\"Cow guarded 1\",\"Cow guarded 2\"",
+      "--reporter=xml",
+      "--use-colour=no",
+      "--order=lex"
+    ],
+    "source_review": "All original worker-creating cases/types in this file not already enabled. Each passes individual worker controls; the grouped framework invocation counts as one JUnit case. Original bodies, sections and bounds preserved.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_libguarded_cow_instrumented"
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1,
+    "native_worker_counts": [
+      6
+    ]
+  },
+  {
+    "repository": "libguarded",
+    "name": "concurrency_libguarded_deferred",
+    "binary": ":concurrency_libguarded_deferred_instrumented",
+    "discovery": ":concurrency_libguarded_deferred_native",
+    "sources": [
+      "test/test_deferred.cpp"
+    ],
+    "framework": "catch2-v2",
+    "case_filter": "*",
+    "upstream_cases": [
+      "Deferred guarded 1",
+      "Deferred guarded 2"
+    ],
+    "app_args": [
+      "\"Deferred guarded 1\",\"Deferred guarded 2\"",
+      "--reporter=xml",
+      "--use-colour=no",
+      "--order=lex"
+    ],
+    "source_review": "All original worker-creating cases/types in this file not already enabled. Each passes individual worker controls; the grouped framework invocation counts as one JUnit case. Original bodies, sections and bounds preserved.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_libguarded_deferred_instrumented"
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1,
+    "native_worker_counts": [
+      7
+    ]
+  },
+  {
+    "repository": "libguarded",
+    "name": "concurrency_libguarded_lock",
+    "binary": ":concurrency_libguarded_lock_instrumented",
+    "discovery": ":concurrency_libguarded_lock_native",
+    "sources": [
+      "test/test_lock.cpp"
+    ],
+    "framework": "catch2-v2",
+    "case_filter": "*",
+    "upstream_cases": [
+      "exclusive lock basic - cow_guarded<int>",
+      "exclusive lock basic - plain_guarded<int>",
+      "exclusive lock basic - shared_guarded<int>",
+      "exclusive try_lock - cow_guarded<int, std::shared_timed_mutex>",
+      "exclusive try_lock - plain_guarded<int, std::timed_mutex>",
+      "exclusive try_lock - shared_guarded<int, std::timed_mutex>"
+    ],
+    "app_args": [
+      "\"exclusive lock basic - cow_guarded<int>\",\"exclusive lock basic - plain_guarded<int>\",\"exclusive lock basic - shared_guarded<int>\",\"exclusive try_lock - cow_guarded<int\\, std::shared_timed_mutex>\",\"exclusive try_lock - plain_guarded<int\\, std::timed_mutex>\",\"exclusive try_lock - shared_guarded<int\\, std::timed_mutex>\"",
+      "--reporter=xml",
+      "--use-colour=no",
+      "--order=lex"
+    ],
+    "source_review": "All original worker-creating cases/types in this file not already enabled. Each passes individual worker controls; the grouped framework invocation counts as one JUnit case. Original bodies, sections and bounds preserved.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_libguarded_lock_instrumented"
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1,
+    "native_worker_counts": [
+      15
+    ]
+  },
+  {
+    "repository": "libguarded",
+    "name": "concurrency_libguarded_lr",
+    "binary": ":concurrency_libguarded_lr_instrumented",
+    "discovery": ":concurrency_libguarded_lr_native",
+    "sources": [
+      "test/test_lr.cpp"
+    ],
+    "framework": "catch2-v2",
+    "case_filter": "*",
+    "upstream_cases": [
+      "LR guarded 2"
+    ],
+    "app_args": [
+      "\"LR guarded 2\"",
+      "--reporter=xml",
+      "--use-colour=no",
+      "--order=lex"
+    ],
+    "source_review": "All original worker-creating cases/types in this file not already enabled. Each passes individual worker controls; the grouped framework invocation counts as one JUnit case. Original bodies, sections and bounds preserved.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_libguarded_lr_instrumented"
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1,
+    "native_worker_counts": [
+      3
+    ]
+  },
+  {
+    "repository": "libguarded",
+    "name": "concurrency_libguarded_ordered",
+    "binary": ":concurrency_libguarded_ordered_instrumented",
+    "discovery": ":concurrency_libguarded_ordered_native",
+    "sources": [
+      "test/test_ordered.cpp"
+    ],
+    "framework": "catch2-v2",
+    "case_filter": "*",
+    "upstream_cases": [
+      "Ordered guarded 2"
+    ],
+    "app_args": [
+      "\"Ordered guarded 2\"",
+      "--reporter=xml",
+      "--use-colour=no",
+      "--order=lex"
+    ],
+    "source_review": "All original worker-creating cases/types in this file not already enabled. Each passes individual worker controls; the grouped framework invocation counts as one JUnit case. Original bodies, sections and bounds preserved.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_libguarded_ordered_instrumented"
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1,
+    "native_worker_counts": [
+      4
+    ]
+  },
+  {
+    "repository": "libguarded",
+    "name": "concurrency_libguarded_rcu",
+    "binary": ":concurrency_libguarded_rcu_instrumented",
+    "discovery": ":concurrency_libguarded_rcu_native",
+    "sources": [
+      "test/test_rcu.cpp"
+    ],
+    "framework": "catch2-v2",
+    "case_filter": "*",
+    "upstream_cases": [
+      "RCU guarded 1"
+    ],
+    "app_args": [
+      "\"RCU guarded 1\"",
+      "--reporter=xml",
+      "--use-colour=no",
+      "--order=lex"
+    ],
+    "source_review": "All original worker-creating cases/types in this file not already enabled. Each passes individual worker controls; the grouped framework invocation counts as one JUnit case. Original bodies, sections and bounds preserved.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_libguarded_rcu_instrumented"
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1,
+    "native_worker_counts": [
+      17
+    ]
+  },
+  {
+    "repository": "libguarded",
+    "name": "concurrency_libguarded_read_lock",
+    "binary": ":concurrency_libguarded_read_lock_instrumented",
+    "discovery": ":concurrency_libguarded_read_lock_native",
+    "sources": [
+      "test/test_read_lock.cpp"
+    ],
+    "framework": "catch2-v2",
+    "case_filter": "*",
+    "upstream_cases": [
+      "read lock basic - cow_guarded<int>",
+      "read lock basic - shared_guarded<int>",
+      "read lock const - plain_guarded<int>"
+    ],
+    "app_args": [
+      "\"read lock basic - cow_guarded<int>\",\"read lock basic - shared_guarded<int>\",\"read lock const - plain_guarded<int>\"",
+      "--reporter=xml",
+      "--use-colour=no",
+      "--order=lex"
+    ],
+    "source_review": "All original worker-creating cases/types in this file not already enabled. Each passes individual worker controls; the grouped framework invocation counts as one JUnit case. Original bodies, sections and bounds preserved.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_libguarded_read_lock_instrumented"
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1,
+    "native_worker_counts": [
+      12
+    ]
+  },
+  {
+    "repository": "libguarded",
+    "name": "concurrency_libguarded_shared",
+    "binary": ":concurrency_libguarded_shared_instrumented",
+    "discovery": ":concurrency_libguarded_shared_native",
+    "sources": [
+      "test/test_shared.cpp"
+    ],
+    "framework": "catch2-v2",
+    "case_filter": "*",
+    "upstream_cases": [
+      "Shared guarded 1",
+      "Shared guarded 2"
+    ],
+    "app_args": [
+      "\"Shared guarded 1\",\"Shared guarded 2\"",
+      "--reporter=xml",
+      "--use-colour=no",
+      "--order=lex"
+    ],
+    "source_review": "All original worker-creating cases/types in this file not already enabled. Each passes individual worker controls; the grouped framework invocation counts as one JUnit case. Original bodies, sections and bounds preserved.",
+    "native_cases": 1,
+    "native_case_names": [
+      "concurrency_libguarded_shared_instrumented"
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1,
+    "native_worker_counts": [
+      12
+    ]
+  }
+]

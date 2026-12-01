@@ -1,0 +1,11 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["parallel_hashmap/*.h", "tests/*.h", "tests/*test.cc"]),
+    includes = ["."],
+    defines = ["UNORDERED_MAP_CXX17"],
+    linkopts = ["-pthread"],
+)
+
+exports_files(["tests/parallel_flat_hash_map_test.cc", "tests/parallel_flat_hash_map_mutex_test.cc"])

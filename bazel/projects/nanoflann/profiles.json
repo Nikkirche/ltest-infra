@@ -1,0 +1,30 @@
+[
+  {
+    "repository": "nanoflann",
+    "name": "concurrency_nanoflann_build",
+    "binary": ":concurrency_nanoflann_build_instrumented",
+    "discovery": ":concurrency_nanoflann_build_native",
+    "framework": "gtest",
+    "case_filter": "kdtree_concurrent_build.tree_identical_to_serial_uniform:kdtree_concurrent_build.tree_identical_to_serial_leaf_sizes:kdtree_concurrent_build.tree_identical_to_serial_degenerate:kdtree_concurrent_build.dynamic_index_identical_to_serial",
+    "sources": [
+      "tests/test_kdtree_concurrent_build.cpp"
+    ],
+    "source_review": "All original parallel KD-tree build regressions: compare exact tree digest, permutation, geometry and query answers with serial reference for original sizes up to 50000, degenerate distributions and dynamic-index removals. Original six thread configurations (2/3/4/8/16/all cores), repeats, leaf sizes and full assertions preserved. Native discovery must exclude any build compiled with NANOFLANN_NO_THREADS.",
+    "native_cases": 4,
+    "native_case_names": [
+      "kdtree_concurrent_build.tree_identical_to_serial_uniform",
+      "kdtree_concurrent_build.tree_identical_to_serial_leaf_sizes",
+      "kdtree_concurrent_build.tree_identical_to_serial_degenerate",
+      "kdtree_concurrent_build.dynamic_index_identical_to_serial"
+    ],
+    "native_worker_counts": [
+      111,
+      99,
+      241,
+      116
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  }
+]

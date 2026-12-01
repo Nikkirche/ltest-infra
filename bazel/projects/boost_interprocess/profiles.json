@@ -1,0 +1,24 @@
+[
+  {
+    "repository": "boost_interprocess",
+    "name": "concurrency_boost_interprocess_semaphore",
+    "binary": ":boost_interprocess_semaphore_instrumented",
+    "discovery": ":boost_interprocess_semaphore_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "test/semaphore_test.cpp"
+    ],
+    "source_review": "Complete original semaphore driver previously manual after timed-lock approximation failures. Original threaded lock order, timed-lock bounds, worker counts and native assertions/exit status retained; enabled for investigation rather than treated as a PCT pass.",
+    "native_cases": 1,
+    "native_case_names": [
+      "boost_interprocess_semaphore_instrumented"
+    ],
+    "native_worker_counts": [
+      10
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  }
+]

@@ -1,0 +1,240 @@
+[
+  {
+    "repository": "libunifex",
+    "name": "concurrency_libunifex_static_thread_pool",
+    "binary": ":concurrency_libunifex_static_thread_pool_instrumented",
+    "discovery": ":concurrency_libunifex_static_thread_pool_native",
+    "framework": "gtest",
+    "case_filter": "StaticThreadPool.Smoke",
+    "sources": [
+      "test/static_thread_pool_test.cpp"
+    ],
+    "source_review": "Original executor-backed scheduling, cancellation/stop delivery, coroutine thread-affinity, async mutex and bulk/when-any tests. Native controls identify worker-running cases; inline/manual-only paths excluded. Original worker counts, task graphs, repeated cancellation attempts and 100000-iteration mutex bound retained. Original mock return-address helper and native GoogleTest engine reused; compiled product has distinct native/instrumented copies.",
+    "native_cases": 1,
+    "native_case_names": [
+      "StaticThreadPool.Smoke"
+    ],
+    "native_worker_counts": [
+      16
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  },
+  {
+    "repository": "libunifex",
+    "name": "concurrency_libunifex_async_mutex_v1",
+    "binary": ":concurrency_libunifex_async_mutex_v1_instrumented",
+    "discovery": ":concurrency_libunifex_async_mutex_v1_native",
+    "framework": "gtest",
+    "case_filter": "async_mutex_v1.multiple_threads",
+    "sources": [
+      "test/async_mutex_v1_test.cpp"
+    ],
+    "source_review": "Original executor-backed scheduling, cancellation/stop delivery, coroutine thread-affinity, async mutex and bulk/when-any tests. Native controls identify worker-running cases; inline/manual-only paths excluded. Original worker counts, task graphs, repeated cancellation attempts and 100000-iteration mutex bound retained. Original mock return-address helper and native GoogleTest engine reused; compiled product has distinct native/instrumented copies.",
+    "native_cases": 1,
+    "native_case_names": [
+      "async_mutex_v1.multiple_threads"
+    ],
+    "native_worker_counts": [
+      2
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  },
+  {
+    "repository": "libunifex",
+    "name": "concurrency_libunifex_task_scheduler_affinity",
+    "binary": ":concurrency_libunifex_task_scheduler_affinity_instrumented",
+    "discovery": ":concurrency_libunifex_task_scheduler_affinity_native",
+    "framework": "gtest",
+    "case_filter": "TaskSchedulerAffinityTest.TransformSenderOnSeparateThread:TaskSchedulerAffinityTest.InlineThreadHopInCoroutine:TaskSchedulerAffinityTest.CurrentSchedulerTest:TaskSchedulerAffinityTest.CurrentSchedulerIsInheritedTest:TaskSchedulerAffinityTest.ContextRestoredOnCancelTest:TaskSchedulerAffinityTest.ContextRestoredOnErrrorTest:TaskSchedulerAffinityTest.LetDoneCanSwallowCancellationSignalsFromAsyncSenders:TaskSchedulerAffinityTest.DoneSwallowingAwaitableCanSwallowCancellationSignals:TaskSchedulerAffinityTest.StopRequestsDeliveredOnExpectedScheduler:TaskSchedulerAffinityTest.NoRacesInCancellation",
+    "sources": [
+      "test/task_scheduler_affinity_test.cpp"
+    ],
+    "source_review": "Original executor-backed scheduling, cancellation/stop delivery, coroutine thread-affinity, async mutex and bulk/when-any tests. Native controls identify worker-running cases; inline/manual-only paths excluded. Original worker counts, task graphs, repeated cancellation attempts and 100000-iteration mutex bound retained. Original mock return-address helper and native GoogleTest engine reused; compiled product has distinct native/instrumented copies.",
+    "native_cases": 10,
+    "native_case_names": [
+      "TaskSchedulerAffinityTest.TransformSenderOnSeparateThread",
+      "TaskSchedulerAffinityTest.InlineThreadHopInCoroutine",
+      "TaskSchedulerAffinityTest.CurrentSchedulerTest",
+      "TaskSchedulerAffinityTest.CurrentSchedulerIsInheritedTest",
+      "TaskSchedulerAffinityTest.ContextRestoredOnCancelTest",
+      "TaskSchedulerAffinityTest.ContextRestoredOnErrrorTest",
+      "TaskSchedulerAffinityTest.LetDoneCanSwallowCancellationSignalsFromAsyncSenders",
+      "TaskSchedulerAffinityTest.DoneSwallowingAwaitableCanSwallowCancellationSignals",
+      "TaskSchedulerAffinityTest.StopRequestsDeliveredOnExpectedScheduler",
+      "TaskSchedulerAffinityTest.NoRacesInCancellation"
+    ],
+    "native_worker_counts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      3
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 3
+  },
+  {
+    "repository": "libunifex",
+    "name": "concurrency_libunifex_scheduler_hop_stop",
+    "binary": ":concurrency_libunifex_scheduler_hop_stop_instrumented",
+    "discovery": ":concurrency_libunifex_scheduler_hop_stop_native",
+    "framework": "gtest",
+    "case_filter": "scheduler_hop_stop_test.async_pass_acceptor_keeps_value:scheduler_hop_stop_test.async_pass_caller_sees_delivery:scheduler_hop_stop_test.async_pass_thrower_sees_delivery:scheduler_hop_stop_test.async_mutex_does_not_leak_lock:scheduler_hop_stop_test.create_basic_sender_keeps_value",
+    "sources": [
+      "test/scheduler_hop_stop_test.cpp"
+    ],
+    "source_review": "Original executor-backed scheduling, cancellation/stop delivery, coroutine thread-affinity, async mutex and bulk/when-any tests. Native controls identify worker-running cases; inline/manual-only paths excluded. Original worker counts, task graphs, repeated cancellation attempts and 100000-iteration mutex bound retained. Original mock return-address helper and native GoogleTest engine reused; compiled product has distinct native/instrumented copies.",
+    "native_cases": 5,
+    "native_case_names": [
+      "scheduler_hop_stop_test.async_pass_acceptor_keeps_value",
+      "scheduler_hop_stop_test.async_pass_caller_sees_delivery",
+      "scheduler_hop_stop_test.async_pass_thrower_sees_delivery",
+      "scheduler_hop_stop_test.async_mutex_does_not_leak_lock",
+      "scheduler_hop_stop_test.create_basic_sender_keeps_value"
+    ],
+    "native_worker_counts": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 2
+  },
+  {
+    "repository": "libunifex",
+    "name": "concurrency_libunifex_bulk_schedule",
+    "binary": ":concurrency_libunifex_bulk_schedule_instrumented",
+    "discovery": ":concurrency_libunifex_bulk_schedule_native",
+    "framework": "gtest",
+    "case_filter": "bulk.bulk_transform:bulk.cancellation:bulk.Pipeable",
+    "sources": [
+      "test/bulk_schedule_test.cpp"
+    ],
+    "source_review": "Original executor-backed scheduling, cancellation/stop delivery, coroutine thread-affinity, async mutex and bulk/when-any tests. Native controls identify worker-running cases; inline/manual-only paths excluded. Original worker counts, task graphs, repeated cancellation attempts and 100000-iteration mutex bound retained. Original mock return-address helper and native GoogleTest engine reused; compiled product has distinct native/instrumented copies.",
+    "native_cases": 3,
+    "native_case_names": [
+      "bulk.bulk_transform",
+      "bulk.cancellation",
+      "bulk.Pipeable"
+    ],
+    "native_worker_counts": [
+      1,
+      1,
+      1
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  },
+  {
+    "repository": "libunifex",
+    "name": "concurrency_libunifex_stop_when",
+    "binary": ":concurrency_libunifex_stop_when_instrumented",
+    "discovery": ":concurrency_libunifex_stop_when_native",
+    "framework": "gtest",
+    "case_filter": "StopWhen.SourceCompletesFirst:StopWhen.TriggerCompletesFirst:StopWhen.CancelledFromParent:StopWhen.Pipeable",
+    "sources": [
+      "test/stop_when_test.cpp"
+    ],
+    "source_review": "Original executor-backed scheduling, cancellation/stop delivery, coroutine thread-affinity, async mutex and bulk/when-any tests. Native controls identify worker-running cases; inline/manual-only paths excluded. Original worker counts, task graphs, repeated cancellation attempts and 100000-iteration mutex bound retained. Original mock return-address helper and native GoogleTest engine reused; compiled product has distinct native/instrumented copies.",
+    "native_cases": 4,
+    "native_case_names": [
+      "StopWhen.SourceCompletesFirst",
+      "StopWhen.TriggerCompletesFirst",
+      "StopWhen.CancelledFromParent",
+      "StopWhen.Pipeable"
+    ],
+    "native_worker_counts": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  },
+  {
+    "repository": "libunifex",
+    "name": "concurrency_libunifex_when_any",
+    "binary": ":concurrency_libunifex_when_any_instrumented",
+    "discovery": ":concurrency_libunifex_when_any_native",
+    "framework": "gtest",
+    "case_filter": "when_any_test.returnValues:when_any_test.order:when_any_test.cancel",
+    "sources": [
+      "test/when_any_test.cpp"
+    ],
+    "source_review": "Original executor-backed scheduling, cancellation/stop delivery, coroutine thread-affinity, async mutex and bulk/when-any tests. Native controls identify worker-running cases; inline/manual-only paths excluded. Original worker counts, task graphs, repeated cancellation attempts and 100000-iteration mutex bound retained. Original mock return-address helper and native GoogleTest engine reused; compiled product has distinct native/instrumented copies.",
+    "native_cases": 3,
+    "native_case_names": [
+      "when_any_test.returnValues",
+      "when_any_test.order",
+      "when_any_test.cancel"
+    ],
+    "native_worker_counts": [
+      1,
+      1,
+      1
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  },
+  {
+    "repository": "libunifex",
+    "name": "concurrency_libunifex_scope_threads",
+    "binary": ":libunifex_async_scope_instrumented",
+    "discovery": ":libunifex_async_scope_discovery",
+    "framework": "gtest",
+    "case_filter": "async_scope_test.lots_of_threads_works",
+    "sources": [
+      "test/async_scope_test.cpp"
+    ],
+    "source_review": "Original worker stress case omitted from the retained selection; all upstream loop/thread counts, assertions and completion behavior retained, without defining a work-size override.",
+    "native_cases": 1,
+    "native_case_names": [
+      "async_scope_test.lots_of_threads_works"
+    ],
+    "native_worker_counts": [
+      1001
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  },
+  {
+    "repository": "libunifex",
+    "name": "concurrency_libunifex_mutex_v2_threads",
+    "binary": ":libunifex_mutex_and_stop_instrumented",
+    "discovery": ":libunifex_mutex_and_stop_discovery",
+    "framework": "gtest",
+    "case_filter": "async_mutex_v2.multiple_threads",
+    "sources": [
+      "test/async_mutex_v2_test.cpp"
+    ],
+    "source_review": "Original worker stress case omitted from the retained selection; all upstream loop/thread counts, assertions and completion behavior retained, without defining a work-size override.",
+    "native_cases": 1,
+    "native_case_names": [
+      "async_mutex_v2.multiple_threads"
+    ],
+    "native_worker_counts": [
+      2
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  }
+]

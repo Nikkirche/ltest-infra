@@ -1,0 +1,11 @@
+[
+  {
+    "name": "concurrency_trompeloeil_thread_terror",
+    "srcs": [
+      "@trompeloeil//:test/thread_terror.cpp"
+    ],
+    "deps": [
+      "@trompeloeil//:headers"
+    ]
+  }
+]

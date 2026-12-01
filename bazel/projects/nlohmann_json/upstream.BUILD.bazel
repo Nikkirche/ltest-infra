@@ -1,0 +1,7 @@
+package(default_visibility = ["//visibility:public"])
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/**/*.hpp", "tests/thirdparty/doctest/*.h"]),
+    includes = ["include", "tests/thirdparty/doctest"],
+)
+exports_files(["tests/src/unit-file_input.cpp"])

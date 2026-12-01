@@ -1,0 +1,68 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["cds/**/*.h", "test/include/**/*.h", "test/unit/queue/*.h", "test/unit/stack/*.h", "test/unit/pqueue/*.h", "test/unit/deque/*.h", "test/unit/list/*.h"]),
+    includes = [".", "test/include", "test/unit/queue"],
+    linkopts = ["-pthread", "-latomic"],
+)
+
+filegroup(
+    name = "sources",
+    srcs = glob(["src/*.cpp"]),
+)
+
+filegroup(
+    name = "queue_test_sources",
+    srcs = [
+        "test/unit/main.cpp",
+        "test/unit/queue/msqueue_hp.cpp",
+        "test/unit/queue/msqueue_dhp.cpp",
+        "test/unit/queue/vyukov_mpmc_queue.cpp",
+        "test/unit/queue/weak_ringbuffer.cpp",
+        "test/unit/queue/rwqueue.cpp",
+    ],
+)
+
+filegroup(
+    name = "stack_test_sources",
+    srcs = [
+        "test/unit/main.cpp",
+        "test/unit/stack/fcstack.cpp",
+        "test/unit/stack/intrusive_fcstack.cpp",
+        "test/unit/stack/intrusive_treiber_stack_dhp.cpp",
+        "test/unit/stack/intrusive_treiber_stack_hp.cpp",
+        "test/unit/stack/intrusive_treiber_stack_custom_hp.cpp",
+        "test/unit/stack/treiber_stack_dhp.cpp",
+        "test/unit/stack/treiber_stack_hp.cpp",
+    ],
+)
+
+filegroup(
+    name = "remaining_queue_test_sources",
+    srcs = ["test/unit/main.cpp"] + glob(
+        ["test/unit/queue/*.cpp"],
+        exclude = [
+            "test/unit/queue/msqueue_hp.cpp",
+            "test/unit/queue/msqueue_dhp.cpp",
+            "test/unit/queue/vyukov_mpmc_queue.cpp",
+            "test/unit/queue/weak_ringbuffer.cpp",
+            "test/unit/queue/rwqueue.cpp",
+        ],
+    ),
+)
+
+
+filegroup(
+    name = "deque_and_pqueue_test_sources",
+    srcs = ["test/unit/main.cpp"] + glob(["test/unit/deque/*.cpp", "test/unit/pqueue/*.cpp"]),
+)
+
+
+[
+    filegroup(
+        name = family + "_list_test_sources",
+        srcs = ["test/unit/main.cpp"] + glob(["test/unit/list/*" + family + "*.cpp"]),
+    )
+    for family in ["iterable", "lazy", "michael"]
+]

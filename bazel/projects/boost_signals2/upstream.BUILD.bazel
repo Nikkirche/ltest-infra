@@ -1,0 +1,11 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/**/*.hpp"]),
+    includes = ["include"],
+    linkopts = ["-pthread"],
+)
+
+exports_files(["test/connection_test.cpp", "test/shared_connection_block_test.cpp", "test/deadlock_regression_test.cpp", "test/threading_models_test.cpp"])
+exports_files(["test/mutex_test.cpp"])

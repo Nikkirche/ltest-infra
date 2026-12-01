@@ -1,0 +1,30 @@
+[
+  {
+    "repository": "soundio",
+    "name": "concurrency_soundio_threaded_ring",
+    "binary": ":soundio_ring_buffer_instrumented",
+    "discovery": ":soundio_ring_buffer_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "app_args": [
+      "ring buffer threaded"
+    ],
+    "sources": [
+      "test/unit_tests.c"
+    ],
+    "completion_markers": [
+      "testing ring buffer threaded...OK"
+    ],
+    "source_review": "Original indirect soundio_os_thread_create reader/writer ring-buffer test missed by the initial text scanner. Supported upstream substring filter selects exactly this helper; both workers execute at least 100000 original iterations, every fill/free bound is asserted, and final expected write-minus-read fill count is checked. Compiled product sources are instrumented separately from native control.",
+    "native_cases": 1,
+    "native_case_names": [
+      "soundio_ring_buffer_instrumented"
+    ],
+    "native_worker_counts": [
+      2
+    ],
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  }
+]

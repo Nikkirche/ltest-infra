@@ -1,0 +1,8 @@
+{
+  "programs": [
+    "libavformat/tests/fifo_muxer",
+    "libavutil/tests/cpu_init",
+    "libswscale/tests/unscaled_threaded",
+    "tests/api/api-threadmessage-test"
+  ]
+}

@@ -1,0 +1,90 @@
+[
+  {
+    "name": "concurrency_xenium_harris_michael_hash_map",
+    "srcs": [
+      "@xenium//:test/harris_michael_hash_map_test.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@xenium//:headers",
+      "@googletest//:gtest"
+    ]
+  },
+  {
+    "name": "concurrency_xenium_harris_michael_list_based_set",
+    "srcs": [
+      "@xenium//:test/harris_michael_list_based_set_test.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@xenium//:headers",
+      "@googletest//:gtest"
+    ]
+  },
+  {
+    "name": "concurrency_xenium_kirsch_bounded_kfifo_queue",
+    "srcs": [
+      "@xenium//:test/kirsch_bounded_kfifo_queue_test.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@xenium//:headers",
+      "@googletest//:gtest"
+    ]
+  },
+  {
+    "name": "concurrency_xenium_kirsch_kfifo_queue",
+    "srcs": [
+      "@xenium//:test/kirsch_kfifo_queue_test.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@xenium//:headers",
+      "@googletest//:gtest"
+    ]
+  },
+  {
+    "name": "concurrency_xenium_nikolaev_bounded_queue",
+    "srcs": [
+      "@xenium//:test/nikolaev_bounded_queue_test.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@xenium//:headers",
+      "@googletest//:gtest"
+    ]
+  },
+  {
+    "name": "concurrency_xenium_nikolaev_queue",
+    "srcs": [
+      "@xenium//:test/nikolaev_queue_test.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@xenium//:headers",
+      "@googletest//:gtest"
+    ]
+  },
+  {
+    "name": "concurrency_xenium_ramalhete_queue",
+    "srcs": [
+      "@xenium//:test/ramalhete_queue_test.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@xenium//:headers",
+      "@googletest//:gtest"
+    ]
+  },
+  {
+    "name": "concurrency_xenium_vyukov_hash_map",
+    "srcs": [
+      "@xenium//:test/vyukov_hash_map_test.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      "@xenium//:headers",
+      "@googletest//:gtest"
+    ]
+  }
+]

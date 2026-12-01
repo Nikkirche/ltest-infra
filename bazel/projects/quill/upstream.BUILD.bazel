@@ -1,0 +1,11 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "test/misc/*.h", "test/bundled/**/*.h"]),
+    includes = ["include", "test", "test/bundled"],
+    defines = ["QUILL_ENABLE_ASSERTIONS"],
+    linkopts = ["-pthread"],
+)
+
+exports_files(["test/misc/TestMain.cpp", "test/unit_tests/BoundedQueueTest.cpp", "test/unit_tests/UnboundedQueueTest.cpp", "test/unit_tests/SequentialThreadIdTest.cpp"])

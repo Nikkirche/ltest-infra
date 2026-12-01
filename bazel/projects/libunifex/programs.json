@@ -1,0 +1,128 @@
+[
+  {
+    "name": "concurrency_libunifex_static_thread_pool",
+    "srcs": [
+      "@libunifex//:test/static_thread_pool_test.cpp",
+      "@libunifex//:test/get_return_address_mock.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      ":libunifex_library",
+      "@libunifex//:test_config",
+      "@googletest//:gmock"
+    ],
+    "native_deps": [
+      ":libunifex_native_library",
+      "@libunifex//:test_config",
+      "@googletest//:gmock"
+    ]
+  },
+  {
+    "name": "concurrency_libunifex_async_mutex_v1",
+    "srcs": [
+      "@libunifex//:test/async_mutex_v1_test.cpp",
+      "@libunifex//:test/get_return_address_mock.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      ":libunifex_library",
+      "@libunifex//:test_config",
+      "@googletest//:gmock"
+    ],
+    "native_deps": [
+      ":libunifex_native_library",
+      "@libunifex//:test_config",
+      "@googletest//:gmock"
+    ]
+  },
+  {
+    "name": "concurrency_libunifex_task_scheduler_affinity",
+    "srcs": [
+      "@libunifex//:test/task_scheduler_affinity_test.cpp",
+      "@libunifex//:test/get_return_address_mock.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      ":libunifex_library",
+      "@libunifex//:test_config",
+      "@googletest//:gmock"
+    ],
+    "native_deps": [
+      ":libunifex_native_library",
+      "@libunifex//:test_config",
+      "@googletest//:gmock"
+    ]
+  },
+  {
+    "name": "concurrency_libunifex_scheduler_hop_stop",
+    "srcs": [
+      "@libunifex//:test/scheduler_hop_stop_test.cpp",
+      "@libunifex//:test/get_return_address_mock.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      ":libunifex_library",
+      "@libunifex//:test_config",
+      "@googletest//:gmock"
+    ],
+    "native_deps": [
+      ":libunifex_native_library",
+      "@libunifex//:test_config",
+      "@googletest//:gmock"
+    ]
+  },
+  {
+    "name": "concurrency_libunifex_bulk_schedule",
+    "srcs": [
+      "@libunifex//:test/bulk_schedule_test.cpp",
+      "@libunifex//:test/get_return_address_mock.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      ":libunifex_library",
+      "@libunifex//:test_config",
+      "@googletest//:gmock"
+    ],
+    "native_deps": [
+      ":libunifex_native_library",
+      "@libunifex//:test_config",
+      "@googletest//:gmock"
+    ]
+  },
+  {
+    "name": "concurrency_libunifex_stop_when",
+    "srcs": [
+      "@libunifex//:test/stop_when_test.cpp",
+      "@libunifex//:test/get_return_address_mock.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      ":libunifex_library",
+      "@libunifex//:test_config",
+      "@googletest//:gmock"
+    ],
+    "native_deps": [
+      ":libunifex_native_library",
+      "@libunifex//:test_config",
+      "@googletest//:gmock"
+    ]
+  },
+  {
+    "name": "concurrency_libunifex_when_any",
+    "srcs": [
+      "@libunifex//:test/when_any_test.cpp",
+      "@libunifex//:test/get_return_address_mock.cpp",
+      "@googletest//:googletest/src/gtest_main.cc"
+    ],
+    "deps": [
+      ":libunifex_library",
+      "@libunifex//:test_config",
+      "@googletest//:gmock"
+    ],
+    "native_deps": [
+      ":libunifex_native_library",
+      "@libunifex//:test_config",
+      "@googletest//:gmock"
+    ]
+  }
+]

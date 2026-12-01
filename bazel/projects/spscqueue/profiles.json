@@ -1,0 +1,25 @@
+[
+  {
+    "repository": "spscqueue",
+    "name": "concurrency_rigtorp_spscqueue",
+    "binary": ":rigtorp_spscqueue_instrumented",
+    "discovery": ":concurrency_rigtorp_spscqueue_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "src/SPSCQueueTest.cpp"
+    ],
+    "source_review": "Whole original assertion harness, including 100000 producer/consumer transfers and reference sum checks; no loop changes.",
+    "app_args": [],
+    "shard_count": 1,
+    "native_cases": 1,
+    "rounds": 1,
+    "execution_timeout": 60,
+    "native_case_names": [
+      "rigtorp_spscqueue_instrumented"
+    ],
+    "native_worker_creations": {
+      "concurrency_rigtorp_spscqueue_native": 1
+    }
+  }
+]

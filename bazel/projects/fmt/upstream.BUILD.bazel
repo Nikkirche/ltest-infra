@@ -1,0 +1,16 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/fmt/*.h", "test/*.h"]),
+    includes = ["include", "test"],
+    linkopts = ["-pthread"],
+)
+
+filegroup(
+    name = "sources",
+    srcs = ["src/format.cc", "src/os.cc"],
+)
+
+exports_files(["test/format-test.cc", "test/test-main.cc", "test/gtest-extra.cc", "test/util.cc"])
+exports_files(["test/os-test.cc", "test/scan-test.cc", "src/os.cc"])

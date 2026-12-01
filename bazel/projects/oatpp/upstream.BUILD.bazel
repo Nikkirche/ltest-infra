@@ -1,0 +1,11 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.hh", "**/*.hxx", "**/*.ipp", "**/*.inl", "**/*.inc", "**/*.tcc", "**/*.c"]),
+    includes = ["src", "test"],
+    defines = [],
+    linkopts = ["-Wl,--gc-sections"],
+)
+
+exports_files(["test/oatpp/encoding/Base64Test.cpp", "src/oatpp/encoding/Base64.cpp", "src/oatpp/Environment.cpp", "src/oatpp/base/Log.cpp", "src/oatpp/base/Countable.cpp", "src/oatpp/data/type/Primitive.cpp", "src/oatpp/data/type/Type.cpp", "src/oatpp/data/share/MemoryLabel.cpp", "src/oatpp/data/stream/BufferStream.cpp", "src/oatpp/data/stream/Stream.cpp", "src/oatpp/utils/Conversion.cpp", "src/oatpp/utils/Binary.cpp", "src/oatpp/utils/CRC32.cpp", "src/oatpp/utils/Random.cpp", "src/oatpp/utils/String.cpp", "src/oatpp/utils/parser/ParsingError.cpp", "src/oatpp/utils/parser/Caret.cpp", "src/oatpp/async/Error.cpp", "src/oatpp/async/Processor.cpp", "src/oatpp/async/CoroutineWaitList.cpp", "src/oatpp/async/ConditionVariable.cpp", "src/oatpp/async/Lock.cpp", "src/oatpp/async/Executor.cpp", "src/oatpp/async/Coroutine.cpp", "src/oatpp/async/worker/IOEventWorker_stub.cpp", "src/oatpp/async/worker/TimerWorker.cpp", "src/oatpp/async/worker/Worker.cpp", "src/oatpp/async/worker/IOWorker.cpp", "src/oatpp/async/worker/IOEventWorker_kqueue.cpp", "src/oatpp/async/worker/IOEventWorker_common.cpp", "src/oatpp/async/worker/IOEventWorker_epoll.cpp", "src/oatpp/concurrency/SpinLock.cpp", "src/oatpp/concurrency/Utils.cpp", "src/oatpp/data/buffer/Processor.cpp", "src/oatpp/data/buffer/IOBuffer.cpp", "src/oatpp/data/buffer/FIFOBuffer.cpp", "src/oatpp-test/UnitTest.cpp"])

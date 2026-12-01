@@ -1,0 +1,25 @@
+package(default_visibility = ["//visibility:public"])
+
+exports_files(["test/test_lr.cpp", "test/test_ordered.cpp"])
+exports_files([
+    "test/test_cow.cpp",
+    "test/test_deferred.cpp",
+    "test/test_lock.cpp",
+    "test/test_rcu.cpp",
+    "test/test_read_lock.cpp",
+    "test/test_shared.cpp",
+])
+
+cc_library(
+    name = "concurrency_test_headers",
+    hdrs = glob(["test/*.cpp"]),
+    includes = ["."],
+    deps = [":headers"],
+)
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["src/*.h"]) + ["test/catch2/catch.hpp"],
+    includes = ["src", "test"],
+    linkopts = ["-pthread"],
+)

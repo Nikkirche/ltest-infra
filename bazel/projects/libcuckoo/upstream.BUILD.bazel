@@ -1,0 +1,21 @@
+package(default_visibility = ["//visibility:public"])
+
+exports_files(["tests/unit-tests/test_runner.cc"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob([
+        "libcuckoo/*.hh",
+        "libcuckoo-c/*.h",
+        "tests/unit-tests/*.h",
+        "tests/unit-tests/*.hh",
+    ]),
+    textual_hdrs = ["libcuckoo-c/cuckoo_table_template.cc"],
+    includes = [".", "tests/unit-tests"],
+    linkopts = ["-pthread", "-latomic"],
+)
+
+filegroup(
+    name = "test_sources",
+    srcs = glob(["tests/unit-tests/*.cc"], exclude = ["tests/unit-tests/test_runner.cc"]),
+)

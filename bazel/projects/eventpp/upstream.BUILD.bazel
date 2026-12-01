@@ -1,0 +1,30 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "catch2_headers",
+    hdrs = ["tests/catch.hpp"],
+    strip_include_prefix = "tests",
+    include_prefix = "catch2",
+)
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/**/*.h", "tests/unittest/*.h"]),
+    includes = ["include"],
+    deps = [":catch2_headers"],
+    linkopts = ["-pthread"],
+)
+
+filegroup(
+    name = "functional_sources",
+    srcs = [
+        "tests/unittest/test_callbacklist_basic.cpp",
+        "tests/unittest/test_callbacklist_ctors.cpp",
+        "tests/unittest/test_dispatcher_basic.cpp",
+        "tests/unittest/test_queue_basic.cpp",
+        "tests/unittest/test_queue_ctors.cpp",
+        "tests/unittest/test_queue_ordered_list.cpp",
+    ],
+)
+
+exports_files(["tests/unittest/test_queue_multithread.cpp"])

@@ -1,0 +1,11 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.hh", "**/*.hxx", "**/*.ipp", "**/*.inl", "**/*.inc", "**/*.tcc", "**/*.c"]),
+    includes = ["src", "src/platform/posix", "src/tests/unit"],
+    defines = [],
+    linkopts = ["-Wl,--gc-sections", "-pthread"],
+)
+
+exports_files(["src/tests/unit/test_platform_str.c", "src/platform/posix/platform.c", "src/utils/debug.c", "src/utils/atomic_utils.c", "src/utils/debug_module_names.c"])

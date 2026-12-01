@@ -1,0 +1,21 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["tlx/**/*.hpp"]),
+    includes = ["."],
+    linkopts = ["-pthread"],
+)
+
+exports_files(["tests/semaphore_test.cpp", "tests/thread_barrier_test.cpp", "tests/thread_pool_test.cpp", "tlx/cmdline_parser.cpp", "tlx/string/parse_si_iec_units.cpp", "tlx/die/core.cpp", "tlx/thread_pool.cpp"])
+
+exports_files(["tests/sort_parallel_mergesort_test.cpp", "tests/sort_strings_parallel_test.cpp", "tlx/logger/core.cpp", "tlx/timestamp.cpp"])
+
+cc_library(
+    name = "concurrency_headers",
+    hdrs = glob(["tlx/**/*.hpp", "tests/*.hpp"]),
+    includes = ["."],
+    linkopts = ["-pthread"],
+)
+
+exports_files(["tlx/algorithm/parallel_multiway_merge.cpp", "tlx/multi_timer.cpp"])

@@ -1,0 +1,421 @@
+[
+  {
+    "name": "concurrency_taskflow_spsc",
+    "srcs": [
+      "//projects/taskflow:adapters/concurrency_taskflow_spsc.cpp",
+      "frameworks/doctest_main.cpp"
+    ],
+    "deps": [
+      "@taskflow//:headers",
+      "@taskflow//:concurrency_test_headers",
+      ":concurrency_taskflow_doctest_runtime"
+    ],
+    "upstream_source": "unittests/test_spsc.cpp"
+  },
+  {
+    "name": "concurrency_taskflow_object_pool",
+    "srcs": [
+      "//projects/taskflow:adapters/concurrency_taskflow_object_pool.cpp",
+      "frameworks/doctest_main.cpp"
+    ],
+    "deps": [
+      "@taskflow//:headers",
+      "@taskflow//:concurrency_test_headers",
+      ":concurrency_taskflow_doctest_runtime"
+    ],
+    "upstream_source": "unittests/test_object_pool.cpp"
+  },
+  {
+    "name": "concurrency_taskflow_notifiers",
+    "srcs": [
+      "//projects/taskflow:adapters/concurrency_taskflow_notifiers.cpp",
+      "frameworks/doctest_main.cpp"
+    ],
+    "deps": [
+      "@taskflow//:headers",
+      "@taskflow//:concurrency_test_headers",
+      ":concurrency_taskflow_doctest_runtime"
+    ],
+    "upstream_source": "unittests/test_notifiers.cpp"
+  },
+  {
+    "name": "concurrency_taskflow_utility",
+    "srcs": [
+      "//projects/taskflow:adapters/concurrency_taskflow_utility.cpp",
+      "frameworks/doctest_main.cpp"
+    ],
+    "deps": [
+      "@taskflow//:headers",
+      "@taskflow//:concurrency_test_headers",
+      ":concurrency_taskflow_doctest_runtime"
+    ],
+    "upstream_source": "unittests/test_utility.cpp"
+  },
+  {
+    "name": "concurrency_taskflow_basics",
+    "srcs": [
+      "//projects/taskflow:adapters/concurrency_taskflow_basics.cpp",
+      "frameworks/doctest_main.cpp"
+    ],
+    "deps": [
+      "@taskflow//:headers",
+      "@taskflow//:concurrency_test_headers",
+      ":concurrency_taskflow_doctest_runtime"
+    ],
+    "upstream_source": "unittests/test_basics.cpp"
+  },
+  {
+    "name": "concurrency_taskflow_work_stealing",
+    "srcs": [
+      "//projects/taskflow:adapters/concurrency_taskflow_work_stealing.cpp",
+      "frameworks/doctest_main.cpp"
+    ],
+    "deps": [
+      "@taskflow//:headers",
+      "@taskflow//:concurrency_test_headers",
+      ":concurrency_taskflow_doctest_runtime"
+    ],
+    "upstream_source": "unittests/test_work_stealing.cpp"
+  },
+  {
+    "name": "concurrency_taskflow_asyncs",
+    "srcs": [
+      "//projects/taskflow:adapters/concurrency_taskflow_asyncs.cpp",
+      "frameworks/doctest_main.cpp"
+    ],
+    "deps": [
+      "@taskflow//:headers",
+      "@taskflow//:concurrency_test_headers",
+      ":concurrency_taskflow_doctest_runtime"
+    ],
+    "upstream_source": "unittests/test_asyncs.cpp"
+  },
+  {
+    "name": "concurrency_taskflow_dependent_asyncs",
+    "srcs": [
+      "//projects/taskflow:adapters/concurrency_taskflow_dependent_asyncs.cpp",
+      "frameworks/doctest_main.cpp"
+    ],
+    "deps": [
+      "@taskflow//:headers",
+      "@taskflow//:concurrency_test_headers",
+      ":concurrency_taskflow_doctest_runtime"
+    ],
+    "upstream_source": "unittests/test_dependent_asyncs.cpp"
+  },
+  {
+    "name": "concurrency_taskflow_subflows",
+    "srcs": [
+      "//projects/taskflow:adapters/concurrency_taskflow_subflows.cpp",
+      "frameworks/doctest_main.cpp"
+    ],
+    "deps": [
+      "@taskflow//:headers",
+      "@taskflow//:concurrency_test_headers",
+      ":concurrency_taskflow_doctest_runtime"
+    ],
+    "upstream_source": "unittests/test_subflows.cpp"
+  },
+  {
+    "name": "concurrency_taskflow_control_flow",
+    "srcs": [
+      "//projects/taskflow:adapters/concurrency_taskflow_control_flow.cpp",
+      "frameworks/doctest_main.cpp"
+    ],
+    "deps": [
+      "@taskflow//:headers",
+      "@taskflow//:concurrency_test_headers",
+      ":concurrency_taskflow_doctest_runtime"
+    ],
+    "upstream_source": "unittests/test_control_flow.cpp"
+  },
+  {
+    "name": "concurrency_taskflow_semaphores",
+    "srcs": [
+      "//projects/taskflow:adapters/concurrency_taskflow_semaphores.cpp",
+      "frameworks/doctest_main.cpp"
+    ],
+    "deps": [
+      "@taskflow//:headers",
+      "@taskflow//:concurrency_test_headers",
+      ":concurrency_taskflow_doctest_runtime"
+    ],
+    "upstream_source": "unittests/test_semaphores.cpp"
+  },
+  {
+    "name": "concurrency_taskflow_movable",
+    "srcs": [
+      "//projects/taskflow:adapters/concurrency_taskflow_movable.cpp",
+      "frameworks/doctest_main.cpp"
+    ],
+    "deps": [
+      "@taskflow//:headers",
+      "@taskflow//:concurrency_test_headers",
+      ":concurrency_taskflow_doctest_runtime"
+    ],
+    "upstream_source": "unittests/test_movable.cpp"
+  },
+  {
+    "name": "concurrency_taskflow_cancellation",
+    "srcs": [
+      "//projects/taskflow:adapters/concurrency_taskflow_cancellation.cpp",
+      "frameworks/doctest_main.cpp"
+    ],
+    "deps": [
+      "@taskflow//:headers",
+      "@taskflow//:concurrency_test_headers",
+      ":concurrency_taskflow_doctest_runtime"
+    ],
+    "upstream_source": "unittests/test_cancellation.cpp"
+  },
+  {
+    "name": "concurrency_taskflow_partitioners",
+    "srcs": [
+      "//projects/taskflow:adapters/concurrency_taskflow_partitioners.cpp",
+      "frameworks/doctest_main.cpp"
+    ],
+    "deps": [
+      "@taskflow//:headers",
+      "@taskflow//:concurrency_test_headers",
+      ":concurrency_taskflow_doctest_runtime"
+    ],
+    "upstream_source": "unittests/test_partitioners.cpp"
+  },
+  {
+    "name": "concurrency_taskflow_for_each",
+    "srcs": [
+      "//projects/taskflow:adapters/concurrency_taskflow_for_each.cpp",
+      "frameworks/doctest_main.cpp"
+    ],
+    "deps": [
+      "@taskflow//:headers",
+      "@taskflow//:concurrency_test_headers",
+      ":concurrency_taskflow_doctest_runtime"
+    ],
+    "upstream_source": "unittests/test_for_each.cpp"
+  },
+  {
+    "name": "concurrency_taskflow_reduce",
+    "srcs": [
+      "//projects/taskflow:adapters/concurrency_taskflow_reduce.cpp",
+      "frameworks/doctest_main.cpp"
+    ],
+    "deps": [
+      "@taskflow//:headers",
+      "@taskflow//:concurrency_test_headers",
+      ":concurrency_taskflow_doctest_runtime"
+    ],
+    "upstream_source": "unittests/test_reduce.cpp"
+  },
+  {
+    "name": "concurrency_taskflow_transform",
+    "srcs": [
+      "//projects/taskflow:adapters/concurrency_taskflow_transform.cpp",
+      "frameworks/doctest_main.cpp"
+    ],
+    "deps": [
+      "@taskflow//:headers",
+      "@taskflow//:concurrency_test_headers",
+      ":concurrency_taskflow_doctest_runtime"
+    ],
+    "upstream_source": "unittests/test_transform.cpp"
+  },
+  {
+    "name": "concurrency_taskflow_sort",
+    "srcs": [
+      "//projects/taskflow:adapters/concurrency_taskflow_sort.cpp",
+      "frameworks/doctest_main.cpp"
+    ],
+    "deps": [
+      "@taskflow//:headers",
+      "@taskflow//:concurrency_test_headers",
+      ":concurrency_taskflow_doctest_runtime"
+    ],
+    "upstream_source": "unittests/test_sort.cpp"
+  },
+  {
+    "name": "concurrency_taskflow_scan",
+    "srcs": [
+      "//projects/taskflow:adapters/concurrency_taskflow_scan.cpp",
+      "frameworks/doctest_main.cpp"
+    ],
+    "deps": [
+      "@taskflow//:headers",
+      "@taskflow//:concurrency_test_headers",
+      ":concurrency_taskflow_doctest_runtime"
+    ],
+    "upstream_source": "unittests/test_scan.cpp"
+  },
+  {
+    "name": "concurrency_taskflow_find",
+    "srcs": [
+      "//projects/taskflow:adapters/concurrency_taskflow_find.cpp",
+      "frameworks/doctest_main.cpp"
+    ],
+    "deps": [
+      "@taskflow//:headers",
+      "@taskflow//:concurrency_test_headers",
+      ":concurrency_taskflow_doctest_runtime"
+    ],
+    "upstream_source": "unittests/test_find.cpp"
+  },
+  {
+    "name": "concurrency_taskflow_modules",
+    "srcs": [
+      "//projects/taskflow:adapters/concurrency_taskflow_modules.cpp",
+      "frameworks/doctest_main.cpp"
+    ],
+    "deps": [
+      "@taskflow//:headers",
+      "@taskflow//:concurrency_test_headers",
+      ":concurrency_taskflow_doctest_runtime"
+    ],
+    "upstream_source": "unittests/test_modules.cpp"
+  },
+  {
+    "name": "concurrency_taskflow_merge",
+    "srcs": [
+      "//projects/taskflow:adapters/concurrency_taskflow_merge.cpp",
+      "frameworks/doctest_main.cpp"
+    ],
+    "deps": [
+      "@taskflow//:headers",
+      "@taskflow//:concurrency_test_headers",
+      ":concurrency_taskflow_doctest_runtime"
+    ],
+    "upstream_source": "unittests/test_merge.cpp"
+  },
+  {
+    "name": "concurrency_taskflow_traversals",
+    "srcs": [
+      "//projects/taskflow:adapters/concurrency_taskflow_traversals.cpp",
+      "frameworks/doctest_main.cpp"
+    ],
+    "deps": [
+      "@taskflow//:headers",
+      "@taskflow//:concurrency_test_headers",
+      ":concurrency_taskflow_doctest_runtime"
+    ],
+    "upstream_source": "unittests/test_traversals.cpp"
+  },
+  {
+    "name": "concurrency_taskflow_runtimes",
+    "srcs": [
+      "//projects/taskflow:adapters/concurrency_taskflow_runtimes.cpp",
+      "frameworks/doctest_main.cpp"
+    ],
+    "deps": [
+      "@taskflow//:headers",
+      "@taskflow//:concurrency_test_headers",
+      ":concurrency_taskflow_doctest_runtime"
+    ],
+    "upstream_source": "unittests/test_runtimes.cpp"
+  },
+  {
+    "name": "concurrency_taskflow_task_group",
+    "srcs": [
+      "//projects/taskflow:adapters/concurrency_taskflow_task_group.cpp",
+      "frameworks/doctest_main.cpp"
+    ],
+    "deps": [
+      "@taskflow//:headers",
+      "@taskflow//:concurrency_test_headers",
+      ":concurrency_taskflow_doctest_runtime"
+    ],
+    "upstream_source": "unittests/test_task_group.cpp"
+  },
+  {
+    "name": "concurrency_taskflow_pipelines",
+    "srcs": [
+      "//projects/taskflow:adapters/concurrency_taskflow_pipelines.cpp",
+      "frameworks/doctest_main.cpp"
+    ],
+    "deps": [
+      "@taskflow//:headers",
+      "@taskflow//:concurrency_test_headers",
+      ":concurrency_taskflow_doctest_runtime"
+    ],
+    "upstream_source": "unittests/test_pipelines.cpp"
+  },
+  {
+    "name": "concurrency_taskflow_scalable_pipelines",
+    "srcs": [
+      "//projects/taskflow:adapters/concurrency_taskflow_scalable_pipelines.cpp",
+      "frameworks/doctest_main.cpp"
+    ],
+    "deps": [
+      "@taskflow//:headers",
+      "@taskflow//:concurrency_test_headers",
+      ":concurrency_taskflow_doctest_runtime"
+    ],
+    "upstream_source": "unittests/test_scalable_pipelines.cpp"
+  },
+  {
+    "name": "concurrency_taskflow_data_pipelines",
+    "srcs": [
+      "//projects/taskflow:adapters/concurrency_taskflow_data_pipelines.cpp",
+      "frameworks/doctest_main.cpp"
+    ],
+    "deps": [
+      "@taskflow//:headers",
+      "@taskflow//:concurrency_test_headers",
+      ":concurrency_taskflow_doctest_runtime"
+    ],
+    "upstream_source": "unittests/test_data_pipelines.cpp"
+  },
+  {
+    "name": "concurrency_taskflow_fill",
+    "srcs": [
+      "//projects/taskflow:adapters/concurrency_taskflow_fill.cpp",
+      "frameworks/doctest_main.cpp"
+    ],
+    "deps": [
+      "@taskflow//:headers",
+      "@taskflow//:concurrency_test_headers",
+      ":concurrency_taskflow_doctest_runtime"
+    ],
+    "upstream_source": "unittests/test_fill.cpp"
+  },
+  {
+    "name": "concurrency_taskflow_generate",
+    "srcs": [
+      "//projects/taskflow:adapters/concurrency_taskflow_generate.cpp",
+      "frameworks/doctest_main.cpp"
+    ],
+    "deps": [
+      "@taskflow//:headers",
+      "@taskflow//:concurrency_test_headers",
+      ":concurrency_taskflow_doctest_runtime"
+    ],
+    "upstream_source": "unittests/test_generate.cpp"
+  },
+  {
+    "name": "concurrency_taskflow_exceptions",
+    "srcs": [
+      "//projects/taskflow:adapters/concurrency_taskflow_exceptions.cpp",
+      "frameworks/doctest_main.cpp"
+    ],
+    "deps": [
+      "@taskflow//:headers",
+      "@taskflow//:concurrency_test_headers",
+      ":concurrency_taskflow_doctest_runtime"
+    ],
+    "upstream_source": "unittests/test_exceptions.cpp"
+  },
+  {
+    "name": "concurrency_taskflow_graph_priorities",
+    "srcs": [
+      "//projects/taskflow:adapters/concurrency_taskflow_graph_priorities.cpp",
+      "frameworks/doctest_main.cpp"
+    ],
+    "deps": [
+      "@taskflow//:headers",
+      "@taskflow//:concurrency_test_headers",
+      ":concurrency_taskflow_doctest_runtime"
+    ],
+    "copts": [
+      "-DTF_ENABLE_TASK_PRIORITY"
+    ],
+    "upstream_source": "unittests/test_graph_priorities.cpp"
+  }
+]

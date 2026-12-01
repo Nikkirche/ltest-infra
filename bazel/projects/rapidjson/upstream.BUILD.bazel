@@ -1,0 +1,3 @@
+package(default_visibility = ["//visibility:public"])
+cc_library(name = "headers", hdrs = glob(["include/**/*.h", "test/unittest/*.h"]), includes = ["include"])
+exports_files(["test/unittest/allocatorstest.cpp", "test/unittest/unittest.cpp"])

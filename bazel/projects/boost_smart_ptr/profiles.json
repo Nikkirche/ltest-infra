@@ -1,0 +1,117 @@
+[
+  {
+    "repository": "boost_smart_ptr",
+    "name": "concurrency_boost_smart_ptr_shared_ptr_mt",
+    "binary": ":concurrency_boost_smart_ptr_shared_ptr_mt_instrumented",
+    "discovery": ":concurrency_boost_smart_ptr_shared_ptr_mt_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "test/shared_ptr_mt_test.cpp"
+    ],
+    "source_review": "Complete original assertion-returning multithreaded driver; worker and loop bounds are unchanged. Assertion-free extras benchmarks are excluded.",
+    "app_args": [],
+    "shard_count": 1,
+    "native_cases": 1,
+    "rounds": 1,
+    "execution_timeout": 60,
+    "native_case_names": [
+      "concurrency_boost_smart_ptr_shared_ptr_mt_instrumented"
+    ],
+    "native_worker_creations": {
+      "concurrency_boost_smart_ptr_shared_ptr_mt_native": 8
+    }
+  },
+  {
+    "repository": "boost_smart_ptr",
+    "name": "concurrency_boost_smart_ptr_weak_ptr_mt",
+    "binary": ":concurrency_boost_smart_ptr_weak_ptr_mt_instrumented",
+    "discovery": ":concurrency_boost_smart_ptr_weak_ptr_mt_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "test/weak_ptr_mt_test.cpp"
+    ],
+    "source_review": "Complete original assertion-returning multithreaded driver; worker and loop bounds are unchanged. Assertion-free extras benchmarks are excluded.",
+    "app_args": [],
+    "shard_count": 1,
+    "native_cases": 1,
+    "rounds": 1,
+    "execution_timeout": 60,
+    "native_case_names": [
+      "concurrency_boost_smart_ptr_weak_ptr_mt_instrumented"
+    ],
+    "native_worker_creations": {
+      "concurrency_boost_smart_ptr_weak_ptr_mt_native": 16
+    }
+  },
+  {
+    "repository": "boost_smart_ptr",
+    "name": "concurrency_boost_smart_ptr_spinlock_mt",
+    "binary": ":concurrency_boost_smart_ptr_spinlock_mt_instrumented",
+    "discovery": ":concurrency_boost_smart_ptr_spinlock_mt_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "test/spinlock_mt_test.cpp"
+    ],
+    "source_review": "Complete original assertion-returning multithreaded driver; worker and loop bounds are unchanged. Assertion-free extras benchmarks are excluded.",
+    "app_args": [],
+    "shard_count": 1,
+    "native_cases": 1,
+    "rounds": 1,
+    "execution_timeout": 60,
+    "native_case_names": [
+      "concurrency_boost_smart_ptr_spinlock_mt_instrumented"
+    ],
+    "native_worker_creations": {
+      "concurrency_boost_smart_ptr_spinlock_mt_native": 8
+    }
+  },
+  {
+    "repository": "boost_smart_ptr",
+    "name": "concurrency_boost_smart_ptr_spinlock_pool_mt",
+    "binary": ":concurrency_boost_smart_ptr_spinlock_pool_mt_instrumented",
+    "discovery": ":concurrency_boost_smart_ptr_spinlock_pool_mt_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "test/spinlock_pool_mt_test.cpp"
+    ],
+    "source_review": "Complete original assertion-returning multithreaded driver; worker and loop bounds are unchanged. Assertion-free extras benchmarks are excluded.",
+    "app_args": [],
+    "shard_count": 1,
+    "native_cases": 1,
+    "rounds": 1,
+    "execution_timeout": 60,
+    "native_case_names": [
+      "concurrency_boost_smart_ptr_spinlock_pool_mt_instrumented"
+    ],
+    "native_worker_creations": {
+      "concurrency_boost_smart_ptr_spinlock_pool_mt_native": 8
+    }
+  },
+  {
+    "repository": "boost_smart_ptr",
+    "name": "concurrency_boost_smart_ptr_sp_atomic_mt",
+    "binary": ":concurrency_boost_smart_ptr_sp_atomic_mt_instrumented",
+    "discovery": ":concurrency_boost_smart_ptr_sp_atomic_mt_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "extras/test/sp_atomic_mt_test.cpp"
+    ],
+    "source_review": "Complete original assertion-returning multithreaded driver; worker and loop bounds are unchanged. Assertion-free extras benchmarks are excluded.",
+    "app_args": [],
+    "shard_count": 1,
+    "native_cases": 1,
+    "rounds": 1,
+    "execution_timeout": 60,
+    "native_case_names": [
+      "concurrency_boost_smart_ptr_sp_atomic_mt_instrumented"
+    ],
+    "native_worker_creations": {
+      "concurrency_boost_smart_ptr_sp_atomic_mt_native": 9
+    }
+  }
+]

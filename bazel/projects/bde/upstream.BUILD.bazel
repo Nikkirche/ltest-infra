@@ -1,0 +1,11 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.hh", "**/*.hxx", "**/*.ipp", "**/*.inl", "**/*.inc", "**/*.tcc", "**/*.c"]),
+    includes = ["groups/bsl/bsls"],
+    defines = ["BDE_BUILD_TARGET_SAFE"],
+    linkopts = [],
+)
+
+exports_files(["groups/bsl/bsls/bsls_bsllock.t.cpp", "groups/bsl/bsls/bsls_bsltestutil.cpp", "groups/bsl/bsls/bsls_buildtarget.cpp", "groups/bsl/bsls/bsls_assertimputil.cpp", "groups/bsl/bsls/bsls_libraryfeatures.cpp"])

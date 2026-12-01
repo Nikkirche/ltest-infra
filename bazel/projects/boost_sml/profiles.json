@@ -1,0 +1,27 @@
+[
+  {
+    "repository": "boost_sml",
+    "name": "concurrency_boost_sml_multiple_threads",
+    "binary": ":boost_sml_thread_safe_instrumented",
+    "discovery": ":boost_sml_thread_safe_native",
+    "framework": "executable",
+    "case_filter": "*",
+    "sources": [
+      "test/ft/policies_thread_safe.cpp"
+    ],
+    "source_review": "Original second registered case: two threads each process 1000 events; original assertion checks 2000 calls. Serial reentrant third case excluded.",
+    "app_args": [
+      "process_from_multiple_threads"
+    ],
+    "native_cases": 1,
+    "native_case_names": [
+      "boost_sml_thread_safe_instrumented"
+    ],
+    "native_worker_creations": {
+      "boost_sml_thread_safe_native": 2
+    },
+    "rounds": 1,
+    "execution_timeout": 60,
+    "shard_count": 1
+  }
+]

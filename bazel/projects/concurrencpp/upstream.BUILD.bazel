@@ -1,0 +1,37 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/**/*.h", "test/include/**/*.h"]),
+    includes = ["include", "test/include"],
+    linkopts = ["-pthread", "-lrt"],
+)
+
+filegroup(
+    name = "sources",
+    srcs = glob(["source/**/*.cpp"]),
+)
+
+filegroup(
+    name = "test_infra_sources",
+    srcs = [
+        "test/source/infra/assertions.cpp",
+        "test/source/infra/tester.cpp",
+        "test/source/utils/object_observer.cpp",
+    ],
+)
+
+exports_files(glob(["test/source/tests/**/*.cpp"]))
+
+exports_files([
+    "test/source/infra/assertions.cpp",
+    "test/source/infra/tester.cpp",
+    "test/source/utils/object_observer.cpp",
+])
+
+cc_library(
+    name = "concurrency_test_headers",
+    hdrs = glob(["test/source/tests/**/*.cpp"]),
+    includes = ["."],
+    deps = [":headers"],
+)

@@ -1,0 +1,20 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["include/**/*.hpp", "src/*.hpp", "test/run/*.hpp"]),
+    includes = ["include"],
+    defines = ["BOOST_SYNC_STATIC_LINK=1"],
+    linkopts = ["-lboost_thread", "-lboost_chrono", "-lboost_date_time", "-lboost_atomic", "-pthread"],
+)
+
+exports_files(["src/tss_pthread.cpp", "test/run/at_thread_exit.cpp", "test/run/thread_specific_ptr.cpp"])
+exports_files([
+    "test/run/mutex_test.cpp",
+    "test/run/event_test.cpp",
+    "test/run/semaphore_test.cpp",
+    "test/run/condition_variable.cpp",
+    "test/run/condition_variable_notify_one.cpp",
+    "test/run/condition_variable_notify_all.cpp",
+    "test/run/condition_variable_timed_wait_times_out.cpp",
+])
