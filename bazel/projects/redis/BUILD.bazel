@@ -5,7 +5,6 @@ exports_files(["upstream.BUILD.bazel"])
 exports_files(
     [
         "adapters/redis_crc64.c",
-        "internal_groups.json",
     ],
     visibility = [
         "//:__pkg__",

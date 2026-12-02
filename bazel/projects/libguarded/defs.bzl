@@ -48,4 +48,5 @@ def project_targets():
 
     ltest_concurrency_programs(PROGRAMS)
 
+    # Expansion excludes complete native cases that create no workers.
     ltest_concurrency_profiles(PROFILES)

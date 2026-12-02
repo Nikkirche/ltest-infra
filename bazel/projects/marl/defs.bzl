@@ -60,4 +60,5 @@ def project_targets():
 
     ltest_concurrency_programs(PROGRAMS)
 
+    # Expansion excludes zero-worker scheduler paths and intentional death tests.
     ltest_concurrency_profiles(PROFILES)

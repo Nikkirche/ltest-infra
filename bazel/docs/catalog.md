@@ -16,9 +16,9 @@ The 25 manual profiles, stack regression and native shell checks are separate. S
 profiles are retained only for repositories that qualify under this policy.
 The [ongoing catalog-wide expansion](concurrency-coverage.md) adds 212 default
 profiles with 4,177 original worker-creating cases/groups across 55 retained projects.
-The table below describes retained selections; the
-[review ledger](../concurrency/review.json) and [project-local profile metadata](../projects/README.md)
-track additions and remaining source review. Failing/incomplete selections stay
+The table below describes retained selections;
+[project-local profile metadata](../projects/README.md) records their source
+review and execution expectations. Failing/incomplete selections stay
 enabled at the user's request and are not counted as verified passing coverage.
 The [dated popularity audit](popularity.md) preserves the original star
 observations and historical Boost exemptions; this batch has fresh observations.

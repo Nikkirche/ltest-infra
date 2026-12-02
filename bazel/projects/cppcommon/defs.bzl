@@ -37,4 +37,6 @@ def project_targets():
 
     ltest_concurrency_programs(PROGRAMS)
 
+    # Expansion excludes scalar/uncontended cases with no native workers.
+    # Named IPC primitives need per-attempt namespace isolation.
     ltest_concurrency_profiles(PROFILES)

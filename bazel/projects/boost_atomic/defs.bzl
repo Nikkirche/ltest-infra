@@ -33,4 +33,6 @@ def project_targets():
 
     ltest_concurrency_programs(PROGRAMS)
 
+    # IPC wait tests need separate process modeling and stay outside this
+    # same-process selection; inline assembly remains opaque to LLVM.
     ltest_concurrency_profiles(PROFILES)

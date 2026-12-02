@@ -32,16 +32,12 @@ pass. Assembly retains the upstream build and executes natively.
 
 ## Serial inventory and Redis boundary
 
-[ffmpeg_inventory.json](../projects/ffmpeg/fate/ffmpeg_inventory.json) inventories 255
-self-contained product cases from the configured FATE graph and standalone
-regressions. Only the four workloads above have `enabled: true`. The other
-programs are not part of either default test suite or the build manifest.
-Four source/code-generation checks are recorded separately in
-[ffmpeg_native_checks.json](../projects/ffmpeg/fate/ffmpeg_native_checks.json).
+The FATE importer registers only the four concurrent workloads above. Serial
+product cases and native source/code-generation checks are excluded from the
+default test suite and build manifest.
 
-[redis_groups.json](../projects/redis/internal_groups.json) records all 26 original internal
-C groups. Their dispatch in `src/server.c` returns before server worker
-initialization. These serial groups have no newly registered LTest or native
+Redis's 26 original internal C groups dispatch in `src/server.c` and return before
+server worker initialization. These serial groups have no newly registered LTest or native
 control targets. Redis remains eligible as a concurrent server, but this audit
 does not establish concurrency coverage of its server, Tcl, replication,
 cluster or Sentinel suites. Those require a server/driver integration.

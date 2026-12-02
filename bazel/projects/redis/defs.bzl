@@ -23,6 +23,8 @@ def project_targets():
         testonly = True,
     )
 
+    # Internal C groups exit before server workers start. Keep CRC64 serial
+    # and manual; server/driver coverage requires a separate integration.
     ltest_executable(
         name = "redis_crc64",
         srcs = ["//projects/redis:adapters/redis_crc64.c"],

@@ -74,4 +74,5 @@ def project_targets():
 
     ltest_concurrency_programs(PROGRAMS)
 
+    # Expansion profiles omit tester steps whose native runs create no workers.
     ltest_concurrency_profiles(PROFILES)

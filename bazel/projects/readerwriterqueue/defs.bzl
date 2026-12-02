@@ -23,4 +23,7 @@ def project_targets():
         strategies = [],
     )
 
+    # tests/stabtest/stabtest.cpp runs forever, has no bounded CLI, and only
+    # prints errors before returning zero. It needs a bounded completion/output
+    # oracle adapter; preserve its original 32-million-element loops.
     ltest_concurrency_profiles(PROFILES)

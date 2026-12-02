@@ -49,11 +49,11 @@ def main():
     rows[name] = dict(name=name, command=['run', program],
                       args=[name, '', '', str(args.build_dir), 'run ' + program,
                             'null'] + [''] * 14)
-    cases, native_checks = [], []
+    cases, native_checks = [], 0
     for row in rows.values():
         command, fields, name = row['command'], row['args'], row['name']
         if command[0] in ('runlocal', 'cat') or command[1] == 'libswscale/uops_macros_gen':
-            native_checks.append(dict(name=name, reason='native source/code-generation check'))
+            native_checks += 1
             continue
         if command[0] not in ('run', 'runecho'):
             raise RuntimeError('unsupported FATE command: ' + repr(command))
@@ -102,8 +102,8 @@ def main():
         cases.append(dict(name='ffmpeg_' + name.replace('-', '_'), program=command[1],
                           app_args=app_args, data=data, oracle_args=oracle,
                           output_reference=reference))
-    inventory = cases
-    cases = [case for case in inventory if case['program'] in THREADED_PROGRAMS]
+    inventoried = len(cases)
+    cases = [case for case in cases if case['program'] in THREADED_PROGRAMS]
     programs = sorted({case['program'] for case in cases})
     upstream = args.output_dir
     upstream.mkdir(parents=True, exist_ok=True)
@@ -112,12 +112,10 @@ def main():
         'FFMPEG_PROGRAMS = ' + pprint.pformat(programs, width=100) +
         '\n\nFFMPEG_CASES = ' + pprint.pformat(cases, width=100, sort_dicts=False) + '\n')
     for filename, value in [('ffmpeg_manifest.json', dict(programs=programs)),
-                             ('ffmpeg_controls.json', cases),
-                             ('ffmpeg_inventory.json', [dict(case, enabled=case['program'] in THREADED_PROGRAMS) for case in inventory]),
-                             ('ffmpeg_native_checks.json', native_checks)]:
+                             ('ffmpeg_controls.json', cases)]:
         (upstream / filename).write_text(json.dumps(value, indent=2) + '\n')
-    print(f'{len(cases)} threaded profiles from {len(inventory)} inventoried cases, {len(programs)} programs, '
-          f'{len(native_checks)} native checks')
+    print(f'{len(cases)} threaded profiles from {inventoried} inventoried cases, {len(programs)} programs, '
+          f'{native_checks} native checks')
 
 
 if __name__ == '__main__':

@@ -26,4 +26,7 @@ def project_targets():
 
     ltest_concurrency_programs(PROGRAMS)
 
+    # Exclude worker sections block-commented in upstream test_utility.cpp:
+    # uuid.*threads and ObjectPool.*threads discover no runnable cases.
+    # Other expansion selections omit native cases with no worker creations.
     ltest_concurrency_profiles(PROFILES)

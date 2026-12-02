@@ -34,4 +34,6 @@ def project_targets():
 
     ltest_concurrency_programs(PROGRAMS)
 
+    # Expansion excludes serial native cases. YAMC_CHECKED_CALL_ABORT=1 modes
+    # require EXPECT_EXIT/fork/signal handling; only exception mode 0 is enabled.
     ltest_concurrency_profiles(PROFILES)

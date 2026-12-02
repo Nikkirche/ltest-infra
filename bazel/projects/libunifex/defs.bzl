@@ -69,4 +69,5 @@ def project_targets():
 
     ltest_concurrency_programs(PROGRAMS)
 
+    # Inline cancellation callbacks create no native workers and stay excluded.
     ltest_concurrency_profiles(PROFILES)

@@ -6,7 +6,6 @@ Native per-step controls must confirm isolation and actual worker creation.
 """
 
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import re
@@ -40,17 +39,12 @@ def generate(source, include, name, output):
              '#define main ltest_original_' + name + '_main',
              '#include "' + include + '"', '#undef main',
              '#include <gtest/gtest.h>', '']
-    cases = []
     for index, step in enumerate(steps, 1):
         case = f'Step{index:03}'
         lines.append(f'TEST({suite}, {case}) {{ {step.group(2)}(); }}')
-        cases.append(dict(name=suite + '.' + case, upstream_step=step.group(1),
-                          function=step.group(2)))
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text('\n'.join(lines) + '\n')
-    return dict(program=name, source=include,
-                source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
-                cases=cases)
+    return len(steps)
 
 
 def main():
@@ -59,18 +53,16 @@ def main():
     parser.add_argument('--programs', type=Path, required=True)
     parser.add_argument('--output-dir', type=Path, required=True)
     args = parser.parse_args()
-    records = []
+    harnesses, steps = 0, 0
     for program in json.loads(args.programs.read_text()):
         if not program['name'].startswith('concurrency_concurrencpp_'):
             continue
         source = program.get('upstream_source') or program['srcs'][0].split('//:', 1)[1]
         output = args.output_dir / (program['name'] + '.cpp')
-        records.append(generate(args.source_root / source, source,
-                                program['name'], output))
-    (args.output_dir / 'concurrencpp_steps.json').write_text(
-        json.dumps(records, indent=2) + '\n')
-    print(f'{len(records)} original harnesses, '
-          f'{sum(len(record["cases"]) for record in records)} selectable original steps')
+        steps += generate(args.source_root / source, source,
+                          program['name'], output)
+        harnesses += 1
+    print(f'{harnesses} original harnesses, {steps} selectable original steps')
 
 
 if __name__ == '__main__':

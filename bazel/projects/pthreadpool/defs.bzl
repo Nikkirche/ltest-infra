@@ -37,4 +37,6 @@ def project_targets():
 
     ltest_concurrency_programs(PROGRAMS)
 
+    # Expansion omits serial dispatch paths; original C++ dispatch tests use
+    # no worker pool and remain excluded.
     ltest_concurrency_profiles(PROFILES)

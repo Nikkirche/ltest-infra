@@ -6,12 +6,11 @@ including 2,990 candidate files with worker, execution or synchronization signal
 The scanner includes comments/declarations and misses some indirect worker
 creation; these counts do not establish concurrency or coverage completeness.
 
-The per-project [review ledger](../concurrency/review.json) records every retained
-project, its exact pin, current selections, additions and remaining review.
 [Project-local profile metadata](../projects/README.md) records original sources, source
 review, exact native case names, observed worker creations and execution bounds.
-[Exclusions](../concurrency/exclusions.json) record native cases that create no
-workers, compile out their threaded sections or still need investigation.
+Selection-specific exclusion reasons live beside each project's registrations in
+`defs.bzl`, including serial cases, disabled threaded sections and unsupported
+harness requirements. Raw review and inventory output belongs under `results/`.
 
 ## Current expansion
 

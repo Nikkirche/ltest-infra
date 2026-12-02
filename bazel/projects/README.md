@@ -16,13 +16,11 @@ projects/<archive>/
 
 Metadata, generated data and adapters are present only where needed. Dependencies without test
 selections need only the overlay and its export. Revisions, archive checksums and
-download options stay in [`MODULE.bazel`](../MODULE.bazel). The
-[`review ledger`](../concurrency/review.json) and
-[`exclusions`](../concurrency/exclusions.json) remain catalog-wide audit records.
+download options stay in [`MODULE.bazel`](../MODULE.bazel). Keep selection-specific
+exclusion reasons beside the registrations in each project's `defs.bzl`.
 Reusable framework support remains in `frameworks/`; project-specific engines
 and bridges live in each project's `adapters/` directory. FFmpeg's FATE tools and
-metadata live in `projects/ffmpeg/fate/`, and Redis's serial inventory lives in
-`projects/redis/internal_groups.json`.
+metadata live in `projects/ffmpeg/fate/`.
 
 `upstream.BUILD.bazel` is copied into the **external repository** by Bazel. Its
 source paths are relative to the downloaded archive. The adjacent `BUILD.bazel`

@@ -38,4 +38,5 @@ def project_targets():
 
     ltest_concurrency_programs(PROGRAMS)
 
+    # Expansion excludes cases whose native dispatch runs sequentially.
     ltest_concurrency_profiles(PROFILES)

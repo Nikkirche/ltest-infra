@@ -40,4 +40,6 @@ def project_targets():
 
     ltest_concurrency_programs(PROGRAMS)
 
+    # producer_reuse is excluded: Clang 19 advertises GCC 4.2 compatibility,
+    # disabling upstream MOODYCAMEL_CPP11_THREAD_LOCAL_SUPPORTED and its workers.
     ltest_concurrency_profiles(PROFILES)

@@ -51,6 +51,8 @@ def project_targets():
         data = ["//projects/ffmpeg:fate/fate_oracle.py", "@ffmpeg//:tests/fate-run.sh", "@ffmpeg//:tests/md5.sh", ":fate_base64", ":fate_tiny_psnr"],
         testonly = True,
     )
+    # Register only the four reviewed concurrent FATE workloads; serial
+    # product cases and native source/code-generation checks stay excluded.
     for mode in ["native", "instrumented"]:
         prefix = "coverage/ffmpeg/" + mode + "/"
         upstream_build(

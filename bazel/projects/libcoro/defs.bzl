@@ -43,4 +43,5 @@ def project_targets():
         rounds = 20,
     )
 
+    # Expansion excludes serial and inline-coroutine cases with no native workers.
     ltest_concurrency_profiles(PROFILES)

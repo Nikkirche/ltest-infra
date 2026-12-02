@@ -4,7 +4,6 @@ exports_files(["upstream.BUILD.bazel"])
 # Consumer bridges and project tools used by the root registrations.
 exports_files(
     [
-        "adapters/concurrencpp_steps.json",
         "adapters/concurrency_concurrencpp_async_condition_variable.cpp",
         "adapters/concurrency_concurrencpp_async_lock.cpp",
         "adapters/concurrency_concurrencpp_coroutine.cpp",
