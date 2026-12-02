@@ -17,6 +17,19 @@ new_local_repository(
     path = "/opt/ltest",
 )
 
+llvm_tsan_release = use_repo_rule(
+    "//comparison/llvm_tsan:repositories.bzl",
+    "llvm_tsan_release",
+)
+
+llvm_tsan_release(
+    name = "llvm_tsan_source",
+    build_file = "//comparison/llvm_tsan:compiler_rt.BUILD.bazel",
+    extract = "compiler-rt-19.1.7.src.tar.xz",
+)
+
+llvm_tsan_release(name = "llvm_tsan_archives")
+
 http_archive(
     name = "libcds",
     build_file = "//projects/libcds:upstream.BUILD.bazel",

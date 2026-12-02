@@ -89,11 +89,12 @@ def ltest_cc_library(name, srcs, deps = [], copts = [], **kwargs):
         **kwargs
     )
 
-def _instrumented_binary(name, srcs, deps, tags = []):
+def _instrumented_binary(name, srcs, deps, tags = [], copts = [], linkopts = []):
     ltest_cc_library(
         name = name + "_instrumented_objects",
         srcs = srcs,
         deps = deps,
+        copts = copts,
         alwayslink = True,
         tags = tags,
         testonly = True,
@@ -101,7 +102,7 @@ def _instrumented_binary(name, srcs, deps, tags = []):
     native.cc_binary(
         name = name + "_instrumented",
         deps = [":" + name + "_instrumented_objects", "@ltest_sdk//:runtime"],
-        linkopts = ["-pthread", "-Wl,--export-dynamic"],
+        linkopts = ["-pthread", "-Wl,--export-dynamic"] + linkopts,
         tags = tags,
         testonly = True,
     )
@@ -198,11 +199,13 @@ def ltest_executable(
         strategies = ["pct"],
         app_args = [],
         tags = [],
-        framework = "executable"):
+        framework = "executable",
+        copts = [],
+        linkopts = []):
     """Run a standalone upstream assertion-based test executable unchanged."""
     if framework not in ["executable", "catch2-v2"]:
         fail("standalone framework must be executable or catch2-v2")
-    _instrumented_binary(name, srcs, deps, tags = tags)
+    _instrumented_binary(name, srcs, deps, tags = tags, copts = copts, linkopts = linkopts)
     _strategies(
         name,
         framework,

@@ -47,7 +47,7 @@ RUN curl --fail --location --retry 3 \
     chmod +x /usr/local/bin/bazel-real
 COPY bazel.sh /usr/local/bin/bazel
 RUN apt-get update && apt-get install -y --no-install-recommends \
-      zip libcurl4-openssl-dev libbz2-dev liblzma-dev nasm && \
+      zip libcurl4-openssl-dev libbz2-dev liblzma-dev nasm python3-psutil && \
     rm -rf /var/lib/apt/lists/*
 # Preinstalled compiler/sysroot inputs also affect remote action cache keys.
 RUN (dpkg-query -W; clang++-19 --version; rustc -vV; cargo --version) | sha256sum | cut -d ' ' -f 1 \

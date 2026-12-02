@@ -19,6 +19,11 @@ selections. Newly added profiles should prefer existing bounded concurrent tests
 and keep original test bodies, assertions, loop bounds and worker counts intact.
 Respect the requested popularity cutoff and retain native framework engines.
 
+The [LLVM TSan corpus](../comparison/llvm_tsan/README.md) is an opt-in campaign
+outside the default farm catalog. The pinned runtime implements synchronization
+tracking in [tsan_rtl_mutex.cpp](https://github.com/llvm/llvm-project/blob/llvmorg-19.1.7/compiler-rt/lib/tsan/rtl/tsan_rtl_mutex.cpp)
+and uses its upstream lit recipes and FileCheck verdicts for native regression tests.
+
 At the cleanup checkpoint, the audit removed 69 source repositories, 71 default PCT profiles, 167 root
 build declarations, 69 overlays and 29 exclusive bridge/support files. The
 post-cleanup build had 123 pinned archives: 111 classified by product concurrency

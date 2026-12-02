@@ -1,0 +1,20 @@
+package(default_visibility = ["//visibility:public"])
+
+exports_files(glob([
+    "test/tsan/**/*.c",
+    "test/tsan/**/*.cpp",
+]))
+
+cc_library(
+    name = "test_headers",
+    hdrs = glob(["include/sanitizer/*.h"]) + [
+        "test/sanitizer_common/print_address.h",
+        "test/tsan/bench.h",
+        "test/tsan/test.h",
+    ],
+    includes = [
+        "include",
+        "test",
+    ],
+    testonly = True,
+)
