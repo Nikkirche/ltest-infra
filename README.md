@@ -4,6 +4,8 @@ External-test infrastructure for [LTest](https://github.com/ITMO-PTDC-Team/LTest
 
 - [Bazel test farm](bazel/README.md): pinned upstream tests, Docker workers,
   Buildfarm execution, and BuildBuddy/Allure reporting.
+- Run LLVM ThreadSanitizer’s native suite and LTest external checks with the
+  [upstream comparison suites](bazel/comparison/README.md).
 
 ## Checkout and run
 

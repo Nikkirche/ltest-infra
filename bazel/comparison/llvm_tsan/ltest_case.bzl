@@ -1,0 +1,41 @@
+"""Build one LLVM test variant and register its LTest invocations."""
+
+load("//rules:ltest.bzl", "ltest_executable", "ltest_prebuilt_suite")
+
+def ltest_case(source, copts = None, linkopts = [], runs = [[]], build = 0):
+    name = source.replace("/", "_").replace(".", "_").replace("-", "_")
+    if build:
+        name = "%s_build_%d" % (name, build)
+    if copts == None:
+        copts = ["-std=c++11", "-O1"] if source.endswith(".cpp") else ["-O1"]
+
+    tags = ["manual"]
+    ltest_executable(
+        name = name,
+        srcs = ["@llvm_tsan_source//:test/tsan/" + source],
+        deps = [
+            ":barrier",
+            "@llvm_tsan_source//:test_headers",
+        ],
+        copts = ["-Wall", "-msse4.2", "-gline-tables-only"] + copts,
+        linkopts = linkopts,
+        strategies = [],
+        tags = tags,
+    )
+
+    binary = ":" + name + "_instrumented"
+    tests = []
+    for index, args in enumerate(runs, 1):
+        run = name if len(runs) == 1 else "%s_run_%d" % (name, index)
+        ltest_prebuilt_suite(
+            name = run,
+            binary = binary,
+            discovery = binary,
+            framework = "executable",
+            rounds = 1,
+            app_args = args,
+            execution_timeout = 30,
+            tags = tags,
+        )
+        tests.append(":" + run + "_pct")
+    return tests

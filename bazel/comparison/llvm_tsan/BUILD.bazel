@@ -1,0 +1,35 @@
+load(":cases.bzl", "ltest_cases")
+
+exports_files([
+    "archives.sha256",
+    "compiler_rt.BUILD.bazel",
+])
+
+cc_library(
+    name = "barrier",
+    srcs = ["barrier.c"],
+    tags = ["manual"],
+    testonly = True,
+)
+
+test_suite(
+    name = "ltest",
+    tests = ltest_cases(),
+    tags = ["manual"],
+)
+
+sh_test(
+    name = "tsan",
+    size = "large",
+    timeout = "long",
+    srcs = ["native.sh"],
+    args = ["$(rootpath @llvm_tsan_archives//:archives.sha256)"],
+    data = [
+        "@llvm_tsan_archives//:archives",
+        "@llvm_tsan_archives//:archives.sha256",
+    ],
+    tags = [
+        "local",
+        "manual",
+    ],
+)
