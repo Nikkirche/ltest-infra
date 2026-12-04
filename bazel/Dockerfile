@@ -14,11 +14,12 @@ RUN curl --fail --location --retry 2 https://sh.rustup.rs -o /tmp/rustup.sh && \
       --default-toolchain "${RUST_VERSION}" && rm /tmp/rustup.sh
 COPY --from=ltest-source CMakeLists.txt /src/ltest/
 COPY --from=ltest-source cmake /src/ltest/cmake
-COPY --from=ltest-source clangpass /src/ltest/clangpass
+RUN --mount=from=ltest-source,target=/ltest-source \
+    if [ -d /ltest-source/clangpass ]; then cp -a /ltest-source/clangpass /src/ltest/; fi
 COPY --from=ltest-source runtime /src/ltest/runtime
 COPY --from=ltest-source codegen /src/ltest/codegen
 COPY --from=ltest-source syscall_intercept /src/ltest/syscall_intercept
-COPY --from=ltest-source scripts/ltest_gdb.py /src/ltest/scripts/ltest_gdb.py
+COPY --from=ltest-source scripts /src/ltest/scripts
 COPY --from=ltest-source third_party/boost_context /src/ltest/third_party/boost_context
 RUN cmake -S /src/ltest -B /tmp/ltest-build -G Ninja \
       -DCMAKE_C_COMPILER=clang-19 -DCMAKE_CXX_COMPILER=clang++-19 \

@@ -1,0 +1,148 @@
+name: Comparison benchmarks
+
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Suite to run
+        type: choice
+        default: all
+        options:
+          - all
+          - genmc
+          - smoke
+          - llvm-tsan
+          - relacy
+  repository_dispatch:
+    types: [ltest-master-updated]
+
+permissions:
+  contents: read
+
+env:
+  LTEST_REPOSITORY: LilClown/LTest
+  LTEST_BRANCH: llvm-connection
+
+jobs:
+  resolve-ltest:
+    name: Resolve LTest revision
+    runs-on: ubuntu-24.04
+    outputs:
+      sha: ${{ steps.revision.outputs.sha }}
+    steps:
+      - id: revision
+        shell: bash
+        run: |
+          sha=$(git ls-remote --exit-code "https://github.com/$LTEST_REPOSITORY.git" \
+            "refs/heads/$LTEST_BRANCH" | cut -f1)
+          printf 'sha=%s\n' "$sha" >> "$GITHUB_OUTPUT"
+
+  benchmark:
+    name: ${{ matrix.suite }}
+    needs: resolve-ltest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: >-
+          ${{ fromJSON('{
+            "all": ["genmc", "llvm-tsan", "relacy"],
+            "genmc": ["genmc"],
+            "smoke": ["smoke"],
+            "llvm-tsan": ["llvm-tsan"],
+            "relacy": ["relacy"]
+          }')[inputs.suite || 'all'] }}
+    env:
+      BENCHMARK_SUITE: ${{ matrix.suite }}
+      LTEST_MASTER_SHA: ${{ github.event.client_payload.master_sha }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Check out LTest
+        uses: actions/checkout@v6
+        with:
+          repository: ${{ env.LTEST_REPOSITORY }}
+          ref: ${{ needs.resolve-ltest.outputs.sha }}
+          path: ltest-source
+          persist-credentials: false
+
+      - name: Build farm image
+        working-directory: bazel
+        shell: bash
+        run: |
+          source_dir="$GITHUB_WORKSPACE/ltest-source"
+          git -C "$source_dir" submodule update --init --recursive -- third_party/boost_context
+          mkdir -p results
+          {
+            printf 'Infra revision: %s\n' "$GITHUB_SHA"
+            printf 'LTest llvm-connection revision: %s\n' "$(git -C "$source_dir" rev-parse HEAD)"
+            if [[ -n "$LTEST_MASTER_SHA" ]]; then
+              printf 'Triggering LTest master revision: %s\n' "$LTEST_MASTER_SHA"
+            fi
+          } | tee results/revisions.txt >> "$GITHUB_STEP_SUMMARY"
+          docker build --network host --tag ltest:latest "$source_dir"
+          LTEST_SOURCE_DIR="$source_dir" docker compose build worker-1
+
+      - name: Run comparison suite
+        working-directory: bazel
+        shell: bash
+        run: |
+          output_root="$RUNNER_TEMP/benchmark"
+          mkdir -p "$output_root"
+          docker_args=(--rm --volume "$PWD:$PWD" --workdir "$PWD"
+            --volume "$output_root:$output_root")
+          bazel_args=(--output_user_root="$output_root/bazel-cache")
+          test_args=(--keep_going --nocache_test_results --nozip_undeclared_test_outputs)
+
+          case "$BENCHMARK_SUITE" in
+            genmc|smoke)
+              docker build --network host --tag ltest-genmc:local comparison/genmc
+              target=//comparison/genmc:benchmark
+              if [[ "$BENCHMARK_SUITE" == smoke ]]; then
+                target=//comparison/genmc:benchmark_baseline
+                test_args+=(--test_arg=--rounds=3 --test_arg=--sample-timeout=2)
+              fi
+              docker run "${docker_args[@]}" ltest-genmc:local "${bazel_args[@]}" \
+                test "${test_args[@]}" --test_output=all "$target" 2>&1 | tee results/genmc.log
+              ;;
+            llvm-tsan)
+              status=0
+              docker run "${docker_args[@]}" ltest-buildfarm:local "${bazel_args[@]}" \
+                test "${test_args[@]}" //comparison/llvm_tsan:ltest 2>&1 \
+                | tee results/llvm-tsan-ltest.log || status=$?
+              docker run "${docker_args[@]}" ltest-buildfarm:local "${bazel_args[@]}" \
+                fetch //comparison/llvm_tsan:tsan
+              docker run "${docker_args[@]}" --network none --cap-drop ALL \
+                --security-opt seccomp=unconfined --entrypoint setarch ltest-buildfarm:local \
+                x86_64 -R bazel "${bazel_args[@]}" test "${test_args[@]}" \
+                --test_timeout=1800 //comparison/llvm_tsan:tsan 2>&1 \
+                | tee results/llvm-tsan-native.log || status=$?
+              exit "$status"
+              ;;
+            relacy)
+              status=0
+              docker run "${docker_args[@]}" ltest-buildfarm:local "${bazel_args[@]}" \
+                test "${test_args[@]}" //comparison/relacy:relacy 2>&1 \
+                | tee results/relacy-native.log || status=$?
+              docker run "${docker_args[@]}" ltest-buildfarm:local "${bazel_args[@]}" \
+                test "${test_args[@]}" --test_output=all --test_timeout=4500 \
+                --test_arg=--report-only //comparison/relacy:comparison 2>&1 \
+                | tee results/relacy-comparison.log || status=$?
+              exit "$status"
+              ;;
+          esac
+
+      - name: Upload reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: comparison-${{ env.BENCHMARK_SUITE }}
+          path: |
+            bazel/results/revisions.txt
+            bazel/results/*.log
+            bazel/bazel-testlogs/comparison/*/*/test.log
+            bazel/bazel-testlogs/comparison/*/*/test.xml
+            bazel/bazel-testlogs/comparison/*/*/test.outputs/
