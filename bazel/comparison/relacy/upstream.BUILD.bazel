@@ -1,0 +1,34 @@
+package(default_visibility = ["//visibility:public"])
+
+exports_files([
+    "CMakeLists.txt",
+    "test/atomic_flag.cpp",
+    "test/atomic_wait_notify.cpp",
+    "test/compare_swap.hpp",
+    "test/condvar.hpp",
+    "test/cxx11_thread.cpp",
+    "test/dyn_thread.hpp",
+    "test/futex.hpp",
+    "test/main.cpp",
+    "test/memory_order.hpp",
+    "test/mutex.hpp",
+    "test/pthread.hpp",
+    "test/stdmutex.cpp",
+    "test/thread_local.hpp",
+])
+
+cc_library(
+    name = "headers",
+    hdrs = glob(["relacy/**/*.hpp", "relacy/**/*.h", "relacy/fakestd/*"]),
+    includes = [".", "relacy/fakestd"],
+)
+
+filegroup(
+    name = "sources",
+    srcs = glob([
+        "cmake/**",
+        "example/cli_ws_deque/**",
+        "relacy/**",
+        "test/**",
+    ]),
+)

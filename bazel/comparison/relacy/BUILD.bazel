@@ -1,0 +1,49 @@
+load("//rules:ltest.bzl", "ltest_executable")
+load(":tests.bzl", "register_comparisons", "register_tests")
+
+exports_files(["upstream.BUILD.bazel"])
+
+register_tests()
+
+genrule(
+    name = "workload_sources",
+    srcs = [
+        "@relacy_source//:test/atomic_wait_notify.cpp",
+        "@relacy_source//:test/atomic_flag.cpp",
+        "@relacy_source//:test/compare_swap.hpp",
+        "@relacy_source//:test/condvar.hpp",
+        "@relacy_source//:test/cxx11_thread.cpp",
+        "@relacy_source//:test/dyn_thread.hpp",
+        "@relacy_source//:test/futex.hpp",
+        "@relacy_source//:test/memory_order.hpp",
+        "@relacy_source//:test/mutex.hpp",
+        "@relacy_source//:test/pthread.hpp",
+        "@relacy_source//:test/stdmutex.cpp",
+        "@relacy_source//:test/thread_local.hpp",
+    ],
+    outs = ["workload_cases.inc", "workload_bodies.inc"],
+    cmd = "$(location generate_workloads.py) $(location workload_cases.inc) $(location workload_bodies.inc) " +
+          "$(location @relacy_source//:test/main.cpp) $(SRCS)",
+    tools = ["generate_workloads.py", "@relacy_source//:test/main.cpp"],
+    tags = ["manual"],
+)
+
+cc_binary(
+    name = "workloads_relacy",
+    srcs = ["workloads.cpp", ":workload_sources"],
+    copts = ["-O2"],
+    local_defines = ["RELACY_BASELINE"],
+    tags = ["manual"],
+    deps = ["@relacy_source//:headers"],
+)
+
+ltest_executable(
+    name = "workloads_ltest",
+    srcs = ["workloads.cpp", ":workload_sources"],
+    deps = [],
+    copts = ["-O2"],
+    strategies = [],
+    tags = ["manual"],
+)
+
+register_comparisons()

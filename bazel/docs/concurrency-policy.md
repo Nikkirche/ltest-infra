@@ -30,6 +30,12 @@ interpreter models thread creation, joins and mutex operations in
 The pinned GoogleTest and RapidCheck archives build GenMC's
 [upstream unit tests](https://github.com/MPI-SWS/genmc/blob/v0.20.0/tests/unit/CMakeLists.txt).
 
+The [Relacy corpus](../comparison/relacy/README.md) runs its upstream test
+executables. Relacy implements its modeled thread scheduler in
+[context.hpp](https://github.com/dvyukov/relacy/blob/v0.1.0/relacy/context.hpp)
+and atomic operations in
+[atomic.hpp](https://github.com/dvyukov/relacy/blob/v0.1.0/relacy/atomic.hpp).
+
 At the cleanup checkpoint, the audit removed 69 source repositories, 71 default PCT profiles, 167 root
 build declarations, 69 overlays and 29 exclusive bridge/support files. The
 post-cleanup build had 123 pinned archives: 111 classified by product concurrency

@@ -6,3 +6,4 @@ exercise compatible cases with LTest.
 
 - [LLVM ThreadSanitizer](llvm_tsan/README.md)
 - [GenMC](genmc/README.md)
+- [Relacy](relacy/README.md)

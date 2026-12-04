@@ -59,6 +59,15 @@ http_archive(
 )
 
 http_archive(
+    name = "relacy_source",
+    build_file = "//comparison/relacy:upstream.BUILD.bazel",
+    sha256 = "7dc6043757bcc59c08459155097f982dea97cd4f141f863339322e9608fc4d08",
+    strip_prefix = "relacy-0.1.0",
+    type = "tar.gz",
+    urls = ["https://codeload.github.com/dvyukov/relacy/tar.gz/refs/tags/v0.1.0"],
+)
+
+http_archive(
     name = "libcds",
     build_file = "//projects/libcds:upstream.BUILD.bazel",
     sha256 = "17de6789e873e2660b07d10c2fe0fd333d33c543593d2da140e83e1f3bae6c3a",
