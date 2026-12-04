@@ -1,0 +1,71 @@
+package(default_visibility = ["//visibility:public"])
+
+exports_files(glob([
+    "CMakeLists.txt",
+    "lli/runtime-include/c/genmc.h",
+    "scripts/driver.sh",
+    "tests/cooking/**/*.c",
+    "tests/cooking/**/*.cc",
+    "tests/cooking/**/*.cpp",
+    "tests/correct/**/variants/*.c",
+    "tests/correct/**/variants/*.cc",
+    "tests/correct/**/variants/*.cpp",
+    "tests/wrong/safety/*/variants/*.c",
+]))
+
+filegroup(
+    name = "build_sources",
+    srcs = glob([
+        "CMakeLists.txt",
+        "*.h.in",
+        "cmake/**",
+        "genmc/**",
+        "lli/**",
+        "passes/**",
+    ]),
+)
+
+filegroup(
+    name = "runtime_headers",
+    srcs = glob(["lli/runtime-include/c/**"]),
+)
+
+filegroup(
+    name = "driver_inputs",
+    srcs = glob(["scripts/**", "tests/**"]),
+)
+
+filegroup(
+    name = "unit_test_sources",
+    srcs = glob(["tests/CMakeLists.txt", "tests/unit/**"]),
+)
+
+filegroup(
+    name = "test_body_sources",
+    srcs = glob([
+        "tests/cooking/**/*.c",
+        "tests/cooking/**/*.h",
+        "tests/cooking/**/*.hpp",
+        "tests/correct/*/*/*.c",
+        "tests/correct/*/*/*.cc",
+        "tests/correct/*/*/*.cpp",
+        "tests/correct/**/*.h",
+        "tests/correct/**/*.hpp",
+        "tests/wrong/safety/*/*.c",
+        "tests/wrong/safety/**/*.h",
+    ]),
+)
+
+cc_library(
+    name = "test_bodies",
+    textual_hdrs = [":test_body_sources"],
+)
+
+cc_library(
+    name = "verifier_headers",
+    hdrs = [
+        "lli/runtime-include/c/genmc.h",
+        "lli/runtime-include/c/genmc_internal.h",
+    ],
+    strip_include_prefix = "lli/runtime-include/c",
+)

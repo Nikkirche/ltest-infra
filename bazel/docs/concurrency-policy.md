@@ -24,6 +24,12 @@ outside the default farm catalog. The pinned runtime implements synchronization
 tracking in [tsan_rtl_mutex.cpp](https://github.com/llvm/llvm-project/blob/llvmorg-19.1.7/compiler-rt/lib/tsan/rtl/tsan_rtl_mutex.cpp)
 and uses its upstream lit recipes and FileCheck verdicts for native regression tests.
 
+The [GenMC corpus](../comparison/genmc/README.md) is also opt-in. The pinned
+interpreter models thread creation, joins and mutex operations in
+[Execution.cpp](https://github.com/MPI-SWS/genmc/blob/v0.20.0/lli/Runtime/Execution.cpp).
+The pinned GoogleTest and RapidCheck archives build GenMC's
+[upstream unit tests](https://github.com/MPI-SWS/genmc/blob/v0.20.0/tests/unit/CMakeLists.txt).
+
 At the cleanup checkpoint, the audit removed 69 source repositories, 71 default PCT profiles, 167 root
 build declarations, 69 overlays and 29 exclusive bridge/support files. The
 post-cleanup build had 123 pinned archives: 111 classified by product concurrency

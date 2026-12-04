@@ -5,3 +5,4 @@ per suite. Each integration documents how to run its upstream harness and
 exercise compatible cases with LTest.
 
 - [LLVM ThreadSanitizer](llvm_tsan/README.md)
+- [GenMC](genmc/README.md)

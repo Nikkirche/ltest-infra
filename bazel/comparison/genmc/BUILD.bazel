@@ -1,0 +1,16 @@
+load(":cases.bzl", "register_cases")
+load(":native.bzl", "register_native_suites")
+
+exports_files([
+    "cmake_source.BUILD.bazel",
+    "upstream.BUILD.bazel",
+])
+
+filegroup(
+    name = "inventory",
+    srcs = ["corpus.bzl"],
+)
+
+register_cases()
+
+register_native_suites()
