@@ -83,8 +83,9 @@ jobs:
               printf 'Triggering LTest master revision: %s\n' "$LTEST_MASTER_SHA"
             fi
           } | tee results/revisions.txt >> "$GITHUB_STEP_SUMMARY"
-          docker build --network host --tag ltest:latest "$source_dir"
-          LTEST_SOURCE_DIR="$source_dir" docker compose build worker-1
+          docker build --network host --allow=network.host --tag ltest:latest "$source_dir"
+          docker build --network host --allow=network.host \
+            --build-context "ltest-source=$source_dir" --tag ltest-buildfarm:local .
 
       - name: Run comparison suite
         working-directory: bazel
@@ -99,7 +100,8 @@ jobs:
 
           case "$BENCHMARK_SUITE" in
             genmc|smoke)
-              docker build --network host --tag ltest-genmc:local comparison/genmc
+              docker build --network host --allow=network.host \
+                --tag ltest-genmc:local comparison/genmc
               target=//comparison/genmc:benchmark
               if [[ "$BENCHMARK_SUITE" == smoke ]]; then
                 target=//comparison/genmc:benchmark_baseline
