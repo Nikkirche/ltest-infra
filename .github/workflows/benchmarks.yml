@@ -13,6 +13,7 @@ on:
           - smoke
           - llvm-tsan
           - relacy
+          - twist
   repository_dispatch:
     types: [ltest-master-updated]
 
@@ -47,17 +48,19 @@ jobs:
       matrix:
         suite: >-
           ${{ fromJSON('{
-            "all": ["genmc", "llvm-tsan", "relacy"],
+            "all": ["genmc", "llvm-tsan", "relacy", "twist"],
             "genmc": ["genmc"],
             "smoke": ["smoke"],
             "llvm-tsan": ["llvm-tsan"],
-            "relacy": ["relacy"]
+            "relacy": ["relacy"],
+            "twist": ["twist"]
           }')[inputs.suite || 'all'] }}
     env:
       BENCHMARK_SUITE: ${{ matrix.suite }}
       LTEST_MASTER_SHA: ${{ github.event.client_payload.master_sha }}
     steps:
       - uses: actions/checkout@v6
+        id: checkout-infra
         with:
           persist-credentials: false
 
@@ -87,57 +90,109 @@ jobs:
           docker build --network host --allow=network.host \
             --build-context "ltest-source=$source_dir" --tag ltest-buildfarm:local .
 
+      - name: Build GenMC image
+        if: matrix.suite == 'genmc' || matrix.suite == 'smoke'
+        working-directory: bazel
+        run: |
+          docker build --network host --allow=network.host \
+            --tag ltest-genmc:local comparison/genmc
+
+      - name: Build comparison targets
+        working-directory: bazel
+        shell: bash
+        run: |
+          image=ltest-buildfarm:local
+          reference_target=
+          case "$BENCHMARK_SUITE" in
+            genmc)
+              image=ltest-genmc:local
+              target=//comparison/genmc:benchmark
+              ;;
+            smoke)
+              image=ltest-genmc:local
+              target=//comparison/genmc:benchmark_baseline
+              ;;
+            llvm-tsan)
+              target=//comparison/llvm_tsan:ltest
+              reference_target=//comparison/llvm_tsan:tsan
+              ;;
+            relacy)
+              target=//comparison/relacy:comparison
+              reference_target=//comparison/relacy:relacy
+              ;;
+            twist)
+              target=//comparison/twist:comparison
+              reference_target=//comparison/twist:twist
+              ;;
+          esac
+
+          targets=("$target")
+          if [[ -n "$reference_target" ]]; then
+            targets+=("$reference_target")
+          fi
+          output_root="$RUNNER_TEMP/benchmark"
+          mkdir -p "$output_root"
+          docker run --rm --volume "$PWD:$PWD" --workdir "$PWD" \
+            --volume "$output_root:$output_root" "$image" \
+            --output_user_root="$output_root/bazel-cache" build --keep_going --build_tests_only \
+            "${targets[@]}" 2>&1 | tee results/build.log
+          {
+            printf 'BENCHMARK_IMAGE=%s\n' "$image"
+            printf 'BENCHMARK_TARGET=%s\n' "$target"
+            printf 'BENCHMARK_REFERENCE_TARGET=%s\n' "$reference_target"
+          } >> "$GITHUB_ENV"
+
       - name: Run comparison suite
         working-directory: bazel
         shell: bash
         run: |
           output_root="$RUNNER_TEMP/benchmark"
-          mkdir -p "$output_root"
           docker_args=(--rm --volume "$PWD:$PWD" --workdir "$PWD"
             --volume "$output_root:$output_root")
           bazel_args=(--output_user_root="$output_root/bazel-cache")
-          test_args=(--keep_going --nocache_test_results --nozip_undeclared_test_outputs)
+          test_args=(--check_up_to_date --nofetch --keep_going
+            --nocache_test_results --nozip_undeclared_test_outputs)
 
           case "$BENCHMARK_SUITE" in
             genmc|smoke)
-              docker build --network host --allow=network.host \
-                --tag ltest-genmc:local comparison/genmc
-              target=//comparison/genmc:benchmark
               if [[ "$BENCHMARK_SUITE" == smoke ]]; then
-                target=//comparison/genmc:benchmark_baseline
                 test_args+=(--test_arg=--rounds=3 --test_arg=--sample-timeout=2)
               fi
-              docker run "${docker_args[@]}" ltest-genmc:local "${bazel_args[@]}" \
-                test "${test_args[@]}" --test_output=all "$target" 2>&1 | tee results/genmc.log
+              docker run "${docker_args[@]}" "$BENCHMARK_IMAGE" "${bazel_args[@]}" \
+                test "${test_args[@]}" --test_output=all "$BENCHMARK_TARGET" 2>&1 \
+                | tee results/genmc.log
               ;;
             llvm-tsan)
               status=0
-              docker run "${docker_args[@]}" ltest-buildfarm:local "${bazel_args[@]}" \
-                test "${test_args[@]}" //comparison/llvm_tsan:ltest 2>&1 \
+              docker run "${docker_args[@]}" "$BENCHMARK_IMAGE" "${bazel_args[@]}" \
+                test "${test_args[@]}" "$BENCHMARK_TARGET" 2>&1 \
                 | tee results/llvm-tsan-ltest.log || status=$?
-              docker run "${docker_args[@]}" ltest-buildfarm:local "${bazel_args[@]}" \
-                fetch //comparison/llvm_tsan:tsan
               docker run "${docker_args[@]}" --network none --cap-drop ALL \
-                --security-opt seccomp=unconfined --entrypoint setarch ltest-buildfarm:local \
+                --security-opt seccomp=unconfined --entrypoint setarch "$BENCHMARK_IMAGE" \
                 x86_64 -R bazel "${bazel_args[@]}" test "${test_args[@]}" \
-                --test_timeout=1800 //comparison/llvm_tsan:tsan 2>&1 \
+                --test_timeout=1800 "$BENCHMARK_REFERENCE_TARGET" 2>&1 \
                 | tee results/llvm-tsan-native.log || status=$?
               exit "$status"
               ;;
-            relacy)
+            relacy|twist)
               status=0
-              docker run "${docker_args[@]}" ltest-buildfarm:local "${bazel_args[@]}" \
-                test "${test_args[@]}" //comparison/relacy:relacy 2>&1 \
-                | tee results/relacy-native.log || status=$?
-              docker run "${docker_args[@]}" ltest-buildfarm:local "${bazel_args[@]}" \
+              docker run "${docker_args[@]}" "$BENCHMARK_IMAGE" "${bazel_args[@]}" \
+                test "${test_args[@]}" "$BENCHMARK_REFERENCE_TARGET" 2>&1 \
+                | tee "results/$BENCHMARK_SUITE-native.log" || status=$?
+              docker run "${docker_args[@]}" "$BENCHMARK_IMAGE" "${bazel_args[@]}" \
                 test "${test_args[@]}" --test_output=all --test_timeout=4500 \
-                --test_arg=--report-only //comparison/relacy:comparison 2>&1 \
-                | tee results/relacy-comparison.log || status=$?
+                --test_arg=--report-only "$BENCHMARK_TARGET" 2>&1 \
+                | tee "results/$BENCHMARK_SUITE-comparison.log" || status=$?
               exit "$status"
               ;;
           esac
 
-      - name: Upload reports
+      - name: Summarize benchmark results
+        if: ${{ !cancelled() && steps.checkout-infra.outcome == 'success' }}
+        working-directory: bazel
+        run: python3 comparison/summarize.py "$BENCHMARK_SUITE" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload raw reports and logs
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:

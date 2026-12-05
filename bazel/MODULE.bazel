@@ -67,6 +67,23 @@ http_archive(
     urls = ["https://codeload.github.com/dvyukov/relacy/tar.gz/refs/tags/v0.1.0"],
 )
 
+twist = use_extension("//comparison/twist:repositories.bzl", "twist_inputs")
+use_repo(
+    twist,
+    "twist_backward",
+    "twist_catch2",
+    "twist_fmt",
+    "twist_function2",
+    "twist_futex_like",
+    "twist_gflags",
+    "twist_json",
+    "twist_source",
+    "twist_spin_wait",
+    "twist_sure",
+    "twist_sure_stack",
+    "twist_wheels",
+)
+
 http_archive(
     name = "libcds",
     build_file = "//projects/libcds:upstream.BUILD.bazel",

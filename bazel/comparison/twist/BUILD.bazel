@@ -1,0 +1,5 @@
+load(":tests.bzl", "register_tests")
+
+exports_files(["upstream.BUILD.bazel"])
+
+register_tests()

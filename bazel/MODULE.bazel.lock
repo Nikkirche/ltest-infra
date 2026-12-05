@@ -61,6 +61,159 @@
   },
   "selectedYankedVersions": {},
   "moduleExtensions": {
+    "//comparison/twist:repositories.bzl%twist_inputs": {
+      "general": {
+        "bzlTransitiveDigest": "PXqjbyrKH4bZQnZDfiHAxGbL8DyUJa9KE5L728mBOEU=",
+        "usagesDigest": "yyCTsz4q02lkLjsuAYmdVzDdh9ns4ggVRBuu0LAJeAI=",
+        "recordedFileInputs": {},
+        "recordedDirentsInputs": {},
+        "envVariables": {},
+        "generatedRepoSpecs": {
+          "twist_source": {
+            "bzlFile": "@@bazel_tools//tools/build_defs/repo:http.bzl",
+            "ruleClassName": "http_archive",
+            "attributes": {
+              "build_file": "@@//comparison/twist:upstream.BUILD.bazel",
+              "sha256": "286f81687a73d7ba33cf689bf1912b80aec4dd40adbe2c63e6de199a967fa93a",
+              "strip_prefix": "twist-407b44e51a9d53c9fd5cbada08ada7a4a1cf029d",
+              "urls": [
+                "https://gitlab.com/Lipovsky/twist/-/archive/407b44e51a9d53c9fd5cbada08ada7a4a1cf029d/twist-407b44e51a9d53c9fd5cbada08ada7a4a1cf029d.tar.gz"
+              ]
+            }
+          },
+          "twist_futex_like": {
+            "bzlFile": "@@bazel_tools//tools/build_defs/repo:git.bzl",
+            "ruleClassName": "git_repository",
+            "attributes": {
+              "build_file": "@@//comparison/twist:upstream.BUILD.bazel",
+              "commit": "d617dcb44f820476d73d1ea3ca4f987d8971a0e3",
+              "remote": "https://gitlab.com/Lipovsky/futex_like.git"
+            }
+          },
+          "twist_spin_wait": {
+            "bzlFile": "@@bazel_tools//tools/build_defs/repo:git.bzl",
+            "ruleClassName": "git_repository",
+            "attributes": {
+              "build_file": "@@//comparison/twist:upstream.BUILD.bazel",
+              "commit": "1c558bec396264c031213c37a48bca0e9dca16c5",
+              "remote": "https://gitlab.com/Lipovsky/spin_wait.git"
+            }
+          },
+          "twist_sure": {
+            "bzlFile": "@@bazel_tools//tools/build_defs/repo:git.bzl",
+            "ruleClassName": "git_repository",
+            "attributes": {
+              "build_file": "@@//comparison/twist:upstream.BUILD.bazel",
+              "commit": "c60cbd9ce2c1dc4bb2e848f35d9e14e42d8c4956",
+              "remote": "https://gitlab.com/Lipovsky/sure.git"
+            }
+          },
+          "twist_sure_stack": {
+            "bzlFile": "@@bazel_tools//tools/build_defs/repo:git.bzl",
+            "ruleClassName": "git_repository",
+            "attributes": {
+              "build_file": "@@//comparison/twist:upstream.BUILD.bazel",
+              "commit": "0c1fd3bbe12ad51ff8b55fffd0727aecb8e01271",
+              "remote": "https://gitlab.com/Lipovsky/sure-stack.git"
+            }
+          },
+          "twist_wheels": {
+            "bzlFile": "@@bazel_tools//tools/build_defs/repo:git.bzl",
+            "ruleClassName": "git_repository",
+            "attributes": {
+              "build_file": "@@//comparison/twist:upstream.BUILD.bazel",
+              "commit": "b1c0f3dd2f5e342b3be2e56f08294c4a21c7a6b8",
+              "remote": "https://gitlab.com/Lipovsky/wheels.git"
+            }
+          },
+          "twist_function2": {
+            "bzlFile": "@@bazel_tools//tools/build_defs/repo:http.bzl",
+            "ruleClassName": "http_archive",
+            "attributes": {
+              "build_file": "@@//comparison/twist:upstream.BUILD.bazel",
+              "sha256": "18d6f465b6d17f145318835b8f95f705119fac16388bd65ba9bc88e42826b79a",
+              "strip_prefix": "function2-496c20fede5378190fff471fcd7ee3d8705e5096",
+              "type": "tar.gz",
+              "urls": [
+                "https://codeload.github.com/Naios/function2/tar.gz/496c20fede5378190fff471fcd7ee3d8705e5096"
+              ]
+            }
+          },
+          "twist_fmt": {
+            "bzlFile": "@@bazel_tools//tools/build_defs/repo:http.bzl",
+            "ruleClassName": "http_archive",
+            "attributes": {
+              "build_file": "@@//comparison/twist:upstream.BUILD.bazel",
+              "sha256": "2544894e2a3fb7e871db4e180c210b94cc761ff191aba1d47d39ff72a3a54512",
+              "strip_prefix": "fmt-b7ce15c2de9bc444e2ce75c9bb41220e1d74fc4f",
+              "type": "tar.gz",
+              "urls": [
+                "https://codeload.github.com/fmtlib/fmt/tar.gz/b7ce15c2de9bc444e2ce75c9bb41220e1d74fc4f"
+              ]
+            }
+          },
+          "twist_json": {
+            "bzlFile": "@@bazel_tools//tools/build_defs/repo:http.bzl",
+            "ruleClassName": "http_archive",
+            "attributes": {
+              "build_file": "@@//comparison/twist:upstream.BUILD.bazel",
+              "sha256": "0d8ef5af7f9794e3263480193c491549b2ba6cc74bb018906202ada498a79406",
+              "strip_prefix": "json-3.11.3",
+              "type": "tar.gz",
+              "urls": [
+                "https://codeload.github.com/nlohmann/json/tar.gz/refs/tags/v3.11.3"
+              ]
+            }
+          },
+          "twist_backward": {
+            "bzlFile": "@@bazel_tools//tools/build_defs/repo:http.bzl",
+            "ruleClassName": "http_archive",
+            "attributes": {
+              "build_file": "@@//comparison/twist:upstream.BUILD.bazel",
+              "sha256": "68b41bad9bd00b2a13a0ea125225728ed7c51751d4b96d976534aa17b77aa901",
+              "strip_prefix": "backward-cpp-78b2541c9d3c44bc81e2c5f4f34aa3503ac985de",
+              "type": "tar.gz",
+              "urls": [
+                "https://codeload.github.com/bombela/backward-cpp/tar.gz/78b2541c9d3c44bc81e2c5f4f34aa3503ac985de"
+              ]
+            }
+          },
+          "twist_catch2": {
+            "bzlFile": "@@bazel_tools//tools/build_defs/repo:http.bzl",
+            "ruleClassName": "http_archive",
+            "attributes": {
+              "build_file": "@@//comparison/twist:upstream.BUILD.bazel",
+              "sha256": "8d723b0535c94860ef8cf6231580fa47d67a3416757ecb10639e40d748ab6c71",
+              "strip_prefix": "Catch2-3.5.3",
+              "type": "tar.gz",
+              "urls": [
+                "https://codeload.github.com/catchorg/Catch2/tar.gz/refs/tags/v3.5.3"
+              ]
+            }
+          },
+          "twist_gflags": {
+            "bzlFile": "@@bazel_tools//tools/build_defs/repo:http.bzl",
+            "ruleClassName": "http_archive",
+            "attributes": {
+              "build_file": "@@//comparison/twist:upstream.BUILD.bazel",
+              "sha256": "77a424a780d06cc209ff1fa02f74afbc87ba57eee6dc8e838fa3bcd83dae9ecd",
+              "strip_prefix": "gflags-bdda022e7c34ab865c96fc933604b4b3e617d74d",
+              "type": "tar.gz",
+              "urls": [
+                "https://codeload.github.com/gflags/gflags/tar.gz/bdda022e7c34ab865c96fc933604b4b3e617d74d"
+              ]
+            }
+          }
+        },
+        "recordedRepoMappingEntries": [
+          [
+            "",
+            "bazel_tools",
+            "bazel_tools"
+          ]
+        ]
+      }
+    },
     "@@apple_support~//crosstool:setup.bzl%apple_cc_configure_extension": {
       "general": {
         "bzlTransitiveDigest": "PjIds3feoYE8SGbbIq2SFTZy3zmxeO2tQevJZNDo7iY=",
