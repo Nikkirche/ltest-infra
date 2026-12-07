@@ -3,6 +3,10 @@ name: Comparison benchmarks
 on:
   workflow_dispatch:
     inputs:
+      ltest_branch:
+        description: LTest branch to test
+        type: string
+        default: master
       suite:
         description: Suite to run
         type: choice
@@ -21,8 +25,8 @@ permissions:
   contents: read
 
 env:
-  LTEST_REPOSITORY: LilClown/LTest
-  LTEST_BRANCH: llvm-connection
+  LTEST_REPOSITORY: ITMO-PTDC-Team/LTest
+  LTEST_BRANCH: ${{ inputs.ltest_branch || 'master' }}
 
 jobs:
   resolve-ltest:
@@ -34,8 +38,14 @@ jobs:
       - id: revision
         shell: bash
         run: |
-          sha=$(git ls-remote --exit-code "https://github.com/$LTEST_REPOSITORY.git" \
-            "refs/heads/$LTEST_BRANCH" | cut -f1)
+          ref="refs/heads/$LTEST_BRANCH"
+          if ! git check-ref-format "$ref" ||
+             ! sha=$(git ls-remote --exit-code --heads "https://github.com/$LTEST_REPOSITORY.git" "$ref" |
+               awk -v ref="$ref" '$2 == ref { print $1 }') ||
+             [[ -z "$sha" ]]; then
+            printf 'Could not resolve LTest branch %q in %s\n' "$LTEST_BRANCH" "$LTEST_REPOSITORY" >&2
+            exit 1
+          fi
           printf 'sha=%s\n' "$sha" >> "$GITHUB_OUTPUT"
 
   benchmark:
@@ -81,7 +91,8 @@ jobs:
           mkdir -p results
           {
             printf 'Infra revision: %s\n' "$GITHUB_SHA"
-            printf 'LTest llvm-connection revision: %s\n' "$(git -C "$source_dir" rev-parse HEAD)"
+            printf 'LTest source: %s@%s\n' "$LTEST_REPOSITORY" "$LTEST_BRANCH"
+            printf 'LTest revision: %s\n' "$(git -C "$source_dir" rev-parse HEAD)"
             if [[ -n "$LTEST_MASTER_SHA" ]]; then
               printf 'Triggering LTest master revision: %s\n' "$LTEST_MASTER_SHA"
             fi
