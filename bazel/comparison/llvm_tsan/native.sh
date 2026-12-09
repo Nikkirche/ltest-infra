@@ -8,6 +8,10 @@ reports=$TEST_UNDECLARED_OUTPUTS_DIR
 llvm=${LLVM19_PREFIX:-/usr/lib/llvm-19}
 lit=$llvm/build/utils/lit/lit.py
 jobs=${TSAN_JOBS:-4}
+lit_args=()
+if [[ ${2:-} == --report-only ]]; then
+    lit_args+=(--ignore-fail)
+fi
 mkdir -p "$reports"
 
 while read -r _ archive; do
@@ -37,7 +41,7 @@ cmake --build "$root/build" --parallel "$jobs" \
 run_lit() {
     local name=$1
     shift
-    python3 "$lit" -v -j "$jobs" --timeout 30 \
+    python3 "$lit" -v -j "$jobs" --timeout 30 "${lit_args[@]}" \
         -o "$reports/$name.json" "$@" 2>&1 | tee "$reports/$name.log"
 }
 

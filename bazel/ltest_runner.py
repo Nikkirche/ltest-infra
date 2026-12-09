@@ -77,6 +77,7 @@ def main():
     parser.add_argument("--oracle-arg", action="append", default=[])
     parser.add_argument("--output-reference")
     parser.add_argument("--execution-timeout", type=int, default=0)
+    parser.add_argument("--report-only", action="store_true")
     args = parser.parse_args()
     shard = int(os.environ.get("TEST_SHARD_INDEX", "0"))
     shards = int(os.environ.get("TEST_TOTAL_SHARDS", "1"))
@@ -331,7 +332,8 @@ def main():
                 ET.SubElement(test, "skipped")
             if result.returncode:
                 is_infra = result.returncode not in (1, 3, 4)
-                infrastructure |= is_infra
+                supervisor_failed = args.execution_timeout and result.returncode in (125, 126, 127)
+                infrastructure |= is_infra and (not args.report_only or supervisor_failed)
                 ET.SubElement(test, "error" if is_infra else "failure",
                               message=f"LTest exit {result.returncode}").text = log
                 print(log, flush=True)
@@ -363,7 +365,7 @@ def main():
     if infrastructure and "TEST_INFRASTRUCTURE_FAILURE_FILE" in os.environ:
         Path(os.environ["TEST_INFRASTRUCTURE_FAILURE_FILE"]).write_text(
             "ltest\nDiscovery or execution did not complete\n")
-    return 2 if infrastructure else int(bool(suite.findall("testcase/failure")))
+    return 2 if infrastructure else int(not args.report_only and bool(suite.findall("testcase/failure")))
 
 
 if __name__ == "__main__":

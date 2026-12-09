@@ -145,7 +145,7 @@ def lit_results(directory):
         rows = ([build] + [result[verdict] for verdict in verdicts] for build, result in counts)
         table(["Build", *verdicts], rows)
     if unexpected:
-        print("<details><summary>Unexpected lit outcomes</summary>\n")
+        print("<details><summary>Non-passing lit outcomes</summary>\n")
         table(["Build", "Test", "Verdict"], unexpected)
         print("</details>\n")
 

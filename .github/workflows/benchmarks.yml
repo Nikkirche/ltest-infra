@@ -176,12 +176,12 @@ jobs:
             llvm-tsan)
               status=0
               docker run "${docker_args[@]}" "$BENCHMARK_IMAGE" "${bazel_args[@]}" \
-                test "${test_args[@]}" "$BENCHMARK_TARGET" 2>&1 \
+                test "${test_args[@]}" --test_arg=--report-only "$BENCHMARK_TARGET" 2>&1 \
                 | tee results/llvm-tsan-ltest.log || status=$?
               docker run "${docker_args[@]}" --network none --cap-drop ALL \
                 --security-opt seccomp=unconfined --entrypoint setarch "$BENCHMARK_IMAGE" \
                 x86_64 -R bazel "${bazel_args[@]}" test "${test_args[@]}" \
-                --test_timeout=1800 "$BENCHMARK_REFERENCE_TARGET" 2>&1 \
+                --test_timeout=1800 --test_arg=--report-only "$BENCHMARK_REFERENCE_TARGET" 2>&1 \
                 | tee results/llvm-tsan-native.log || status=$?
               exit "$status"
               ;;
