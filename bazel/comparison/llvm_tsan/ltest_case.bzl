@@ -2,7 +2,7 @@
 
 load("//rules:ltest.bzl", "ltest_executable", "ltest_prebuilt_suite")
 
-def ltest_case(source, copts = None, linkopts = [], runs = [[]], build = 0):
+def ltest_case(source, copts = None, linkopts = [], runs = [[]], build = 0, barrier = False):
     name = source.replace("/", "_").replace(".", "_").replace("-", "_")
     if build:
         name = "%s_build_%d" % (name, build)
@@ -13,7 +13,7 @@ def ltest_case(source, copts = None, linkopts = [], runs = [[]], build = 0):
     ltest_executable(
         name = name,
         srcs = ["@llvm_tsan_source//:test/tsan/" + source],
-        deps = ["@llvm_tsan_source//:test_headers"],
+        deps = ["@llvm_tsan_source//:test_headers"] + ([":testonly_barrier"] if barrier else []),
         copts = ["-Wall", "-msse4.2", "-gline-tables-only"] + copts,
         linkopts = linkopts,
         strategies = [],
@@ -31,7 +31,7 @@ def ltest_case(source, copts = None, linkopts = [], runs = [[]], build = 0):
             framework = "executable",
             rounds = 1,
             app_args = args,
-            execution_timeout = 30,
+            execution_timeout = 90 if barrier else 30,
             tags = tags,
         )
         tests.append(":" + run + "_pct")

@@ -10,6 +10,7 @@ with the LTest SDK under test.
 
 ```sh
 bazel test //comparison/llvm_tsan:ltest
+bazel test //comparison/llvm_tsan:ltest_barrier
 bazel test //comparison/llvm_tsan:tsan
 ```
 
@@ -19,9 +20,11 @@ round at seed 1729 and a 30-second execution budget. For example, run
 `//comparison/llvm_tsan:pie_test_cpp_pct` explicitly to select one case.
 Use the farm's `--config=campaign` to distribute the LTest runs.
 
+The `ltest_barrier` suite supplies LLVM's test-only rendezvous using futexes
+and gives each test 90 seconds to accommodate the longer stress cases.
 The [LTest exclusion list](ltest-exclusions.json) records cases that require
-compiler-rt symbols, including LLVM's test-only barrier, or failed the native
-baseline. The TSan suite supplies the reference race verdicts.
+other compiler-rt symbols or failed the native baseline. The TSan suite
+supplies the reference race verdicts.
 
 The TSan target builds static and shared TSan, TSan unit tests, and
 TSan-instrumented libc++. Bazel retains `native-static.json`,

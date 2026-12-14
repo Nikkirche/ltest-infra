@@ -138,6 +138,9 @@ jobs:
           esac
 
           targets=("$target")
+          if [[ "$BENCHMARK_SUITE" == llvm-tsan ]]; then
+            targets+=(//comparison/llvm_tsan:ltest_barrier)
+          fi
           if [[ -n "$reference_target" ]]; then
             targets+=("$reference_target")
           fi
@@ -176,7 +179,8 @@ jobs:
             llvm-tsan)
               status=0
               docker run "${docker_args[@]}" "$BENCHMARK_IMAGE" "${bazel_args[@]}" \
-                test "${test_args[@]}" --test_arg=--report-only "$BENCHMARK_TARGET" 2>&1 \
+                test "${test_args[@]}" --test_arg=--report-only \
+                "$BENCHMARK_TARGET" //comparison/llvm_tsan:ltest_barrier 2>&1 \
                 | tee results/llvm-tsan-ltest.log || status=$?
               docker run "${docker_args[@]}" --network none --cap-drop ALL \
                 --security-opt seccomp=unconfined --entrypoint setarch "$BENCHMARK_IMAGE" \

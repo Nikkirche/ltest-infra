@@ -1,4 +1,4 @@
-load(":cases.bzl", "ltest_cases")
+load(":cases.bzl", "ltest_barrier_cases", "ltest_cases")
 
 exports_files([
     "archives.sha256",
@@ -8,6 +8,18 @@ exports_files([
 test_suite(
     name = "ltest",
     tests = ltest_cases(),
+    tags = ["manual"],
+)
+
+cc_library(
+    name = "testonly_barrier",
+    srcs = ["barrier.c"],
+    testonly = True,
+)
+
+test_suite(
+    name = "ltest_barrier",
+    tests = ltest_barrier_cases(),
     tags = ["manual"],
 )
 
