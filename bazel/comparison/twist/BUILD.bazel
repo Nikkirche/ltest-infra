@@ -1,5 +1,8 @@
 load(":tests.bzl", "register_tests")
 
-exports_files(["upstream.BUILD.bazel"])
+exports_files([
+    "pct-seed.patch",
+    "upstream.BUILD.bazel",
+])
 
 register_tests()

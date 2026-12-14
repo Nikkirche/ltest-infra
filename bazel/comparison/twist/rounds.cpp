@@ -10,11 +10,11 @@
 
 namespace twist::cross {
 
-// Keep the fixture body and the upstream random scheduler's defaults.
 void Run(TestRoutine main) {
   auto rounds = std::stoull(std::getenv("TWIST_COMPARISON_ROUNDS"));
   auto seed = std::stoull(std::getenv("TWIST_COMPARISON_SEED"));
-  sim::sched::RandomScheduler scheduler({.seed = seed, .max_runs = rounds});
+  sim::sched::PctScheduler scheduler(
+      {.depth = 5, .seed = seed, .max_runs = rounds});
 
   for (size_t round = 0; round < rounds; ++round) {
     sim::Simulator simulator(&scheduler, {});

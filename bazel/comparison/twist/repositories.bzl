@@ -10,6 +10,8 @@ def _twist_inputs(_):
     http_archive(
         name = "twist_source",
         build_file = _BUILD,
+        patch_args = ["-p1"],
+        patches = ["//comparison/twist:pct-seed.patch"],
         sha256 = "286f81687a73d7ba33cf689bf1912b80aec4dd40adbe2c63e6de199a967fa93a",
         strip_prefix = "twist-" + revision,
         urls = ["https://gitlab.com/Lipovsky/twist/-/archive/{0}/twist-{0}.tar.gz".format(revision)],

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare randomized executions of unchanged Twist fixtures."""
+"""Compare PCT executions of unchanged Twist fixtures."""
 
 import argparse
 import json
@@ -134,7 +134,7 @@ def main():
             commands = {
                 "twist": ([twist, *app_args], dict(os.environ, TWIST_COMPARISON_ROUNDS=str(args.rounds),
                                                  TWIST_COMPARISON_SEED=str(seed))),
-                "ltest": ([ltest, "--strategy=random", f"--wmm_enabled={str(wmm).lower()}",
+                "ltest": ([ltest, "--strategy=pct", f"--wmm_enabled={str(wmm).lower()}",
                            f"--rounds={args.rounds}", f"--seed={seed}", "--", *app_args], ltest_env),
             }
             sample = {}
@@ -160,6 +160,7 @@ def main():
         print(f"{case:<55} {columns[0]:>23} {columns[1]:>23} {ratio:>11}", flush=True)
 
     report = {
+        "strategy": "pct",
         "rounds": args.rounds,
         "seeds": seeds,
         "sample_timeout_seconds": args.sample_timeout,

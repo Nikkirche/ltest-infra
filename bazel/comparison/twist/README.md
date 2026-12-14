@@ -21,15 +21,16 @@ tree. Upstream example and demo programs are outside the suite.
 The reference simulator tests compile at `-O0` so allocation and lifetime
 checks observe the original calls. The paired fixtures and runtimes use `-O2`.
 
-## Paired randomized comparison
+## Paired PCT comparison
 
 The paired benchmark uses upstream cross-runtime fixtures from the standard
 library, futex, spin wait, static storage, and thread-local storage groups.
 The paired driver uses Wheels registrations and assertions. It runs one
-fixture at a time with the process timeout supplied by the benchmark. The Twist side
-runs the isolated simulator with its random scheduler. The LTest side builds
-the same fixture sources against Twist's plain backend and instruments them
-with the LTest LLVM pass. The plain backend uses the system C++ primitives
+fixture at a time with the process timeout supplied by the benchmark. The Twist
+side runs its PCT scheduler at depth 5. The pinned Twist source is patched to
+initialize the PCT scheduler from the configured seed. LTest uses its own PCT
+depth progression and builds the same fixture sources against Twist's plain
+backend with the LTest LLVM pass. The plain backend uses the system C++ primitives
 and native futexes. Fixture bodies, worker counts, and assertions are shared.
 LTest's weak-memory model is enabled for the atomic and futex fixtures.
 The benchmark preloads libstdc++ alongside the SDK to keep its C++ guard
@@ -50,7 +51,7 @@ in their upstream suites.
 Use `--test_arg=--fixture=std` or
 `--test_arg=--case=std/StdThread.Join` to select workloads. Use
 `--test_arg=--rounds=20 --test_arg=--samples=1` for a quick pass. The JSON
-report records timings, verdicts, process exit codes, and unpaired cases.
+report records the scheduler, timings, verdicts, process exit codes, and unpaired cases.
 The assertion verdict includes failures reported by the fixture's own
 assertions. Logs and `comparison.json` are in Bazel's undeclared test outputs.
 `--report-only` collects differences while letting the Bazel test pass.

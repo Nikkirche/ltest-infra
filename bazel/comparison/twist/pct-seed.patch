@@ -1,0 +1,7 @@
+--- a/library/sim/source/twist/rt/sim/scheduler/pct/scheduler.hpp
++++ b/library/sim/source/twist/rt/sim/scheduler/pct/scheduler.hpp
+@@ -111,3 +111,3 @@
+   Scheduler(Params params = Params())
+-      : params_(params) {
++      : params_(params), seed_(params.seed) {
+   }
