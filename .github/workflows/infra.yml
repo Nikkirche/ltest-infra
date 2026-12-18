@@ -1,0 +1,38 @@
+name: Farm checks
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  adapters:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: bazel
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check generated registrations
+        run: python3 -B concurrency/generate.py --check
+      - name: Load all test registrations
+        run: |
+          version=$(cat .bazelversion)
+          curl -fsSL --retry 3 "https://releases.bazel.build/$version/release/bazel-$version-linux-x86_64" -o "$RUNNER_TEMP/bazel"
+          echo "ac6249d1192aea9feaf49dfee2ab50c38cee2454b00cf29bbec985a11795c025  $RUNNER_TEMP/bazel" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/bazel"
+          "$RUNNER_TEMP/bazel" query 'tests(//...)' --lockfile_mode=off > "$RUNNER_TEMP/targets"
+          test -s "$RUNNER_TEMP/targets"
+      - name: Run adapter and reporting checks without the LTest SDK
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-19
+          # test_upstream_entry requires the installed farm SDK.
+          cd tests
+          PYTHONPATH=.. python3 -B -m unittest -v test_allure_report test_execution_timeout \
+            test_launcher test_ltest_runner test_output_oracle test_sml_adapter
