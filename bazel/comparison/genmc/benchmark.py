@@ -13,6 +13,8 @@ import time
 
 
 SEEDS = (1729, 1730, 1731)
+LTEST_STRATEGY = "random"
+GENMC_MODE = "random"
 
 
 def measure(tool, command, rounds, log, environment, timeout):
@@ -71,16 +73,17 @@ def main():
     ltest_env = dict(os.environ, LD_BIND_NOW="1", LD_PRELOAD=str(args.preload.absolute()))
     results = {}
     success = True
+    print(f"LTest {LTEST_STRATEGY.upper()} vs GenMC {GENMC_MODE}")
     print(f"{'case':<20} {'LTest (ms)':>12} {'GenMC (ms)':>12} {'LTest/GenMC':>12}")
     for name, ir, binary in args.case:
         samples = []
         for index, seed in enumerate(SEEDS):
             commands = {
-                "genmc": ([genmc, "-sc", "-disable-mm-detector", "-disable-spin-assume", "-mode=random",
-                           "-schedule-policy=arbitrary", "-nthreads=1", "-v1",
+                "genmc": ([genmc, "-sc", "-disable-mm-detector", "-disable-spin-assume",
+                           f"-mode={GENMC_MODE}", "-schedule-policy=arbitrary", "-nthreads=1", "-v1",
                            f"-random-budget={args.rounds}", f"-schedule-seed={seed}",
                            str(Path(ir).absolute())], os.environ),
-                "ltest": ([str(Path(binary).absolute()), "--strategy=random",
+                "ltest": ([str(Path(binary).absolute()), f"--strategy={LTEST_STRATEGY}",
                            "--wmm_enabled=false", f"--rounds={args.rounds}",
                            f"--seed={seed}", "--"], ltest_env),
             }
@@ -108,7 +111,8 @@ def main():
         else:
             success = False
             print(f"{name:<20} see per-seed statuses in benchmark.json")
-    report = {"rounds": args.rounds, "negative": args.negative, "cases": results}
+    report = {"rounds": args.rounds, "negative": args.negative,
+              "ltest_strategy": LTEST_STRATEGY, "genmc_mode": GENMC_MODE, "cases": results}
     (output / "benchmark.json").write_text(json.dumps(report, indent=2) + "\n")
     return 0 if success or args.report_only else 1
 

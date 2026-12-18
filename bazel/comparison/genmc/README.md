@@ -48,10 +48,11 @@ genmc_bazel test //comparison/genmc:benchmark --nocache_test_results \
 
 Both tools use Clang 19 with `-O0` and shared workload defines. Each sample
 requests 1,000 randomized executions with one executor and a 30-second timeout
-at one of three fixed seeds. GenMC uses SC with its spin-loop-to-assumption
-pass disabled. LTest runs with WMM disabled. Timings include startup and
-GenMC's IR preparation. Compilation happens before timing. The schedulers
-can visit different traces within the execution budget.
+at one of three fixed seeds. GenMC uses randomized scheduling in SC mode with
+its spin-loop-to-assumption pass disabled. LTest uses random scheduling with WMM disabled.
+Timings include startup and GenMC's IR preparation. Compilation happens before
+timing. The schedulers can visit different traces within the execution budget,
+so the timings compare execution cost at that budget.
 
 See [Round and thread costs](lifecycle-costs.md) for measurements of the
 empty-round and fresh-thread overhead on minimal workloads.
