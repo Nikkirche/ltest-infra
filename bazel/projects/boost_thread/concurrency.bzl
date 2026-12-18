@@ -29,6 +29,15 @@ PROFILES = [
             "--log_level=nothing",
             "--color_output=no",
         ],
+        "completion_markers": [
+            "test_cases_passed=\"2\"",
+            "test_cases_failed=\"0\"",
+            "assertions_failed=\"0\"",
+        ],
+        "upstream_boost_cases": [
+            "test_thread_exit_func_runs_when_thread_exits",
+            "test_can_use_function_object_for_exit_func",
+        ],
     },
     {
         "name": "concurrency_boost_thread_thread_id",
@@ -47,6 +56,17 @@ PROFILES = [
             "--report_sink=stdout",
             "--log_level=nothing",
             "--color_output=no",
+        ],
+        "completion_markers": [
+            "test_cases_passed=\"4\"",
+            "test_cases_failed=\"0\"",
+            "assertions_failed=\"0\"",
+        ],
+        "upstream_boost_cases": [
+            "test_thread_id_for_running_thread_is_not_default_constructed_id",
+            "test_different_threads_have_different_ids",
+            "test_thread_ids_have_a_total_order",
+            "test_thread_id_of_running_thread_returned_by_this_thread_get_id",
         ],
     },
     {
@@ -67,6 +87,21 @@ PROFILES = [
             "--log_level=nothing",
             "--color_output=no",
         ],
+        "completion_markers": [
+            "test_cases_passed=\"8\"",
+            "test_cases_failed=\"0\"",
+            "assertions_failed=\"0\"",
+        ],
+        "upstream_boost_cases": [
+            "test_thread_function_no_arguments",
+            "test_thread_function_one_argument",
+            "test_thread_callable_object_no_arguments",
+            "test_thread_callable_object_ref_no_arguments",
+            "test_thread_callable_object_one_argument",
+            "test_thread_callable_object_multiple_arguments",
+            "test_thread_member_function_no_arguments",
+            "test_thread_member_function_one_argument",
+        ],
     },
     {
         "name": "concurrency_boost_thread_move_function",
@@ -85,6 +120,17 @@ PROFILES = [
             "--report_sink=stdout",
             "--log_level=nothing",
             "--color_output=no",
+        ],
+        "completion_markers": [
+            "test_cases_passed=\"4\"",
+            "test_cases_failed=\"0\"",
+            "assertions_failed=\"0\"",
+        ],
+        "upstream_boost_cases": [
+            "test_thread_move_from_lvalue_on_construction",
+            "test_thread_move_from_lvalue_on_assignment",
+            "test_thread_move_from_rvalue_on_construction",
+            "test_thread_move_from_rvalue_using_explicit_move",
         ],
     },
 ]

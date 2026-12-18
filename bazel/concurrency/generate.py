@@ -8,7 +8,8 @@ from metadata import load_profiles
 
 
 PROFILE_FIELDS = ('name', 'binary', 'discovery', 'framework', 'case_filter',
-                  'shard_count', 'rounds', 'execution_timeout', 'app_args')
+                  'shard_count', 'rounds', 'execution_timeout', 'app_args',
+                  'completion_markers', 'upstream_case', 'upstream_cases', 'upstream_boost_cases')
 
 
 def render(value, level=0):
@@ -50,6 +51,9 @@ def outputs(workspace):
             if kind == 'profiles':
                 records = [{key: record[key] for key in PROFILE_FIELDS if key in record}
                            for record in records]
+                for profile in records:
+                    if 'upstream_case' in profile:
+                        profile['upstream_cases'] = [profile.pop('upstream_case')]
             else:
                 for record in records:
                     if record['name'] in program_names:
@@ -76,7 +80,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true', help='Reject stale generated files')
     args = parser.parse_args()
-    generated = outputs(Path(__file__).resolve().parents[1])
+    workspace = Path(__file__).resolve().parents[1]
+    generated = outputs(workspace)
+    stale = set((workspace / 'projects').glob('*/concurrency.bzl')) - generated.keys()
+    if stale:
+        raise RuntimeError('obsolete generated files: ' + ', '.join(map(str, sorted(stale))))
     for path, content in generated.items():
         if args.check:
             if not path.exists() or path.read_text() != content:

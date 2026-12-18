@@ -16,6 +16,10 @@ PROFILES = [
             "--use-colour=no",
             "--order=lex",
         ],
+        "upstream_cases": [
+            "Cow guarded 1",
+            "Cow guarded 2",
+        ],
     },
     {
         "name": "concurrency_libguarded_deferred",
@@ -31,6 +35,10 @@ PROFILES = [
             "--reporter=xml",
             "--use-colour=no",
             "--order=lex",
+        ],
+        "upstream_cases": [
+            "Deferred guarded 1",
+            "Deferred guarded 2",
         ],
     },
     {
@@ -48,6 +56,14 @@ PROFILES = [
             "--use-colour=no",
             "--order=lex",
         ],
+        "upstream_cases": [
+            "exclusive lock basic - cow_guarded<int>",
+            "exclusive lock basic - plain_guarded<int>",
+            "exclusive lock basic - shared_guarded<int>",
+            "exclusive try_lock - cow_guarded<int, std::shared_timed_mutex>",
+            "exclusive try_lock - plain_guarded<int, std::timed_mutex>",
+            "exclusive try_lock - shared_guarded<int, std::timed_mutex>",
+        ],
     },
     {
         "name": "concurrency_libguarded_lr",
@@ -63,6 +79,9 @@ PROFILES = [
             "--reporter=xml",
             "--use-colour=no",
             "--order=lex",
+        ],
+        "upstream_cases": [
+            "LR guarded 2",
         ],
     },
     {
@@ -80,6 +99,9 @@ PROFILES = [
             "--use-colour=no",
             "--order=lex",
         ],
+        "upstream_cases": [
+            "Ordered guarded 2",
+        ],
     },
     {
         "name": "concurrency_libguarded_rcu",
@@ -95,6 +117,9 @@ PROFILES = [
             "--reporter=xml",
             "--use-colour=no",
             "--order=lex",
+        ],
+        "upstream_cases": [
+            "RCU guarded 1",
         ],
     },
     {
@@ -112,6 +137,11 @@ PROFILES = [
             "--use-colour=no",
             "--order=lex",
         ],
+        "upstream_cases": [
+            "read lock basic - cow_guarded<int>",
+            "read lock basic - shared_guarded<int>",
+            "read lock const - plain_guarded<int>",
+        ],
     },
     {
         "name": "concurrency_libguarded_shared",
@@ -127,6 +157,10 @@ PROFILES = [
             "--reporter=xml",
             "--use-colour=no",
             "--order=lex",
+        ],
+        "upstream_cases": [
+            "Shared guarded 1",
+            "Shared guarded 2",
         ],
     },
 ]

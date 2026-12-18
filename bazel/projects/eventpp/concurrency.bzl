@@ -16,6 +16,9 @@ PROFILES = [
             "--use-colour=no",
             "--order=lex",
         ],
+        "upstream_cases": [
+            "EventQueue, multi threading, int, void (int)",
+        ],
     },
     {
         "name": "concurrency_eventpp_one_waiter",
@@ -32,6 +35,9 @@ PROFILES = [
             "--use-colour=no",
             "--order=lex",
         ],
+        "upstream_cases": [
+            "EventQueue, multi threading, one thread waits",
+        ],
     },
     {
         "name": "concurrency_eventpp_many_waiters",
@@ -47,6 +53,9 @@ PROFILES = [
             "--reporter=xml",
             "--use-colour=no",
             "--order=lex",
+        ],
+        "upstream_cases": [
+            "EventQueue, multi threading, many threads wait",
         ],
     },
 ]

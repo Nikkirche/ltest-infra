@@ -25,6 +25,10 @@ PROFILES = [
             "--seed",
             "0x1",
         ],
+        "completion_markers": [
+            "Running 100 iterations of single test with seed",
+            "    multithread_produce succeeded!",
+        ],
     },
     {
         "name": "concurrency_concurrentqueue_fuzz_multithread_consume",
@@ -38,6 +42,10 @@ PROFILES = [
         "app_args": [
             "--seed",
             "0x1cf7",
+        ],
+        "completion_markers": [
+            "Running 100 iterations of single test with seed",
+            "    multithread_consume succeeded!",
         ],
     },
     {
@@ -53,6 +61,10 @@ PROFILES = [
             "--seed",
             "0x39ee",
         ],
+        "completion_markers": [
+            "Running 100 iterations of single test with seed",
+            "    multithread_produce_and_consume succeeded!",
+        ],
     },
     {
         "name": "concurrency_concurrentqueue_fuzz_completely_random",
@@ -66,6 +78,10 @@ PROFILES = [
         "app_args": [
             "--seed",
             "0x56e5",
+        ],
+        "completion_markers": [
+            "Running 100 iterations of single test with seed",
+            "    completely_random succeeded!",
         ],
     },
     {
@@ -81,6 +97,10 @@ PROFILES = [
             "--seed",
             "0x73db",
         ],
+        "completion_markers": [
+            "Running 100 iterations of single test with seed",
+            "    core_add_only_list succeeded!",
+        ],
     },
     {
         "name": "concurrency_concurrentqueue_fuzz_core_thread_local",
@@ -94,6 +114,10 @@ PROFILES = [
         "app_args": [
             "--seed",
             "0x90d2",
+        ],
+        "completion_markers": [
+            "Running 100 iterations of single test with seed",
+            "    core_thread_local succeeded!",
         ],
     },
 ]

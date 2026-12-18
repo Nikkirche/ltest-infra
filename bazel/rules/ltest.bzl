@@ -5,6 +5,7 @@ def _ltest_test_impl(ctx):
     config = ctx.actions.declare_file(ctx.label.name + ".launch.json")
     paths = [
         ctx.file._runner,
+        ctx.file._validation,
         ctx.executable.binary,
         ctx.executable.discovery,
         ctx.file._preload,
@@ -17,6 +18,9 @@ def _ltest_test_impl(ctx):
         "framework": ctx.attr.framework,
         "strategy": ctx.attr.strategy,
         "case_filter": ctx.attr.case_filter,
+        "completion_markers": ctx.attr.completion_markers,
+        "upstream_cases": ctx.attr.upstream_cases,
+        "upstream_boost_cases": ctx.attr.upstream_boost_cases,
         "app_args": [_application_arg(ctx, arg) for arg in ctx.attr.app_args],
         "oracle": ctx.executable.oracle.short_path if ctx.attr.oracle else None,
         "oracle_args": ctx.attr.oracle_args,
@@ -66,12 +70,16 @@ _ltest_test = rule(
         "app_args": attr.string_list(),
         "expected_failure": attr.int(default = 0),
         "completion_marker": attr.string(),
+        "completion_markers": attr.string_list(),
+        "upstream_cases": attr.string_list(),
+        "upstream_boost_cases": attr.string_list(),
         "data": attr.label_list(allow_files = True),
         "oracle": attr.label(executable = True, cfg = "target"),
         "oracle_args": attr.string_list(),
         "output_reference": attr.label(allow_single_file = True),
         "_launcher": attr.label(default = "//rules:launch.py", allow_single_file = True),
         "_launcher_template": attr.label(default = "//rules:launch.py.tpl", allow_single_file = True),
+        "_validation": attr.label(default = "//:concurrency/validation.py", allow_single_file = True),
         "_runner": attr.label(default = "//:ltest_runner.py", allow_single_file = True),
         "_preload": attr.label(default = "@ltest_sdk//:lib/ltest/libpreload_with_main.so", allow_single_file = True),
         "_sdk": attr.label(default = "@ltest_sdk//:files"),
@@ -125,7 +133,10 @@ def _strategies(
         output_reference = None,
         execution_timeout = 0,
         expected_failure = 0,
-        completion_marker = ""):
+        completion_marker = "",
+        completion_markers = [],
+        upstream_cases = [],
+        upstream_boost_cases = []):
     if rounds < 1:
         fail("rounds must be positive")
     if expected_failure not in [0, 1, 3, 4]:
@@ -146,6 +157,9 @@ def _strategies(
             app_args = app_args,
             expected_failure = expected_failure,
             completion_marker = completion_marker,
+            completion_markers = completion_markers,
+            upstream_cases = upstream_cases,
+            upstream_boost_cases = upstream_boost_cases,
             data = data,
             oracle = oracle,
             oracle_args = oracle_args,

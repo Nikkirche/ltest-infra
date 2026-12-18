@@ -33,12 +33,25 @@ class AdapterTest(unittest.TestCase):
                 BAZEL_TEST="1",
             )
             def execute_test(command, **kwargs):
+                rounds = int(command[command.index('--rounds') + 1])
+                header = f"strategy = pct\nseed = {1728 + run}\n"
+                kwargs['stdout'].buffer.write(header.encode())
                 if isinstance(log, bytes):
                     kwargs['stdout'].buffer.write(log)
                 else:
                     kwargs['stdout'].write(log)
+                if '--reporters=xml' in command and code == 0:
+                    index = int(next(a.split('=', 1)[1] for a in command
+                                     if a.startswith('--first='))) - 1
+                    xml = ET.Element('doctest')
+                    case = ET.fromstring(query).findall('TestCase')[index]
+                    xml.append(case)
+                    ET.SubElement(case, 'OverallResultsAsserts', test_case_success='true')
+                    ET.SubElement(xml, 'OverallResultsAsserts', failures='0')
+                    kwargs['stdout'].write(ET.tostring(xml, encoding='unicode') * rounds)
+                if '--disable-prompt' in command:
+                    kwargs['stdout'].write('All selected tests passed.\n' * rounds)
                 if '--tap' in command:
-                    rounds = int(command[command.index('--rounds') + 1])
                     for _ in range(rounds):
                         kwargs['stdout'].write('1..' + str(gtest_count) + '\n')
                         for index in range(gtest_count):
@@ -48,6 +61,8 @@ class AdapterTest(unittest.TestCase):
                 if report:
                     selected = next(a.split('=', 1)[1] for a in command
                                     if a.startswith('--gtest_filter='))
+                    kwargs['stdout'].write((f'[ RUN      ] {selected}\n'
+                                            f'[       OK ] {selected}\n') * rounds)
                     group, name = selected.rsplit('.', 1)
                     xml = ET.Element('testsuites')
                     for _ in range(gtest_count):
@@ -57,11 +72,15 @@ class AdapterTest(unittest.TestCase):
                     index = int(next(a.split('=', 1)[1] for a in command
                                      if a.startswith('--shard-index=')))
                     name = ET.fromstring(query).findall('TestCase')[index].findtext('Name')
-                    rounds = int(command[command.index('--rounds') + 1])
                     xml = ET.Element('Catch2TestRun')
+                    ET.SubElement(xml, 'OverallResults', failures='0')
                     for _ in range(gtest_count):
                         ET.SubElement(xml, 'TestCase', name=name.strip(" \t\r\n"))
                     kwargs['stdout'].write(ET.tostring(xml, encoding='unicode') * rounds)
+                if code in (1, 3, 4):
+                    kwargs['stdout'].write(f'LTest verified target failure: {code}\n')
+                elif code == 0 and '--expect_failure' not in command:
+                    kwargs['stdout'].write('\nsuccess!\n')
                 return subprocess.CompletedProcess(command, code, 'log', '')
             with patch.dict(os.environ, environment), patch.object(
                 sys, "argv", ["runner", "binary", "native", "preload.so",
@@ -97,7 +116,9 @@ class AdapterTest(unittest.TestCase):
                 self.assertEqual(report.get("failures"),
                                  str(int(code in (1, 3, 4))))
                 self.assertEqual(manifest["cases"][0]["exit_code"], code)
-                self.assertEqual(self.raw_logs, [raw])
+                trailer = (b'\nsuccess!\n' if code == 0 else
+                           f'LTest verified target failure: {code}\n'.encode() if code in (1, 3, 4) else b'')
+                self.assertEqual(self.raw_logs, [b'strategy = pct\nseed = 1729\n' + raw + trailer])
                 if code:
                     diagnostic = report.findtext("testcase/error" if is_infra
                                                  else "testcase/failure")
@@ -157,7 +178,8 @@ class AdapterTest(unittest.TestCase):
             self.assertEqual(result, code)
             self.assertEqual(infra, code == 2)
             self.assertEqual(report.find("testcase/" + element).text,
-                             "failed\n\tbad: \ufffd\ufffd\ufffd\n")
+                             "strategy = pct\nseed = 1729\nfailed\n\tbad: \ufffd\ufffd\ufffd\n" +
+                             ("LTest verified target failure: 1\n" if code == 1 else ""))
 
     def test_catch2_v2_whole_program_requires_cases_in_every_round(self):
         document = '<Catch><Group><TestCase name="one,two"/></Group></Catch>'

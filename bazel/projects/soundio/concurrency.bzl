@@ -13,5 +13,8 @@ PROFILES = [
         "app_args": [
             "ring buffer threaded",
         ],
+        "completion_markers": [
+            "testing ring buffer threaded...OK",
+        ],
     },
 ]

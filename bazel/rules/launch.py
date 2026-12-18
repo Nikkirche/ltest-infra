@@ -20,6 +20,10 @@ def main():
         command.append('--expected-failure=' + str(config['expected_failure']))
     if config.get('completion_marker'):
         command.append('--completion-marker=' + config['completion_marker'])
+    for field, option in [('completion_markers', '--require-marker'),
+                          ('upstream_cases', '--upstream-case'),
+                          ('upstream_boost_cases', '--upstream-boost-case')]:
+        command += [option + '=' + value for value in config.get(field, [])]
     if config['oracle']:
         command.append('--oracle=' + str(root / config['oracle']))
         if config['output_reference']:

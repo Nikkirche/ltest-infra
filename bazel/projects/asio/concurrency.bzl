@@ -10,6 +10,10 @@ PROFILES = [
         "shard_count": 1,
         "rounds": 1,
         "execution_timeout": 60,
+        "completion_markers": [
+            "No errors detected.",
+            "strand test suite ends",
+        ],
     },
     {
         "name": "concurrency_asio_io_context_strand",
@@ -20,6 +24,10 @@ PROFILES = [
         "shard_count": 1,
         "rounds": 1,
         "execution_timeout": 60,
+        "completion_markers": [
+            "No errors detected.",
+            "strand test suite ends",
+        ],
     },
     {
         "name": "concurrency_asio_io_context",
@@ -30,6 +38,10 @@ PROFILES = [
         "shard_count": 1,
         "rounds": 1,
         "execution_timeout": 60,
+        "completion_markers": [
+            "No errors detected.",
+            "io_context test suite ends",
+        ],
     },
     {
         "name": "concurrency_asio_system_timer",
@@ -40,6 +52,10 @@ PROFILES = [
         "shard_count": 1,
         "rounds": 1,
         "execution_timeout": 60,
+        "completion_markers": [
+            "No errors detected.",
+            "system_timer test suite ends",
+        ],
     },
     {
         "name": "concurrency_asio_any_completion_executor",
@@ -50,6 +66,10 @@ PROFILES = [
         "shard_count": 1,
         "rounds": 1,
         "execution_timeout": 60,
+        "completion_markers": [
+            "No errors detected.",
+            "any_completion_executor test suite ends",
+        ],
     },
     {
         "name": "concurrency_asio_any_io_executor",
@@ -60,6 +80,10 @@ PROFILES = [
         "shard_count": 1,
         "rounds": 1,
         "execution_timeout": 60,
+        "completion_markers": [
+            "No errors detected.",
+            "any_io_executor test suite ends",
+        ],
     },
     {
         "name": "concurrency_asio_any_completion_handler",
@@ -70,6 +94,10 @@ PROFILES = [
         "shard_count": 1,
         "rounds": 1,
         "execution_timeout": 60,
+        "completion_markers": [
+            "No errors detected.",
+            "any_completion_handler test suite ends",
+        ],
     },
     {
         "name": "concurrency_asio_trampoline",
@@ -80,6 +108,10 @@ PROFILES = [
         "shard_count": 1,
         "rounds": 1,
         "execution_timeout": 60,
+        "completion_markers": [
+            "No errors detected.",
+            "trampoline test suite ends",
+        ],
     },
     {
         "name": "concurrency_asio_eager",
@@ -90,6 +122,10 @@ PROFILES = [
         "shard_count": 1,
         "rounds": 1,
         "execution_timeout": 60,
+        "completion_markers": [
+            "No errors detected.",
+            "eager test suite ends",
+        ],
     },
     {
         "name": "concurrency_asio_deadline_timer",
@@ -100,6 +136,11 @@ PROFILES = [
         "shard_count": 1,
         "rounds": 1,
         "execution_timeout": 60,
+        "completion_markers": [
+            "No errors detected.",
+            "deadline_timer_thread_test passed",
+            "deadline_timer test suite ends",
+        ],
     },
 ]
 

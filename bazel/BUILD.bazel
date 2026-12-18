@@ -3,7 +3,7 @@ load("//projects:defs.bzl", "EXPANDED_TESTS", "project_targets")
 load("//rules:support.bzl", "support_targets")
 
 exports_files(
-    ["ltest_runner.py"],
+    ["ltest_runner.py", "concurrency/validation.py"],
     visibility = ["//rules:__pkg__"],
 )
 

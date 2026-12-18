@@ -35,9 +35,11 @@ owns cache invalidation. No compiler wrapper or archive rewriting is used.
 The workloads cover spawn/join, unsupported stack-attribute queries, mutexes,
 condition variables, read/write locks, park/unpark, barriers, channels, TLS
 cleanup, worker panics, poisoning, and detached workers. Positive runs require
-a completion marker for every round. The broken dependency-crate counter must
-produce a verified assertion failure; the forced lock-order deadlock must
-produce a verified deadlock. The runtime's `--expect_failure` handles failure
+a completion marker for every round. TLA can exhaust its schedules early.
+For TLA the adapter requires SDK success and one to the requested number of
+markers. The manifest records the observed count in `completed_rounds`.
+The broken dependency-crate counter must produce a verified assertion failure.
+The forced lock-order deadlock must produce a verified deadlock. The runtime's `--expect_failure` handles failure
 expectations; the shared adapter verifies the exact failure class. Bounded
 TLA runs do not require finding the counter bug.
 

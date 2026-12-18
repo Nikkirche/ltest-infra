@@ -10,6 +10,10 @@ PROFILES = [
         "shard_count": 1,
         "rounds": 1,
         "execution_timeout": 60,
+        "completion_markers": [
+            "No errors detected.",
+            "strand test suite ends",
+        ],
     },
     {
         "name": "concurrency_boost_asio_io_context",
@@ -20,6 +24,10 @@ PROFILES = [
         "shard_count": 1,
         "rounds": 1,
         "execution_timeout": 60,
+        "completion_markers": [
+            "No errors detected.",
+            "io_context test suite ends",
+        ],
     },
     {
         "name": "concurrency_boost_asio_io_context_strand",
@@ -30,6 +38,10 @@ PROFILES = [
         "shard_count": 1,
         "rounds": 1,
         "execution_timeout": 60,
+        "completion_markers": [
+            "No errors detected.",
+            "strand test suite ends",
+        ],
     },
 ]
 

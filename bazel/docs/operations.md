@@ -53,8 +53,9 @@ ordinals, strategy, seed, rounds, worker hostname, return codes and full
 per-case LTest logs. JUnit failure messages remove terminal controls and
 replace XML-invalid characters; the raw log artifacts remain unchanged.
 Discovery is XML for doctest/Catch2 and text for
-GoogleTest/minitest/Acutest. GoogleTest also includes the native case XML. Export
-the logs from the client cache volume:
+GoogleTest/minitest/Acutest. GoogleTest includes the final native case XML
+and checks the console records for every round of a multi-round execution.
+Export the logs from the client cache volume:
 
 ```sh
 docker compose run --rm --entrypoint sh client -c \
@@ -66,11 +67,13 @@ Use those records to check case coverage: doctest 2.4.7's console summary
 counts all cases passing the name filter even when `--first`/`--last`
 restrict actual execution to one case.
 
-LTest exits 1, 3 and 4 are target failures. Exit 2, signals, discovery
+The adapter checks the SDK strategy, seed and success report. Exits 1, 3 and 4
+require a matching verified target failure. A native output-oracle mismatch
+is reported separately in the manifest. Exit 2, signals, discovery
 errors and process startup errors become JUnit errors and fail the Bazel test.
 The adapter writes `TEST_INFRASTRUCTURE_FAILURE_FILE` when Bazel provides
-it. Empty discovery is an error. The campaign never treats expected
-failure as success.
+it. Empty discovery is an error. Rust negative controls require their exact
+expected failure code.
 
 ## More workers
 

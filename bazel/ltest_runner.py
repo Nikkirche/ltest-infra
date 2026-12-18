@@ -12,6 +12,9 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 
+sys.path.insert(0, str(Path(__file__).parent / "concurrency"))
+from validation import require, validate_pass, verify_runtime
+
 
 OUTPUT_BEGIN = b"LTEST_FATE_OUTPUT_BEGIN\n"
 OUTPUT_END = b"LTEST_FATE_OUTPUT_END\n"
@@ -73,6 +76,9 @@ def main():
     parser.add_argument("--app-arg", action="append", default=[])
     parser.add_argument("--expected-failure", type=int, choices=(0, 1, 3, 4), default=0)
     parser.add_argument("--completion-marker", default="")
+    parser.add_argument("--require-marker", action="append", default=[])
+    parser.add_argument("--upstream-case", action="append", default=[])
+    parser.add_argument("--upstream-boost-case", action="append", default=[])
     parser.add_argument("--oracle")
     parser.add_argument("--oracle-arg", action="append", default=[])
     parser.add_argument("--output-reference")
@@ -246,85 +252,45 @@ def main():
             # Upstream tests can print arbitrary bytes, including invalid UTF-8
             # vectors. Keep the raw artifact and escape bytes for diagnostics.
             oracle_records = []
-            if args.oracle and not result.returncode:
-                try:
-                    result.returncode, oracle_records = check_output_oracle(
-                        args, log_path, output, index + 1)
-                except (OSError, RuntimeError) as error:
-                    result.returncode = 2
-                    with log_path.open("a") as stream:
-                        stream.write(f"\nOutput oracle protocol error: {error}\n")
+            skipped = False
+            raw = log_path.read_bytes()
+            if args.oracle and result.returncode:
+                raw += stderr_path.read_bytes()
+            if args.completion_marker:
+                completed = raw.count(args.completion_marker.encode())
+            try:
+                result.returncode = verify_runtime(raw, args.strategy, seed, result.returncode,
+                                                   args.expected_failure)
+                if not result.returncode and not args.expected_failure:
+                    if args.completion_marker:
+                        # TLA stops when the finite schedule space is exhausted.
+                        minimum = 1 if args.strategy == "tla" else args.rounds
+                        require(minimum <= completed <= args.rounds,
+                                f"expected {minimum}..{args.rounds} completion markers, got {completed}")
+                    location = None
+                    if args.framework == "doctest":
+                        location = {key: case.get(key) for key in ("filename", "line") if key in case.attrib}
+                    skipped = validate_pass(
+                        args.framework, case.attrib["name"], raw, args.rounds,
+                        location=location,
+                        gtest_xml=native_report.read_bytes() if args.framework == "gtest" else None,
+                        completion_markers=args.require_marker, upstream_cases=args.upstream_case,
+                        upstream_boost_cases=args.upstream_boost_case)
+                    if args.oracle:
+                        result.returncode, oracle_records = check_output_oracle(
+                            args, log_path, output, index + 1)
+                        if result.returncode == 77:
+                            skipped = True
+                            result.returncode = 0
+            except (OSError, ValueError, RuntimeError, TypeError, AttributeError, ET.ParseError) as error:
+                result.returncode = 2
+                with log_path.open("a") as stream:
+                    stream.write(f"\nExecution protocol error: {error}\n")
             if args.oracle:
                 with log_path.open("ab") as stream:
                     stream.write(b"\n--- target stderr ---\n")
                     stream.write(stderr_path.read_bytes())
             log = log_path.read_text(errors="backslashreplace")
-            skipped = bool(args.oracle and result.returncode == 77)
-            if skipped:
-                result.returncode = 0
-            if args.expected_failure and not result.returncode:
-                reports = re.findall(r"^LTest verified target failure: ([134])$",
-                                     log, re.MULTILINE)
-                actual = int(reports[-1]) if reports else None
-                if actual != args.expected_failure:
-                    result.returncode = actual or 2
-                    diagnostic = (f"\nExpected LTest failure {args.expected_failure}, "
-                                  f"got {actual if actual else 'no verified report'}.\n")
-                    log += diagnostic
-                    with log_path.open("a") as stream:
-                        stream.write(diagnostic)
-            if args.completion_marker:
-                completed = log.count(args.completion_marker)
-                if not result.returncode and completed != args.rounds:
-                    result.returncode = 2
-                    diagnostic = (f"\nIncomplete execution: expected {args.rounds} "
-                                  f"completion markers, got {completed}.\n")
-                    log += diagnostic
-                    with log_path.open("a") as stream:
-                        stream.write(diagnostic)
-            if args.framework == "catch2-v2" and not result.returncode:
-                documents = re.findall(r"<Catch\b.*?</Catch>", log, re.DOTALL)
-                reports = [ET.fromstring(document) for document in documents]
-                if len(reports) != args.rounds or any(
-                    not report.findall("Group/TestCase") for report in reports
-                ):
-                    result.returncode = 2
-                    log += "\nFramework protocol error: Catch2 v2 ran no cases or missed rounds\n"
-                    log_path.write_text(log)
-            if args.framework == "acutest" and not result.returncode:
-                records = re.findall(r"^(not ok|ok) ([0-9]+) - (.*)$", log, re.MULTILINE)
-                expected = ("ok", "1", case.attrib["name"])
-                skipped_record = ("ok", "1", case.attrib["name"] + " # SKIP")
-                if len(records) != args.rounds or any(
-                    record not in (expected, skipped_record) for record in records
-                ) or len(re.findall(r"^1\.\.1$", log, re.MULTILINE)) != args.rounds:
-                    result.returncode = 2
-                    log += "\nFramework protocol error: Acutest case/round selection mismatch\n"
-                    log_path.write_text(log)
-                else:
-                    skipped = all(record == skipped_record for record in records)
-            if args.framework == "catch2" and not result.returncode:
-                documents = re.findall(r"<Catch2TestRun\b.*?</Catch2TestRun>", log, re.DOTALL)
-                executed = [ET.fromstring(document).findall("TestCase") for document in documents]
-                if len(executed) != args.rounds or any(
-                    len(cases_run) != 1 or cases_run[0].get("name") != case.attrib["name"].strip(" \t\r\n")
-                    for cases_run in executed
-                ):
-                    result.returncode = 2
-                    log += "\nFramework protocol error: Catch2 case/round selection mismatch\n"
-                    log_path.write_text(log)
-            if args.framework == "gtest" and not result.returncode:
-                try:
-                    native_cases = ET.parse(native_report).findall(".//testcase")
-                    if len(native_cases) != 1 or native_cases[0].get("status") != "run" or (
-                        native_cases[0].get("classname") + "." + native_cases[0].get("name")
-                    ) != case.attrib["name"]:
-                        raise RuntimeError("GoogleTest did not run exactly the selected case")
-                    skipped = native_cases[0].find("skipped") is not None
-                except (OSError, ET.ParseError, RuntimeError, TypeError) as error:
-                    result.returncode = 2
-                    log += f"\nFramework protocol error: {error}\n"
-                    log_path.write_text(log)
             print(f"{case.attrib['name']}: exit {result.returncode}", flush=True)
             test = ET.SubElement(suite, "testcase", name=case.attrib["name"],
                                  time=str(time.monotonic() - start))
