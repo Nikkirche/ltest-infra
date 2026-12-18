@@ -8,7 +8,11 @@ from pathlib import Path
 import signal
 import statistics
 import subprocess
+import sys
 import time
+
+sys.path.insert(0, str(Path.cwd() if "TEST_SRCDIR" in os.environ else Path(__file__).resolve().parents[2]))
+from comparison.timing import measure_sample, round_columns, round_summary
 
 
 def measure(tool, command, env, rounds, timeout, log):
@@ -78,28 +82,31 @@ def main():
     out = Path(os.environ["TEST_UNDECLARED_OUTPUTS_DIR"])
     out.mkdir(parents=True, exist_ok=True)
     ltest_env = dict(os.environ, LD_BIND_NOW="1", LD_PRELOAD=str(args.preload.absolute()))
+    seeds = list(range(1729, 1729 + args.samples))
     results = {}
-    print(f"{'case':<48} {'Relacy':>21} {'LTest':>21} {'LTest/Relacy':>12}", flush=True)
+    print(f"{'case':<48} {'Relacy':>21} {'LTest':>21} "
+          f"{'LTest / Relacy (us/round)':>36} {'Total ratio':>12}", flush=True)
     for name in args.case or cases:
         fixture, expected = cases[name]
         wmm = fixture in {"memory_order", "compare_swap"}
         samples = []
-        for index in range(args.samples):
-            commands = {
-                "relacy": ([relacy, name, str(args.rounds)], os.environ),
-                "ltest": ([ltest, "--strategy=random", f"--wmm_enabled={str(wmm).lower()}",
-                           f"--rounds={args.rounds}", f"--seed={1729 + index}", "--",
-                           name, str(args.rounds)], ltest_env),
-            }
-            sample = {}
-            for tool in (("ltest", "relacy") if index % 2 else ("relacy", "ltest")):
-                command, env = commands[tool]
-                log = out / f"{name}-{tool}-{index + 1}.log"
-                sample[tool] = measure(tool, command, env, args.rounds, args.sample_timeout, log)
-            samples.append(sample)
+        for index, seed in enumerate(seeds):
+            def run(tool, rounds, suffix):
+                if tool == "relacy":
+                    command, env = [relacy, name, str(rounds)], os.environ
+                else:
+                    command = [ltest, "--strategy=random", f"--wmm_enabled={str(wmm).lower()}",
+                               f"--rounds={rounds}", f"--seed={seed}", "--", name, str(rounds)]
+                    env = ltest_env
+                log = out / f"{name}-{tool}-{index + 1}{suffix}.log"
+                return measure(tool, command, env, rounds, args.sample_timeout, log)
 
-        matches = all(run["verdict"] == expected for sample in samples for run in sample.values())
+            order = ("ltest", "relacy") if index % 2 else ("relacy", "ltest")
+            samples.append(measure_sample(order, args.rounds, run, timed=expected == "complete"))
+
+        matches = all(r["verdict"] == expected for sample in samples for r in sample.values())
         result = {"fixture": fixture, "expected": expected, "wmm": wmm, "matches": matches, "samples": samples}
+        result.update(round_summary(samples, "relacy"))
         columns = []
         for tool in ("relacy", "ltest"):
             verdicts = "/".join(sorted({sample[tool]["verdict"] for sample in samples}))
@@ -111,10 +118,12 @@ def main():
             result["ltest_over_relacy"] = result["ltest_median_seconds"] / result["relacy_median_seconds"]
             ratio = f'{result["ltest_over_relacy"]:.2f}x'
         results[name] = result
-        print(f"{name:<48} {columns[0]:>21} {columns[1]:>21} {ratio:>12}", flush=True)
+        print(f"{name:<48} {columns[0]:>21} {columns[1]:>21} "
+              f"{round_columns(result, 'relacy'):>36} {ratio:>12}", flush=True)
 
     report = "atomic-wait-comparison.json" if args.fixture == ["atomic_wait_notify"] else "comparison.json"
-    (out / report).write_text(json.dumps({"rounds": args.rounds, "cases": results}, indent=2) + "\n")
+    data = {"rounds": args.rounds, "ltest_seeds": seeds, "cases": results}
+    (out / report).write_text(json.dumps(data, indent=2) + "\n")
     return 0 if args.report_only or all(result["matches"] for result in results.values()) else 1
 
 

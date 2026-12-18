@@ -9,7 +9,11 @@ import re
 import signal
 import statistics
 import subprocess
+import sys
 import time
+
+sys.path.insert(0, str(Path.cwd() if "TEST_SRCDIR" in os.environ else Path(__file__).resolve().parents[2]))
+from comparison.timing import measure_sample, round_columns, round_summary
 
 
 SEEDS = (1729, 1730, 1731)
@@ -74,27 +78,29 @@ def main():
     results = {}
     success = True
     print(f"LTest {LTEST_STRATEGY.upper()} vs GenMC {GENMC_MODE}")
-    print(f"{'case':<20} {'LTest (ms)':>12} {'GenMC (ms)':>12} {'LTest/GenMC':>12}")
+    print(f"{'case':<20} {'LTest (ms)':>12} {'GenMC (ms)':>12} "
+          f"{'LTest / GenMC (us/round)':>36} {'Total ratio':>12}")
     for name, ir, binary in args.case:
         samples = []
         for index, seed in enumerate(SEEDS):
-            commands = {
-                "genmc": ([genmc, "-sc", "-disable-mm-detector", "-disable-spin-assume",
-                           f"-mode={GENMC_MODE}", "-schedule-policy=arbitrary", "-nthreads=1", "-v1",
-                           f"-random-budget={args.rounds}", f"-schedule-seed={seed}",
-                           str(Path(ir).absolute())], os.environ),
-                "ltest": ([str(Path(binary).absolute()), f"--strategy={LTEST_STRATEGY}",
-                           "--wmm_enabled=false", f"--rounds={args.rounds}",
-                           f"--seed={seed}", "--"], ltest_env),
-            }
-            sample = {"seed": seed}
+            def run(tool, rounds, suffix):
+                if tool == "genmc":
+                    command = [genmc, "-sc", "-disable-mm-detector", "-disable-spin-assume",
+                               f"-mode={GENMC_MODE}", "-schedule-policy=arbitrary", "-nthreads=1", "-v1",
+                               f"-random-budget={rounds}", f"-schedule-seed={seed}",
+                               str(Path(ir).absolute())]
+                    environment = os.environ
+                else:
+                    command = [str(Path(binary).absolute()), f"--strategy={LTEST_STRATEGY}",
+                               "--wmm_enabled=false", f"--rounds={rounds}", f"--seed={seed}", "--"]
+                    environment = ltest_env
+                log = output / f"{name}-{tool}-{seed}{suffix}.log"
+                return measure(tool, command, rounds, log, environment, args.sample_timeout)
+
             # Alternate execution order to reduce systematic warm-up effects.
             order = ("genmc", "ltest") if index % 2 else ("ltest", "genmc")
-            for tool in order:
-                command, environment = commands[tool]
-                log = output / f"{name}-{tool}-{seed}.log"
-                sample[tool] = measure(tool, command, args.rounds, log, environment, args.sample_timeout)
-            samples.append(sample)
+            sample = measure_sample(order, args.rounds, run, timed=not args.negative)
+            samples.append({"seed": seed, **sample})
 
         result = {"samples": samples}
         results[name] = result
@@ -102,12 +108,13 @@ def main():
             print(f"{name:<20} see per-seed verdicts in benchmark.json")
         elif all(sample[tool]["status"] == "complete"
                for sample in samples for tool in ("ltest", "genmc")):
+            result.update(round_summary(samples, "genmc"))
             ltest = statistics.median(sample["ltest"]["seconds"] for sample in samples)
             genmc_time = statistics.median(sample["genmc"]["seconds"] for sample in samples)
             result.update(ltest_seconds=ltest, genmc_seconds=genmc_time,
                           ltest_over_genmc=ltest / genmc_time)
             print(f"{name:<20} {ltest * 1000:12.1f} {genmc_time * 1000:12.1f} "
-                  f"{ltest / genmc_time:11.2f}x")
+                  f"{round_columns(result, 'genmc'):>36} {ltest / genmc_time:11.2f}x")
         else:
             success = False
             print(f"{name:<20} see per-seed statuses in benchmark.json")

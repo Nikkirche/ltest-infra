@@ -92,6 +92,7 @@ def _benchmark(name, workloads, extra_args = []):
             "$(rootpath %s)" % binary,
         ]],
         data = [
+            "//comparison:timing.py",
             ":bin/genmc",
             "@ltest_sdk//:files",
             "@ltest_sdk//:lib/ltest/libpreload_with_main.so",

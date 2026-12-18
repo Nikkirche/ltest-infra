@@ -39,9 +39,9 @@ The other cross-runtime groups and all simulator-specific or fault-injection
 tests run through the upstream target.
 
 The default budget is 1,000 randomized executions per workload and three
-timed process samples per tool, using seeds 1729–1731. Median wall-clock times
-include process startup. Timing ratios require both tools to complete every
-sample. The engines have different scheduling, fault injection, and time
+samples per tool, using seeds 1729–1731. Total times include process startup.
+A [paired one-round run](../README.md#round-cost) estimates recurring cost
+for each seed. The engines have different scheduling, fault injection, and time
 models. A matching seed picks a repeatable run within each engine.
 The exclusions include a compile-only check, atomic debug checks that require
 Twist's fault support, and two semaphore stress fixtures that use 128

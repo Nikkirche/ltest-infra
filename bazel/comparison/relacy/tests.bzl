@@ -72,6 +72,6 @@ def register_comparisons():
             timeout = "long",
             srcs = ["compare_workloads.py"],
             args = ["$(rootpath %s)" % label for label in programs] + args,
-            data = programs + ["@ltest_sdk//:files"],
+            data = programs + ["//comparison:timing.py", "@ltest_sdk//:files"],
             tags = ["exclusive", "manual"],
         )

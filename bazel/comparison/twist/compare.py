@@ -9,7 +9,11 @@ import re
 import signal
 import statistics
 import subprocess
+import sys
 import time
+
+sys.path.insert(0, str(Path.cwd() if "TEST_SRCDIR" in os.environ else Path(__file__).resolve().parents[2]))
+from comparison.timing import measure_sample, round_columns, round_summary
 
 
 UNPAIRED = {
@@ -124,40 +128,45 @@ def main():
 
     seeds = list(range(1729, 1729 + args.samples))
     results = {}
-    print(f"{'case':<55} {'Twist':>23} {'LTest':>23} {'LTest/Twist':>11}", flush=True)
+    print(f"{'case':<55} {'Twist':>23} {'LTest':>23} "
+          f"{'LTest / Twist (us/round)':>36} {'Total ratio':>12}", flush=True)
     for case in args.case or selected:
         fixture, name, twist, ltest, wheels = selected[case]
         app_args = name.split(".") if wheels else []
         wmm = fixture == "futex" or name.startswith("StdAtomic")
         samples = []
         for index, seed in enumerate(seeds):
-            commands = {
-                "twist": ([twist, *app_args], dict(os.environ, TWIST_COMPARISON_ROUNDS=str(args.rounds),
-                                                 TWIST_COMPARISON_SEED=str(seed))),
-                "ltest": ([ltest, "--strategy=pct", f"--wmm_enabled={str(wmm).lower()}",
-                           f"--rounds={args.rounds}", f"--seed={seed}", "--", *app_args], ltest_env),
-            }
-            sample = {}
-            for tool in (("ltest", "twist") if index % 2 else ("twist", "ltest")):
-                command, env = commands[tool]
-                log = out / f"{fixture}-{name}-{tool}-{index + 1}.log"
-                sample[tool] = measure(tool, command, env, args.rounds, args.sample_timeout, log)
-            samples.append(sample)
+            def run(tool, rounds, suffix):
+                if tool == "twist":
+                    command = [twist, *app_args]
+                    env = dict(os.environ, TWIST_COMPARISON_ROUNDS=str(rounds),
+                               TWIST_COMPARISON_SEED=str(seed))
+                else:
+                    command = [ltest, "--strategy=pct", f"--wmm_enabled={str(wmm).lower()}",
+                               f"--rounds={rounds}", f"--seed={seed}", "--", *app_args]
+                    env = ltest_env
+                log = out / f"{fixture}-{name}-{tool}-{index + 1}{suffix}.log"
+                return measure(tool, command, env, rounds, args.sample_timeout, log)
+
+            order = ("ltest", "twist") if index % 2 else ("twist", "ltest")
+            samples.append(measure_sample(order, args.rounds, run))
 
         result = {"fixture": fixture, "expected": "complete", "wmm": wmm, "samples": samples}
+        result.update(round_summary(samples, "twist"))
         columns = []
         for tool in ("twist", "ltest"):
             verdicts = "/".join(sorted({sample[tool]["verdict"] for sample in samples}))
             median = statistics.median(sample[tool]["seconds"] for sample in samples)
             result[f"{tool}_median_seconds"] = median
             columns.append(f"{verdicts} {median * 1000:.1f} ms")
-        result["matches"] = all(run["verdict"] == "complete" for sample in samples for run in sample.values())
+        result["matches"] = all(r["verdict"] == "complete" for sample in samples for r in sample.values())
         ratio = ""
         if result["matches"]:
             result["ltest_over_twist"] = result["ltest_median_seconds"] / result["twist_median_seconds"]
             ratio = f'{result["ltest_over_twist"]:.2f}x'
         results[case] = result
-        print(f"{case:<55} {columns[0]:>23} {columns[1]:>23} {ratio:>11}", flush=True)
+        print(f"{case:<55} {columns[0]:>23} {columns[1]:>23} "
+              f"{round_columns(result, 'twist'):>36} {ratio:>12}", flush=True)
 
     report = {
         "strategy": "pct",

@@ -56,10 +56,11 @@ is disabled in Relacy's farm build. The POSIX subset covers thread creation
 and join, mutexes, read/write locks, and semaphores.
 
 By default both engines get a budget of 1,000 randomized executions per case
-and three timed process runs. LTest uses seeds 1729 through 1731. WMM is
+and three samples. LTest uses seeds 1729 through 1731. WMM is
 enabled for the memory-order and weak compare-exchange fixtures and disabled
-for the others. The wall times include process startup. A ratio is reported
-for cases where both engines complete the full budget in all samples. The
+for the others. Total times include process startup. The
+[round cost](../README.md#round-cost) uses a separate one-round invocation
+for each completed pair. Relacy uses its own iteration sequence. The
 driver records expected outcome witnesses, expected assertions, and deadlocks
 as separate verdicts. Timeouts and unexpected outcomes
 are recorded in `comparison.json` and the per-sample logs in Bazel's

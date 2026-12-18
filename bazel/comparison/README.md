@@ -27,6 +27,27 @@ running lit. The summary keeps reported mismatches and execution errors
 visible without changing the test command’s exit status. The summary checks the selected Bazel targets,
 GenMC batch membership and report completeness independently of verdicts.
 
+## Round cost
+
+GenMC, Relacy and Twist run the full budget N (default 1,000) first. When
+both tools finish a sample, each runs once more for one round with the same
+settings and seed where supported. The same timeout applies to each process.
+Expected failures and single-round budgets skip this extra run.
+
+For each sample, the estimated cost per additional round is
+`(T(N) - T(1)) / (N - 1)`. The startup estimate is `T(1) - round_cost` and
+includes any extra work done on the first round. Both estimates assume
+roughly constant cost per additional round. The report takes the median of
+each estimate across samples, then divides the LTest median by the reference
+median. Short smoke runs can be dominated by timing noise.
+
+The JSON retains the full invocation times, verdicts and `ltest_over_<tool>`
+ratios. Each timed run adds a `one_round` record with a separate log.
+The `ltest_over_<tool>_round` ratio requires every pair to finish and both
+median round costs to be positive. Nonpositive estimates remain in the JSON
+and appear as noise in the summary. Baseline outcomes do not change the
+full-run verdict.
+
 ## Automatic runs
 
 Each branch push to `ITMO-PTDC-Team/LTest` runs the four automatic suites for the pushed tip.

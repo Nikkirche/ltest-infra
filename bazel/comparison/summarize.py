@@ -46,6 +46,25 @@ def sample_result(case, tool, verdict_key, time_key):
     return verdict
 
 
+def estimate(case, tool, field, scale):
+    value = case.get(f"{tool}_{field}_seconds")
+    if value is None:
+        return "—"
+    return f"{value * scale:.2f}" if value > 0 else "noise"
+
+
+def round_ratio(case, reference, verdict_key):
+    ratio = case.get(f"ltest_over_{reference}_round")
+    if ratio is not None:
+        return f"{ratio:.2f}×"
+    if "ltest_round_seconds" in case:
+        return "noise"
+    failures = {f"{tool} {one[verdict_key]}" for sample in case["samples"]
+                for tool in ("ltest", reference)
+                if (one := sample[tool].get("one_round")) and one[verdict_key] != "complete"}
+    return "1 round — " + ", ".join(sorted(failures)) if failures else "—"
+
+
 def paired_results(paths, reference, targets):
     reports = []
     valid = True
@@ -73,6 +92,10 @@ def paired_results(paths, reference, targets):
                     for tool in ("ltest", reference.lower()):
                         if not isinstance(sample[tool][verdict_key], str):
                             raise ValueError("invalid verdict")
+                        if "one_round" in sample[tool]:
+                            one = sample[tool]["one_round"]
+                            if not isinstance(one[verdict_key], str) or one["seconds"] < 0:
+                                raise ValueError("invalid one-round baseline")
                 if reference != "GenMC" and (not isinstance(case["matches"], bool)
                                              or not isinstance(case["expected"], str)):
                     raise ValueError("invalid expected result")
@@ -91,14 +114,19 @@ def paired_results(paths, reference, targets):
     time_suffix = "_median_seconds" if expected_verdict else "_seconds"
     ratio_key = f"ltest_over_{tool}"
     cases = [case for _, report in reports for case in report["cases"].values()]
-    timed = sum(ratio_key in case for case in cases)
-    print(f"**{len(cases)} workloads reported · {timed} with timing ratios**\n")
-    print("Times are median wall-clock durations across samples.\n")
+    timed = sum(ratio_key + "_round" in case for case in cases)
+    totals = sum(ratio_key in case for case in cases)
+    print(f"**{len(cases)} workloads · {timed} round ratios · {totals} total ratios**\n")
+    print(f"Ratios and paired values show LTest / {reference}. "
+          "Round cost is the median of (T(N) − T(1)) / (N − 1) across samples. "
+          "Startup estimates include first-round overhead. Totals include startup. "
+          "Noise indicates a nonpositive estimate.\n")
     if expected_verdict:
         matches = sum(case["matches"] for case in cases)
         print(f"**{matches}/{len(cases)}** matched the expected verdict in every sample.\n")
 
-    headings = ["Workload", "LTest", reference, f"LTest / {reference}"]
+    headings = ["Workload", "LTest µs/round", f"{reference} µs/round", "Round ratio",
+                "Startup ms", "LTest total", f"{reference} total", "Total ratio"]
     if expected_verdict:
         headings.append("Expected verdict")
     for target, report in reports:
@@ -110,6 +138,10 @@ def paired_results(paths, reference, targets):
             ratio = f"{case[ratio_key]:.2f}×" if ratio_key in case else "—"
             row = [
                 name,
+                estimate(case, "ltest", "round", 1e6),
+                estimate(case, tool, "round", 1e6),
+                round_ratio(case, tool, verdict_key),
+                " / ".join(estimate(case, engine, "startup", 1e3) for engine in ("ltest", tool)),
                 sample_result(case, "ltest", verdict_key, "ltest" + time_suffix),
                 sample_result(case, tool, verdict_key, tool + time_suffix),
                 ratio,

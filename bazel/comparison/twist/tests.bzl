@@ -94,7 +94,7 @@ def register_tests():
         name = "comparison",
         srcs = ["compare.py"],
         args = ["$(rootpath %s)" % label for label in [preload] + programs],
-        data = programs + [preload, "@ltest_sdk//:files"],
+        data = programs + ["//comparison:timing.py", preload, "@ltest_sdk//:files"],
         size = "medium",
         timeout = "long",
         tags = ["exclusive", "manual"],
