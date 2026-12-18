@@ -119,7 +119,8 @@ jobs:
           } | tee results/revisions.txt >> "$GITHUB_STEP_SUMMARY"
           docker build --network host --allow=network.host --tag ltest:latest "$source_dir"
           docker build --network host --allow=network.host \
-            --build-context "ltest-source=$source_dir" --tag ltest-buildfarm:local .
+            --build-context "ltest-source=$source_dir" --build-arg REQUIRE_RUST_SDK=0 \
+            --tag ltest-buildfarm:local .
 
       - name: Build GenMC image
         if: matrix.suite == 'genmc' || matrix.suite == 'smoke'

@@ -58,8 +58,10 @@ checkouts; an ignored `.env` file can also set `LTEST_SOURCE_DIR`.
 The adapter sets `LD_PRELOAD` only for the instrumented executable.
 
 Rust uses the same installed SDK and test adapter. The image pins Rust 1.85.1,
-LLVM/LLD 19, and the Crossbeam smoke dependencies. The local Rust regressions
-live under [`tests/rust`](tests/rust/README.md): 15 default PCT profiles, 44
+LLVM/LLD 19, and the Crossbeam smoke dependencies. The default image build
+checks that the external plugin registers both `ltest-yield` and `mainreplacer`.
+For C/C++ comparisons alone, `--build-arg REQUIRE_RUST_SDK=0` skips this check.
+The local Rust regressions live under [`tests/rust`](tests/rust/README.md): 15 default PCT profiles, 44
 manual profiles for other schedulers, and 13 native controls. These are
 separate from the upstream project catalog counts above.
 

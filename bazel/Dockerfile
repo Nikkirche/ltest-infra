@@ -32,6 +32,13 @@ RUN cmake -S /src/ltest -B /tmp/ltest-build -G Ninja \
       -DLTEST_BUILD_TESTS=OFF && \
     cmake --build /tmp/ltest-build -j 2 --target preload_with_main YieldPassExternal && \
     cmake --install /tmp/ltest-build --component LTest --prefix /opt/ltest
+# Comparison-only builds do not run the Rust LTO pipeline.
+ARG REQUIRE_RUST_SDK=1
+RUN if [ "$REQUIRE_RUST_SDK" = 1 ]; then \
+      opt-19 -load-pass-plugin=/opt/ltest/lib/ltest/libYieldPassExternal.so \
+        -passes=ltest-yield,mainreplacer -disable-output </dev/null || \
+      { echo "Rust requires an SDK with ltest-yield and mainreplacer passes" >&2; exit 1; }; \
+    fi
 COPY tests/rust/crossbeam /tmp/rust-vendor
 RUN cargo vendor --locked --manifest-path /tmp/rust-vendor/Cargo.toml \
       --versioned-dirs /opt/ltest/rust/vendor && rm -rf /tmp/rust-vendor
