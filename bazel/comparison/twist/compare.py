@@ -108,7 +108,7 @@ def main():
     sdk = str(args.preload.absolute().parent)
     # Keep SDK guard initialization on the libstdc++ ABI. libc++abi's guard
     # acquires a mutex through the very interceptor being initialized.
-    ltest_env = dict(os.environ, LD_LIBRARY_PATH=sdk,
+    ltest_env = dict(os.environ, LD_BIND_NOW="1", LD_LIBRARY_PATH=sdk,
                      LD_PRELOAD=f"{args.preload.absolute()}:libstdc++.so.6")
     exclusions = {}
     cases = {(fixture, name): (twist, ltest, wheels)

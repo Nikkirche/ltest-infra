@@ -217,7 +217,7 @@ def main():
             start = time.monotonic()
             log_path = output / f"case-{index + 1}.log"
             with log_path.open("w") as log_file:
-                test_environment = dict(environment)
+                test_environment = dict(environment, LD_BIND_NOW="1")
                 previous_preload = test_environment.get("LD_PRELOAD", "")
                 test_environment["LD_PRELOAD"] = args.preload + (
                     ":" + previous_preload if previous_preload else "")

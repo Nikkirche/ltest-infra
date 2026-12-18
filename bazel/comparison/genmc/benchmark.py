@@ -68,7 +68,7 @@ def main():
     output = Path(os.environ["TEST_UNDECLARED_OUTPUTS_DIR"])
     output.mkdir(parents=True, exist_ok=True)
     genmc = str(args.genmc.absolute())
-    ltest_env = dict(os.environ, LD_PRELOAD=str(args.preload.absolute()))
+    ltest_env = dict(os.environ, LD_BIND_NOW="1", LD_PRELOAD=str(args.preload.absolute()))
     results = {}
     success = True
     print(f"{'case':<20} {'LTest (ms)':>12} {'GenMC (ms)':>12} {'LTest/GenMC':>12}")

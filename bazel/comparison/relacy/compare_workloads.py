@@ -77,7 +77,7 @@ def main():
         parser.error("case names must match the upstream fixture names")
     out = Path(os.environ["TEST_UNDECLARED_OUTPUTS_DIR"])
     out.mkdir(parents=True, exist_ok=True)
-    ltest_env = dict(os.environ, LD_PRELOAD=str(args.preload.absolute()))
+    ltest_env = dict(os.environ, LD_BIND_NOW="1", LD_PRELOAD=str(args.preload.absolute()))
     results = {}
     print(f"{'case':<48} {'Relacy':>21} {'LTest':>21} {'LTest/Relacy':>12}", flush=True)
     for name in args.case or cases:
