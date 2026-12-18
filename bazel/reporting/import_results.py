@@ -68,6 +68,7 @@ class Writer:
         self.revision = revision
         self.repositories = repositories
         self.counts = Counter()
+        self.base_seeds = {}
 
     def attach(self, name, contents, media='text/plain'):
         extension = {'application/zip': '.zip', 'application/json': '.json',
@@ -276,6 +277,11 @@ def convert_action(writer, artifacts, event, native=False):
                     attachments=case_attachments,
                     start=start, duration=milliseconds, cached=cached))
                 start += milliseconds
+            # All shards and retries of a target use the same base seed.
+            key = (label, identity.get('configuration', {}).get('id'))
+            base = int(manifest['seed']) - identity.get('run', 1) + 1
+            if base < 1 or writer.base_seeds.setdefault(key, base) != base:
+                raise ValueError('inconsistent exploration seed across Bazel runs')
             # Validate the entire action before publishing any passing cases.
             publish_records(writer, label, identity, action, records)
     except (OSError, ValueError, KeyError, TypeError, OverflowError, ET.ParseError,
