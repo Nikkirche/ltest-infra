@@ -3,14 +3,13 @@
 import argparse
 import fnmatch
 import json
-import os
 from pathlib import Path
-import re
 import subprocess
 import time
 import xml.etree.ElementTree as ET
 
 from metadata import load_profiles
+from validation import check_boost_report
 
 
 def discover(binary, framework, expression, directory):
@@ -73,21 +72,6 @@ def discover(binary, framework, expression, directory):
     return arguments, names
 
 
-def check_boost_report(log, expected_names):
-    reports = re.findall(rb'<TestResult\b.*?</TestResult>', log, re.S)
-    if len(reports) != 1:
-        return False
-    root = ET.fromstring(reports[0])
-    cases = root.findall('.//TestCase')
-    suite = root.find('TestSuite')
-    return (sorted(c.get('name') for c in cases) == sorted(expected_names)
-            and all(c.get('result') == 'passed' for c in cases)
-            and suite.get('result') == 'passed'
-            and suite.get('test_cases_passed') == str(len(expected_names))
-            and suite.get('test_cases_failed') == '0'
-            and suite.get('assertions_failed') == '0')
-
-
 def check_report(framework, log, report, name, upstream_case=None,
                  completion_markers=(), stderr_log=b''):
     if not all(marker.encode() in log + stderr_log for marker in completion_markers):
@@ -129,10 +113,14 @@ def main():
     parser.add_argument('--bin-dir', type=Path, required=True)
     parser.add_argument('--probe', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--timeout', type=int, default=30)
+    parser.add_argument('--timeout', type=int, help='Override the per-profile execution timeout')
     parser.add_argument('--audit-existing', action='store_true')
     parser.add_argument('--discover-only', action='store_true')
     args = parser.parse_args()
+    args.output = args.output.resolve()
+    args.probe = args.probe.resolve()
+    if args.timeout is not None and args.timeout < 1:
+        parser.error('--timeout must be positive')
     if args.audit_existing:
         path = args.output / 'native-controls.json'
         results = json.loads(path.read_text())
@@ -158,6 +146,7 @@ def main():
     results = []
     args.output.mkdir(parents=True, exist_ok=True)
     for profile in load_profiles(args.profiles):
+        timeout = args.timeout or profile.get('execution_timeout') or 30
         directory = args.output / profile['name']
         directory.mkdir(exist_ok=True)
         binary = (args.bin_dir / profile['discovery'].removeprefix(':')).resolve()
@@ -204,7 +193,7 @@ def main():
                 arguments = []
             arguments += profile.get('app_args', [])
             command = ['/usr/bin/timeout', '--signal=TERM', '--kill-after=5',
-                       str(args.timeout), '/usr/bin/env', 'LD_PRELOAD=' + str(args.probe),
+                       str(timeout), '/usr/bin/env', 'LD_PRELOAD=' + str(args.probe),
                        'LTEST_NATIVE_THREAD_EVENTS=' + str(events), str(binary), *arguments]
             start = time.monotonic()
             with (work / 'stdout.log').open('wb') as stdout, (work / 'stderr.log').open('wb') as stderr:
@@ -226,7 +215,7 @@ def main():
                         complete = check_boost_report(
                             (work / 'stdout.log').read_bytes(),
                             profile['upstream_boost_cases'])
-                except (OSError, ET.ParseError, AttributeError):
+                except (OSError, ValueError, ET.ParseError, AttributeError):
                     complete = False
             records.append(dict(name=name, ordinal=index + 1, exit_code=result.returncode,
                                 complete_report=complete, pthread_creations=len(events.read_bytes()),

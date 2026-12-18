@@ -125,8 +125,9 @@ python3 concurrency/generate.py --check
 content-addressable directory. It checks every archive before scanning sources.
 `concurrency/native_controls.py` discovers and runs original cases with a native
 pthread-creation probe, retaining stdout, stderr, framework reports and per-case
-worker counts. Profiles containing reviewed case names reject discovery changes
-before running cases.
+worker counts. The default timeout follows each profile's execution budget.
+Use `--timeout` to override it. Profiles containing reviewed case names reject
+discovery changes before running cases.
 The native/audit tools accept `--profiles projects` for all profiles, an individual
 project directory, or an immutable JSON snapshot. Export aggregate metadata with
 `python3 concurrency/metadata.py --output /tmp/ltest-profiles.json` when needed.
@@ -134,6 +135,9 @@ project directory, or an immutable JSON snapshot. Export aggregate metadata with
 `concurrency/audit_campaign.py` takes completed BEP event files, downloaded testlog
 directories, profile metadata and an output path. It verifies artifact digests,
 complete native/framework case coverage, execution bounds and classifications.
+It expects every profile supplied through `--profiles`. For a partial campaign
+repeat `--target //:name_pct` for each selected target. Each event file must
+include its Bazel completion event and agree with the reported case results.
 It rejects missing cases, unexpected serial cases, retries, skips and corrupted
 artifacts. Raw evidence belongs in ignored
 `results/verified-campaigns/all-concurrency-tests/`.
