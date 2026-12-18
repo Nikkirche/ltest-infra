@@ -16,6 +16,11 @@ COPY --from=ltest-source CMakeLists.txt /src/ltest/
 COPY --from=ltest-source cmake /src/ltest/cmake
 RUN --mount=from=ltest-source,target=/ltest-source \
     if [ -d /ltest-source/clangpass ]; then cp -a /ltest-source/clangpass /src/ltest/; fi
+RUN --mount=from=ltest-source,target=/ltest-source \
+    if [ -f /ltest-source/cmake/BuildSyscallIntercept.cmake ]; then \
+      mkdir -p /src/ltest/third_party && \
+      cp -a /ltest-source/third_party/syscall_intercept /src/ltest/third_party/; \
+    fi
 COPY --from=ltest-source runtime /src/ltest/runtime
 COPY --from=ltest-source codegen /src/ltest/codegen
 COPY --from=ltest-source syscall_intercept /src/ltest/syscall_intercept

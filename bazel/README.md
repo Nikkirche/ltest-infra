@@ -25,6 +25,10 @@ checkout with the installable SDK. The checkouts can be in separate locations:
 
 ```sh
 export LTEST_SOURCE_DIR=/absolute/path/to/LTest
+git -C "$LTEST_SOURCE_DIR" submodule update --init --recursive -- third_party/boost_context
+if [ -f "$LTEST_SOURCE_DIR/cmake/BuildSyscallIntercept.cmake" ]; then
+  git -C "$LTEST_SOURCE_DIR" submodule update --init --recursive -- third_party/syscall_intercept
+fi
 docker build -t ltest:latest "$LTEST_SOURCE_DIR"
 docker compose build worker-1
 docker compose up -d --wait redis server worker-1 worker-2 buildbuddy

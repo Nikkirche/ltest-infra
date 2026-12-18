@@ -16,7 +16,7 @@ LLVM TSan, Relacy, and Twist in separate jobs. Select `genmc` for the full paire
 benchmark, `smoke` for a three-round GenMC baseline, `llvm-tsan` for both
 TSan comparison targets, `relacy` for Relacy, or `twist` for the upstream
 Twist suite and paired LTest benchmark. The jobs build the same revision of
-`LilClown/LTest:llvm-connection`. The workflow summary shows per-workload
+the selected `ITMO-PTDC-Team/LTest` branch. The workflow summary shows per-workload
 timings, ratios, and verdicts. Raw JSON reports and logs are available as
 downloadable artifacts.
 
@@ -24,26 +24,17 @@ Each job builds its images and Bazel test targets before running them on the
 same runner. The native LLVM TSan reference harness builds compiler-rt before
 running lit.
 
-The workflow also accepts the `ltest-master-updated` repository dispatch, which
-runs all four jobs. Once the benchmark workflow is on this repo's
-default branch, put the relay below in `ITMO-PTDC-Team/LTest` under
-`.github/workflows/`. Set its `LTEST_INFRA_DISPATCH_TOKEN` secret to a
-fine-grained token with Contents write access to `Nikkirche/ltest-infra`.
+## Automatic runs
 
-```yaml
-name: Trigger comparison benchmarks
-on:
-  push:
-    branches: [master]
-permissions: {}
-jobs:
-  dispatch:
-    runs-on: ubuntu-24.04
-    env:
-      GH_TOKEN: ${{ secrets.LTEST_INFRA_DISPATCH_TOKEN }}
-    steps:
-      - run: |
-          jq -n --arg sha "$GITHUB_SHA" \
-            '{event_type: "ltest-master-updated", client_payload: {master_sha: $sha}}' |
-            gh api repos/Nikkirche/ltest-infra/dispatches --input -
-```
+Each branch push to `ITMO-PTDC-Team/LTest` runs all suites for the pushed tip.
+The `trigger-benchmarks.yaml` workflow sends the branch and commit SHA in a
+`ltest-push` repository dispatch. All jobs use that SHA even if the branch
+moves while the run is queued. Tags and branch deletions are ignored.
+
+Deploy `benchmarks.yml` on the default branch of `Nikkirche/ltest-infra`.
+In LTest, set the Actions secret `LTEST_INFRA_DISPATCH_TOKEN` to a fine-grained
+token with Contents write access limited to `Nikkirche/ltest-infra`. The relay
+must be present on each LTest branch that should trigger benchmarks.
+
+Manual runs still resolve the selected branch at launch. The legacy
+`ltest-master-updated` dispatch still runs the current master branch.

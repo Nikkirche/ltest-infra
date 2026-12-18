@@ -21,6 +21,9 @@ Select a compatible LTest source checkout that provides the installable SDK:
 ```sh
 export LTEST_SOURCE_DIR=/absolute/path/to/LTest
 git -C "$LTEST_SOURCE_DIR" submodule update --init --recursive -- third_party/boost_context
+if [ -f "$LTEST_SOURCE_DIR/cmake/BuildSyscallIntercept.cmake" ]; then
+  git -C "$LTEST_SOURCE_DIR" submodule update --init --recursive -- third_party/syscall_intercept
+fi
 ```
 
 The Docker build reads LTest sources through a separate named build context and

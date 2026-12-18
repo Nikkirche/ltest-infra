@@ -1,4 +1,7 @@
 name: Comparison benchmarks
+run-name: >-
+  LTest ${{ inputs.ltest_branch || github.event.client_payload.branch || 'master' }}
+  ${{ github.event.client_payload.sha }} · ${{ inputs.suite || 'all' }}
 
 on:
   workflow_dispatch:
@@ -19,14 +22,14 @@ on:
           - relacy
           - twist
   repository_dispatch:
-    types: [ltest-master-updated]
+    types: [ltest-push, ltest-master-updated]
 
 permissions:
   contents: read
 
 env:
   LTEST_REPOSITORY: ITMO-PTDC-Team/LTest
-  LTEST_BRANCH: ${{ inputs.ltest_branch || 'master' }}
+  LTEST_BRANCH: ${{ inputs.ltest_branch || github.event.client_payload.branch || 'master' }}
 
 jobs:
   resolve-ltest:
@@ -37,12 +40,25 @@ jobs:
     steps:
       - id: revision
         shell: bash
+        env:
+          DISPATCH_ACTION: ${{ github.event.action }}
+          PUSH_BRANCH: ${{ github.event.client_payload.branch }}
+          PUSH_SHA: ${{ github.event.client_payload.sha }}
         run: |
           ref="refs/heads/$LTEST_BRANCH"
-          if ! git check-ref-format "$ref" ||
-             ! sha=$(git ls-remote --exit-code --heads "https://github.com/$LTEST_REPOSITORY.git" "$ref" |
-               awk -v ref="$ref" '$2 == ref { print $1 }') ||
-             [[ -z "$sha" ]]; then
+          if ! git check-ref-format "$ref"; then
+            printf 'Invalid LTest branch %q\n' "$LTEST_BRANCH" >&2
+            exit 1
+          fi
+          if [[ "$DISPATCH_ACTION" == ltest-push ]]; then
+            if [[ -z "$PUSH_BRANCH" || ! "$PUSH_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+              echo "Missing LTest branch or invalid commit SHA" >&2
+              exit 1
+            fi
+            sha=$PUSH_SHA
+          elif ! sha=$(git ls-remote --exit-code --heads "https://github.com/$LTEST_REPOSITORY.git" "$ref" |
+                 awk -v ref="$ref" '$2 == ref { print $1 }') ||
+               [[ -z "$sha" ]]; then
             printf 'Could not resolve LTest branch %q in %s\n' "$LTEST_BRANCH" "$LTEST_REPOSITORY" >&2
             exit 1
           fi
@@ -87,7 +103,11 @@ jobs:
         shell: bash
         run: |
           source_dir="$GITHUB_WORKSPACE/ltest-source"
-          git -C "$source_dir" submodule update --init --recursive -- third_party/boost_context
+          submodules=(third_party/boost_context)
+          if [[ -f "$source_dir/cmake/BuildSyscallIntercept.cmake" ]]; then
+            submodules+=(third_party/syscall_intercept)
+          fi
+          git -C "$source_dir" submodule update --init --recursive -- "${submodules[@]}"
           mkdir -p results
           {
             printf 'Infra revision: %s\n' "$GITHUB_SHA"
