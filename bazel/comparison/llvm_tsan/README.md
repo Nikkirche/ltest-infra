@@ -15,8 +15,10 @@ bazel test //comparison/llvm_tsan:tsan
 ```
 
 The LTest suite builds a binary per compiler variant and schedules each
-invocation as its own Bazel test. It uses the farm's LTest rules with one PCT
-round at seed 1729 and a 30-second execution budget. For example, run
+distinct argument list as its own Bazel test. Native recipes differing only
+in TSan options or FileCheck directives share the first matching RUN ordinal.
+The generated inventory retains every native invocation. The farm runs one
+PCT round at seed 1729 with a 30-second execution budget. For example, run
 `//comparison/llvm_tsan:pie_test_cpp_pct` explicitly to select one case.
 Use the farm's `--config=campaign` to distribute the LTest runs.
 

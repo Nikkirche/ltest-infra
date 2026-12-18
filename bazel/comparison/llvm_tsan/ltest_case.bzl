@@ -23,6 +23,10 @@ def ltest_case(source, copts = None, linkopts = [], runs = [[]], build = 0, barr
     binary = ":" + name + "_instrumented"
     tests = []
     for index, args in enumerate(runs, 1):
+        # Keep the original RUN ordinals in cases.bzl. TSan options and
+        # FileCheck prefixes can leave multiple identical LTest commands.
+        if args in runs[:index - 1]:
+            continue
         run = name if len(runs) == 1 else "%s_run_%d" % (name, index)
         ltest_prebuilt_suite(
             name = run,
