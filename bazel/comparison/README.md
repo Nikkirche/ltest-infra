@@ -27,6 +27,20 @@ running lit. The summary keeps reported mismatches and execution errors
 visible without changing the test command’s exit status. The summary checks the selected Bazel targets,
 GenMC batch membership and report completeness independently of verdicts.
 
+## Test summaries
+
+Each GenMC, Relacy and Twist comparison counts a workload once per tool.
+If the full runs disagree across seeds, the test counts as mixed. A match
+requires the expected verdict in every sample, including tests designed
+to find a failure. The one-round timing runs do not affect these counts.
+
+The timing table gives each paired test equal weight across all batches.
+It shows each tool's median, the median of the individual LTest/reference
+ratios, and how often each tool was faster. Ties count for neither tool.
+Startup comparisons use tests with a valid round ratio and positive startup
+estimates for both tools. LLVM TSan reports LTest, static and dynamic test
+counts separately because the inventories differ.
+
 ## Round cost
 
 GenMC, Relacy and Twist run the full budget N (default 1,000) first. When

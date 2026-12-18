@@ -6,6 +6,7 @@ from collections import Counter
 from html import escape
 import json
 from pathlib import Path
+from statistics import median
 import xml.etree.ElementTree as ET
 
 
@@ -65,6 +66,59 @@ def round_ratio(case, reference, verdict_key):
     return "1 round — " + ", ".join(sorted(failures)) if failures else "—"
 
 
+def test_outcomes(cases, reference, verdict_key):
+    print("### Test outcomes\n")
+    print("Each test counts once per tool. Mixed means the full-run verdict varied across samples.\n")
+    counts = {}
+    for engine in ("LTest", reference):
+        counts[engine] = Counter()
+        for case in cases:
+            verdicts = {sample[engine.lower()][verdict_key] for sample in case["samples"]}
+            verdict = next(iter(verdicts)) if len(verdicts) == 1 else "mixed"
+            counts[engine][verdict] += 1
+            if verdict == case.get("expected"):
+                counts[engine]["matched"] += 1
+
+    outcomes = set().union(*counts.values()) - {"complete", "mixed", "matched"}
+    columns = ["complete", *sorted(outcomes), "mixed"]
+    headings = ["Tool", "Tests", *(key.replace("_", " ").capitalize() for key in columns)]
+    if any(case.get("expected", "complete") != "complete" for case in cases):
+        headings.append("Matched expected")
+        columns.append("matched")
+    table(headings, ([engine, len(cases), *(result[key] for key in columns)]
+                     for engine, result in counts.items()))
+
+
+def test_timings(cases, reference, time_suffix):
+    print("### Median timings across tests\n")
+    print("Each eligible test has equal weight. The ratio is the median of individual "
+          f"LTest / {reference} ratios.\n")
+    tool = reference.lower()
+    ratio_key = f"ltest_over_{tool}"
+    rows = []
+    for label, suffix, scale, required in [
+        ("Round (µs)", "_round_seconds", 1e6, ratio_key + "_round"),
+        ("Startup (ms)", "_startup_seconds", 1e3, ratio_key + "_round"),
+        ("Total (ms)", time_suffix, 1e3, ratio_key),
+    ]:
+        pairs = []
+        for case in cases:
+            left, right = case.get("ltest" + suffix, 0), case.get(tool + suffix, 0)
+            if required in case and left > 0 and right > 0:
+                pairs.append((left, right))
+        if not pairs:
+            rows.append([label, 0, "—", "—", "—", "—", "—"])
+            continue
+        rows.append([label, len(pairs),
+                     f"{median(left for left, _ in pairs) * scale:.2f}",
+                     f"{median(right for _, right in pairs) * scale:.2f}",
+                     f"{median(left / right for left, right in pairs):.2f}×",
+                     sum(left < right for left, right in pairs),
+                     sum(right < left for left, right in pairs)])
+    table(["Metric", "Paired tests", "LTest", reference, "Median ratio",
+           "LTest faster", f"{reference} faster"], rows)
+
+
 def paired_results(paths, reference, targets):
     reports = []
     valid = True
@@ -114,16 +168,16 @@ def paired_results(paths, reference, targets):
     time_suffix = "_median_seconds" if expected_verdict else "_seconds"
     ratio_key = f"ltest_over_{tool}"
     cases = [case for _, report in reports for case in report["cases"].values()]
-    timed = sum(ratio_key + "_round" in case for case in cases)
-    totals = sum(ratio_key in case for case in cases)
-    print(f"**{len(cases)} workloads · {timed} round ratios · {totals} total ratios**\n")
+    test_outcomes(cases, reference, verdict_key)
+    if expected_verdict:
+        matches = sum(case["matches"] for case in cases)
+        print(f"Both tools matched the expected verdict in every sample for **{matches}/{len(cases)}** tests.\n")
+    test_timings(cases, reference, time_suffix)
+    print("### Individual tests\n")
     print(f"Ratios and paired values show LTest / {reference}. "
           "Round cost is the median of (T(N) − T(1)) / (N − 1) across samples. "
           "Startup estimates include first-round overhead. Totals include startup. "
           "Noise indicates a nonpositive estimate.\n")
-    if expected_verdict:
-        matches = sum(case["matches"] for case in cases)
-        print(f"**{matches}/{len(cases)}** matched the expected verdict in every sample.\n")
 
     headings = ["Workload", "LTest µs/round", f"{reference} µs/round", "Round ratio",
                 "Startup ms", "LTest total", f"{reference} total", "Total ratio"]
@@ -198,7 +252,7 @@ def bazel_results(directory, heading, targets, exclude=(), per_target=False):
         print("No test results were produced.\n")
         return False
     outcomes = ["Passed", "Failed", "Error", "Skipped"]
-    table(outcomes, [[counts[status] for status in outcomes]])
+    table(["Total", *outcomes], [[sum(counts.values()), *(counts[status] for status in outcomes)]])
     if unexpected:
         print("<details><summary>Failed tests</summary>\n")
         table(["Bazel target", "Result"], unexpected)
@@ -230,8 +284,8 @@ def lit_results(directory):
 
     if counts:
         verdicts = sorted({verdict for _, result in counts for verdict in result})
-        rows = ([build] + [result[verdict] for verdict in verdicts] for build, result in counts)
-        table(["Build", *verdicts], rows)
+        rows = ([build, sum(result.values()), *(result[v] for v in verdicts)] for build, result in counts)
+        table(["Build", "Tests", *verdicts], rows)
     if unexpected:
         print("<details><summary>Non-passing lit outcomes</summary>\n")
         table(["Build", "Test", "Verdict"], unexpected)
