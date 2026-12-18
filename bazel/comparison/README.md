@@ -22,7 +22,9 @@ downloadable artifacts.
 
 Each job builds its images and Bazel test targets before running them on the
 same runner. The native LLVM TSan reference harness builds compiler-rt before
-running lit.
+running lit. The summary keeps reported mismatches and execution errors
+visible without changing the test command’s exit status. The summary checks the selected Bazel targets,
+GenMC batch membership and report completeness independently of verdicts.
 
 ## Automatic runs
 

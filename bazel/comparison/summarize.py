@@ -18,6 +18,18 @@ def table(headings, rows):
     print()
 
 
+def expected_targets(path):
+    """Use the Bazel selection from before execution, including the GenMC batch contents."""
+    targets = {}
+    for rule in ET.parse(path).findall("rule"):
+        name = rule.get("name").split(":")[1]
+        args = [node.get("value") for node in rule.findall("list[@name='args']/string")]
+        targets[name] = {args[i + 1] for i, arg in enumerate(args) if arg == "--case"}
+    if not targets:
+        raise ValueError("empty Bazel test selection")
+    return targets
+
+
 def read_report(path):
     try:
         return json.loads(path.read_text())
@@ -34,20 +46,48 @@ def sample_result(case, tool, verdict_key, time_key):
     return verdict
 
 
-def paired_results(paths, reference):
+def paired_results(paths, reference, targets):
     reports = []
+    valid = True
+    verdict_key = "status" if reference == "GenMC" else "verdict"
     for path in sorted(paths):
         report = read_report(path)
-        if report is not None:
-            reports.append((path.parent.parent.name, report))
+        target = path.parent.parent.name
+        if report is None:
+            valid = False
+            continue
+        try:
+            cases = report["cases"]
+            if not isinstance(cases, dict) or not cases or report["rounds"] < 1:
+                raise ValueError("empty workloads or invalid round count")
+            if targets is not None and reference == "GenMC" and cases.keys() != targets[target]:
+                raise ValueError("workloads differ from the Bazel batch")
+            for case in cases.values():
+                samples = case["samples"]
+                if not samples or (targets is not None and len(samples) != 3):
+                    raise ValueError("missing samples")
+                if targets is not None and reference == "GenMC" and (
+                        [s["seed"] for s in samples] != [1729, 1730, 1731]):
+                    raise ValueError("incorrect sample seeds")
+                for sample in samples:
+                    for tool in ("ltest", reference.lower()):
+                        if not isinstance(sample[tool][verdict_key], str):
+                            raise ValueError("invalid verdict")
+                if reference != "GenMC" and (not isinstance(case["matches"], bool)
+                                             or not isinstance(case["expected"], str)):
+                    raise ValueError("invalid expected result")
+        except (KeyError, TypeError, ValueError) as error:
+            print(f"Invalid report for `{target}` ({escape(str(error))}).\n")
+            valid = False
+            continue
+        reports.append((target, report))
 
     if not reports:
         print("No paired benchmark report was produced.\n")
-        return
+        return False
 
     expected_verdict = reference in {"Relacy", "Twist"}
     tool = reference.lower()
-    verdict_key = "verdict" if expected_verdict else "status"
     time_suffix = "_median_seconds" if expected_verdict else "_seconds"
     ratio_key = f"ltest_over_{tool}"
     cases = [case for _, report in reports for case in report["cases"].values()]
@@ -82,19 +122,30 @@ def paired_results(paths, reference):
             table(["Unpaired workload", "Reason"],
                   ((name, reason.replace("_", " ")) for name, reason in report["exclusions"].items()))
         print("</details>\n")
+    return valid
 
 
-def bazel_results(directory, heading, exclude=(), per_target=False):
+def bazel_results(directory, heading, targets, exclude=(), per_target=False):
+    valid = True
     counts = Counter()
     unexpected = []
     for path in sorted(directory.glob("*/test.xml")):
         target = path.parent.name
-        if target in exclude:
+        if targets is not None and target not in targets:
             continue
         try:
-            cases = list(ET.parse(path).iter("testcase"))
+            root = ET.parse(path).getroot()
         except (OSError, ET.ParseError):
+            valid = False
             print(f"Could not read `{target}/test.xml`.\n")
+            continue
+        cases = list(root.iter("testcase"))
+        # Twist's Catch2 reporter can omit passing cases without assertions.
+        if next(root.iter("testsuite"), None) is None or (not cases and not per_target):
+            valid = False
+            print(f"Empty or invalid `{target}/test.xml`.\n")
+            continue
+        if target in exclude:
             continue
         statuses = [
             next((outcome for tag, outcome in (("error", "Error"), ("failure", "Failed"),
@@ -103,7 +154,6 @@ def bazel_results(directory, heading, exclude=(), per_target=False):
             for case in cases
         ]
         if per_target:
-            # Catch2 may omit testcase entries for passing tests with no Catch2 assertions.
             statuses = [next((outcome for outcome in ("Error", "Failed", "Passed", "Skipped")
                               if outcome in statuses), "Passed")]
         for status in statuses:
@@ -114,13 +164,14 @@ def bazel_results(directory, heading, exclude=(), per_target=False):
     print(f"### {heading}\n")
     if not counts:
         print("No test results were produced.\n")
-        return
+        return False
     outcomes = ["Passed", "Failed", "Error", "Skipped"]
     table(outcomes, [[counts[status] for status in outcomes]])
     if unexpected:
         print("<details><summary>Failed tests</summary>\n")
         table(["Bazel target", "Result"], unexpected)
         print("</details>\n")
+    return valid
 
 
 def lit_results(directory):
@@ -135,7 +186,12 @@ def lit_results(directory):
         report = read_report(path)
         if report is None:
             continue
-        tests = report["tests"]
+        tests = report.get("tests") if isinstance(report, dict) else None
+        if not isinstance(tests, list) or not tests or not all(
+                isinstance(t, dict) and isinstance(t.get("code"), str)
+                and isinstance(t.get("name"), str) for t in tests):
+            print(f"Invalid {build} lit report.\n")
+            continue
         counts.append((build, Counter(test["code"] for test in tests)))
         unexpected.extend((build, test["name"], test["code"]) for test in tests
                           if test["code"] in {"FAIL", "XPASS", "UNRESOLVED", "TIMEOUT"})
@@ -148,36 +204,50 @@ def lit_results(directory):
         print("<details><summary>Non-passing lit outcomes</summary>\n")
         table(["Build", "Test", "Verdict"], unexpected)
         print("</details>\n")
+    return len(counts) == 2
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("suite", choices=["genmc", "smoke", "llvm-tsan", "relacy", "twist"])
     parser.add_argument("--testlogs", type=Path, default=Path("bazel-testlogs/comparison"))
+    parser.add_argument("--targets", type=Path, help="Pre-run Bazel tests() query XML")
     args = parser.parse_args()
+    try:
+        targets = expected_targets(args.targets) if args.targets else None
+    except (OSError, ET.ParseError, ValueError, IndexError) as error:
+        raise SystemExit(f"Could not load Bazel test selection: {error}") from error
+    package = {"smoke": "genmc", "llvm-tsan": "llvm_tsan"}.get(args.suite, args.suite)
+    directory = args.testlogs / package
+    valid = True
+    if targets is not None:
+        missing = sorted(name for name in targets if not (directory / name / "test.xml").is_file())
+        if missing:
+            print("Missing test reports for " + ", ".join(f"`{escape(name)}`" for name in missing) + ".\n")
+            valid = False
 
-    if args.suite in {"genmc", "smoke"}:
-        directory = args.testlogs / "genmc"
+    if package == "genmc":
         print("## GenMC comparison\n")
-        paired_results(directory.glob("benchmark*/test.outputs/benchmark.json"), "GenMC")
-        bazel_results(directory, "Bazel batches")
-    elif args.suite == "relacy":
-        directory = args.testlogs / "relacy"
-        print("## Relacy comparison\n")
-        paired_results(directory.glob("comparison/test.outputs/comparison.json"), "Relacy")
-        bazel_results(directory, "Upstream Relacy suite",
-                      exclude=("comparison", "atomic_wait_comparison"))
-    elif args.suite == "twist":
-        directory = args.testlogs / "twist"
-        print("## Twist comparison\n")
-        paired_results(directory.glob("comparison/test.outputs/comparison.json"), "Twist")
-        bazel_results(directory, "Upstream Twist executables", exclude=("comparison",),
-                      per_target=True)
+        batches = targets if targets is not None else (
+            ["benchmark_baseline"] if args.suite == "smoke" else
+            [path.name for path in directory.glob("benchmark*")])
+        paths = [directory / name / "test.outputs/benchmark.json" for name in batches]
+        valid &= paired_results(paths, "GenMC", targets)
+        valid &= bazel_results(directory, "Bazel batches", targets)
+    elif package in {"relacy", "twist"}:
+        reference = package.capitalize()
+        print(f"## {reference} comparison\n")
+        paths = [directory / "comparison/test.outputs/comparison.json"]
+        valid &= paired_results(paths, reference, targets)
+        valid &= bazel_results(directory, f"Upstream {reference} suite", targets,
+                               exclude=("comparison", "atomic_wait_comparison"),
+                               per_target=package == "twist")
     else:
-        directory = args.testlogs / "llvm_tsan"
         print("## LLVM ThreadSanitizer comparison\n")
-        bazel_results(directory, "LTest external tests", exclude=("tsan",))
-        lit_results(directory)
+        valid &= bazel_results(directory, "LTest external tests", targets, exclude=("tsan",))
+        valid &= lit_results(directory)
+    if not valid:
+        raise SystemExit("Incomplete benchmark reports")
 
 
 if __name__ == "__main__":

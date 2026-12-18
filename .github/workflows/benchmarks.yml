@@ -171,6 +171,10 @@ jobs:
             --volume "$output_root:$output_root" "$image" \
             --output_user_root="$output_root/bazel-cache" build --keep_going --build_tests_only \
             "${targets[@]}" 2>&1 | tee results/build.log
+          docker run --rm --volume "$PWD:$PWD" --workdir "$PWD" \
+            --volume "$output_root:$output_root" "$image" \
+            --output_user_root="$output_root/bazel-cache" query --nofetch --output=xml \
+            "tests(set(${targets[*]}))" > results/targets.xml
           {
             printf 'BENCHMARK_IMAGE=%s\n' "$image"
             printf 'BENCHMARK_TARGET=%s\n' "$target"
@@ -226,7 +230,7 @@ jobs:
       - name: Summarize benchmark results
         if: ${{ !cancelled() && steps.checkout-infra.outcome == 'success' }}
         working-directory: bazel
-        run: python3 comparison/summarize.py "$BENCHMARK_SUITE" >> "$GITHUB_STEP_SUMMARY"
+        run: python3 comparison/summarize.py "$BENCHMARK_SUITE" --targets results/targets.xml >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload raw reports and logs
         if: ${{ !cancelled() }}
@@ -235,6 +239,7 @@ jobs:
           name: comparison-${{ env.BENCHMARK_SUITE }}
           path: |
             bazel/results/revisions.txt
+            bazel/results/targets.xml
             bazel/results/*.log
             bazel/bazel-testlogs/comparison/*/*/test.log
             bazel/bazel-testlogs/comparison/*/*/test.xml
