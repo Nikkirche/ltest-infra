@@ -2106,3 +2106,12 @@ http_archive(
     type = "tar.gz",
     urls = ["https://codeload.github.com/civetweb/civetweb/tar.gz/d7ba35bbb649209c66e582d5a0244ba988a15159"],
 )
+
+http_file = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_file")
+
+http_file(
+    name = "linux_man_pages",
+    downloaded_file_path = "man-pages-6.15.tar.xz",
+    sha256 = "03d8ebf618bd5df57cb4bf355efa3f4cd3a00b771efd623d4fd042b5dceb4465",
+    urls = ["https://www.kernel.org/pub/linux/docs/man-pages/man-pages-6.15.tar.xz"],
+)

@@ -18,6 +18,9 @@ schedule 3,722 two-seed shard actions. These are configured counts, including
 currently failing or incomplete selections; they are not passing totals.
 See the [catalog](docs/catalog.md) and [coverage audit](docs/concurrency-coverage.md).
 
+The opt-in [Linux man-pages suite](man-pages/README.md) compares standalone C
+examples with native execution and records per-seed LTest failures.
+
 ## Run
 
 From this repository's `bazel/` directory, select a compatible LTest source

@@ -19,6 +19,7 @@ on:
           - genmc
           - smoke
           - llvm-tsan
+          - man-pages
           - relacy
           - twist
   repository_dispatch:
@@ -78,6 +79,7 @@ jobs:
             "genmc": ["genmc"],
             "smoke": ["smoke"],
             "llvm-tsan": ["llvm-tsan"],
+            "man-pages": ["man-pages"],
             "relacy": ["relacy"],
             "twist": ["twist"]
           }')[inputs.suite || 'all'] }}
@@ -129,7 +131,32 @@ jobs:
           docker build --network host --allow=network.host \
             --tag ltest-genmc:local comparison/genmc
 
+      - name: Run Linux man-pages compatibility suite
+        if: matrix.suite == 'man-pages'
+        working-directory: bazel
+        shell: bash
+        run: |
+          work="$RUNNER_TEMP/man-pages"
+          mkdir -p "$work"
+          farm() {
+            docker run --rm --init --network "$1" --cap-drop ALL --pids-limit 512 \
+              --ulimit core=0 --user "$(id -u):$(id -g)" -e USER=runner -e HOME=/work \
+              -v "$PWD:/workspace:ro" -v "$work:/work" ltest-buildfarm:local \
+              --output_user_root=/work/root "${@:2}" --symlink_prefix=/work/bazel- --lockfile_mode=off
+          }
+          farm bridge fetch //man-pages:all_examples
+          status=0
+          farm none test //man-pages:all_examples --nofetch --keep_going --nocache_test_results \
+            --test_output=summary --nozip_undeclared_test_outputs --build_event_json_file=/work/events.json \
+            2>&1 | tee results/man-pages.log || status=$?
+          cp "$work/events.json" results/man-pages-events.json
+          logs=("$work"/root/*/execroot/_main/bazel-out/k8-fastbuild/testlogs)
+          cp -r "${logs[0]}/man-pages" results/
+          python3 man-pages/summarize.py results/man-pages-events.json results --ci > results/man-pages.json
+          if [[ "$status" != 0 && "$status" != 1 && "$status" != 3 ]]; then exit "$status"; fi
+
       - name: Build comparison targets
+        if: matrix.suite != 'man-pages'
         working-directory: bazel
         shell: bash
         run: |
@@ -182,6 +209,7 @@ jobs:
           } >> "$GITHUB_ENV"
 
       - name: Run comparison suite
+        if: matrix.suite != 'man-pages'
         working-directory: bazel
         shell: bash
         run: |
@@ -228,7 +256,7 @@ jobs:
           esac
 
       - name: Summarize benchmark results
-        if: ${{ !cancelled() && steps.checkout-infra.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.checkout-infra.outcome == 'success' && matrix.suite != 'man-pages' }}
         working-directory: bazel
         run: python3 comparison/summarize.py "$BENCHMARK_SUITE" --targets results/targets.xml >> "$GITHUB_STEP_SUMMARY"
 
@@ -241,6 +269,10 @@ jobs:
             bazel/results/revisions.txt
             bazel/results/targets.xml
             bazel/results/*.log
+            bazel/results/man-pages*.json
+            bazel/results/man-pages/*/test.log
+            bazel/results/man-pages/*/test.xml
+            bazel/results/man-pages/*/test.outputs/
             bazel/bazel-testlogs/comparison/*/*/test.log
             bazel/bazel-testlogs/comparison/*/*/test.xml
             bazel/bazel-testlogs/comparison/*/*/test.outputs/

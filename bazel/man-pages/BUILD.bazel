@@ -1,0 +1,4 @@
+load(":cases.bzl", "CASES")
+load(":suite.bzl", "man_pages")
+
+man_pages(CASES)

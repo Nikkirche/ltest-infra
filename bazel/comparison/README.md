@@ -14,7 +14,8 @@ exercise compatible cases with LTest.
 Run **Comparison benchmarks** manually and select `all` to run GenMC,
 LLVM TSan, Relacy, and Twist in separate jobs. Select `genmc` for the full paired
 benchmark, `smoke` for a three-round GenMC baseline, `llvm-tsan` for both
-TSan comparison targets, `relacy` for Relacy, or `twist` for the upstream
+TSan comparison targets, `man-pages` for the [libc and Linux API examples](../man-pages/README.md),
+`relacy` for Relacy, or `twist` for the upstream
 Twist suite and paired LTest benchmark. The jobs build the same revision of
 the selected `ITMO-PTDC-Team/LTest` branch. The workflow summary shows per-workload
 timings, ratios, and verdicts. Raw JSON reports and logs are available as
@@ -28,7 +29,8 @@ GenMC batch membership and report completeness independently of verdicts.
 
 ## Automatic runs
 
-Each branch push to `ITMO-PTDC-Team/LTest` runs all suites for the pushed tip.
+Each branch push to `ITMO-PTDC-Team/LTest` runs the four automatic suites for the pushed tip.
+Linux man-pages stays manual until the SDK exit interception fix is available.
 The `trigger-benchmarks.yaml` workflow sends the branch and commit SHA in a
 `ltest-push` repository dispatch. All jobs use that SHA even if the branch
 moves while the run is queued. Tags and branch deletions are ignored.
